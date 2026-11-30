@@ -1,0 +1,325 @@
+// Veilleurs de Sion — Modèle de données (graphe de connaissances v0.1)
+// 14 entités : User, Role, Permission, UserRole, RolePermission, Person,
+// Interaction, FollowUpTask, Content, Event, MediaAsset, ConsentRecord,
+// AuditLog, Notification.
+// Règles : archivage (soft-delete) pour Person/Content/MediaAsset,
+// AuditLog append-only, aucune donnée sensible dans les logs.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Identité & accès ----------
+
+enum UserStatus {
+  ACTIF
+  DESACTIVE
+  SUSPENDU
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  passwordHash  String
+  displayName   String
+  phone         String?
+  status        UserStatus @default(ACTIF)
+  lastLoginAt   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  userRoles     UserRole[]
+  interactions  Interaction[]      @relation("InteractionAuthor")
+  assignedTasks FollowUpTask[]     @relation("TaskAssignee")
+  createdTasks  FollowUpTask[]     @relation("TaskCreator")
+  authoredContents Content[]      @relation("ContentAuthor")
+  reviewedContents Content[]      @relation("ContentReviewer")
+  uploadedMedia MediaAsset[]
+  auditLogs     AuditLog[]
+  notifications Notification[]
+  consentRecords ConsentRecord[]
+  assignedPersons Person[]
+
+  @@index([status])
+  @@map("users")
+}
+
+model Role {
+  id            String           @id @default(cuid())
+  code          String           @unique
+  label         String
+  userRoles     UserRole[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id              String           @id @default(cuid())
+  code            String           @unique
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// ---------- Suivi pastoral ----------
+
+enum PastoralStatus {
+  NOUVEAU
+  PREMIER_CONTACT
+  EN_ACCOMPAGNEMENT
+  ACTIF
+  A_REPRENDRE
+  ARCHIVE
+}
+
+enum ConsentStatus {
+  DONNE
+  RETIRE
+  EXPIRE
+}
+
+enum ConsentPurpose {
+  RECONTACT
+  NEWSLETTER
+  EVENEMENT
+}
+
+model Person {
+  id                 String          @id @default(cuid())
+  firstName          String?
+  lastName           String?
+  preferredName      String?
+  contactChannel     String?
+  contactValue       String?
+  city               String?
+  source             String?
+  consentStatus      ConsentStatus   @default(DONNE)
+  consentAt          DateTime?
+  consentTextVersion String?
+  pastoralStatus     PastoralStatus  @default(NOUVEAU)
+  assignedToId       String?
+  assignedTo         User?           @relation(fields: [assignedToId], references: [id])
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  archivedAt         DateTime?
+
+  interactions   Interaction[]
+  followUpTasks  FollowUpTask[]
+  consentRecords ConsentRecord[]
+
+  @@index([pastoralStatus])
+  @@index([assignedToId])
+  @@index([archivedAt])
+  @@map("persons")
+}
+
+model Interaction {
+  id               String   @id @default(cuid())
+  personId         String
+  person           Person   @relation(fields: [personId], references: [id])
+  authorId         String
+  author           User     @relation("InteractionAuthor", fields: [authorId], references: [id])
+  type             String
+  occurredAt       DateTime
+  summary          String
+  visibilityScope  String   @default("EQUIPE_SUIVI")
+  createdAt        DateTime @default(now())
+
+  @@index([personId])
+  @@index([authorId])
+  @@map("interactions")
+}
+
+enum TaskPriority {
+  BASSE
+  NORMALE
+  HAUTE
+  URGENTE
+}
+
+enum TaskStatus {
+  A_FAIRE
+  EN_COURS
+  TERMINEE
+  ANNULEE
+}
+
+model FollowUpTask {
+  id          String       @id @default(cuid())
+  personId    String
+  person      Person       @relation(fields: [personId], references: [id])
+  assignedToId String
+  assignedTo  User         @relation("TaskAssignee", fields: [assignedToId], references: [id])
+  createdById String
+  createdBy   User         @relation("TaskCreator", fields: [createdById], references: [id])
+  title       String
+  dueAt       DateTime
+  priority    TaskPriority @default(NORMALE)
+  status      TaskStatus   @default(A_FAIRE)
+  completedAt DateTime?
+  createdAt   DateTime     @default(now())
+
+  @@index([assignedToId, status])
+  @@index([dueAt])
+  @@index([personId])
+  @@map("follow_up_tasks")
+}
+
+// ---------- Contenus éditoriaux ----------
+
+enum ContentType {
+  ANNONCE
+  EVENEMENT
+  POSTER
+}
+
+enum ContentStatus {
+  BROUILLON
+  A_VALIDER
+  PUBLIE
+  ARCHIVE
+}
+
+model Content {
+  id            String        @id @default(cuid())
+  type          ContentType
+  title         String
+  slug          String        @unique
+  summary       String?
+  body          String?
+  coverMediaId  String?
+  status        ContentStatus @default(BROUILLON)
+  authorId      String
+  author        User          @relation("ContentAuthor", fields: [authorId], references: [id])
+  reviewerId    String?
+  reviewer      User?         @relation("ContentReviewer", fields: [reviewerId], references: [id])
+  publishedAt   DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  archivedAt    DateTime?
+
+  event Event?
+
+  @@index([status, publishedAt])
+  @@index([type, status])
+  @@index([authorId])
+  @@map("contents")
+}
+
+enum EventStatus {
+  PLANIFIE
+  EN_COURS
+  TERMINE
+  ANNULE
+}
+
+model Event {
+  id                  String      @id @default(cuid())
+  contentId           String      @unique
+  content             Content     @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  startsAt            DateTime
+  endsAt              DateTime?
+  locationName        String?
+  locationAddress     String?
+  registrationEnabled Boolean     @default(false)
+  capacity            Int?
+  status              EventStatus @default(PLANIFIE)
+
+  @@index([startsAt])
+  @@map("events")
+}
+
+model MediaAsset {
+  id            String    @id @default(cuid())
+  storageKey    String    @unique
+  mimeType      String
+  width         Int?
+  height        Int?
+  sizeBytes     Int
+  altText       String
+  copyrightNote String?
+  uploadedById  String
+  uploadedBy    User      @relation(fields: [uploadedById], references: [id])
+  createdAt     DateTime  @default(now())
+  archivedAt    DateTime?
+
+  @@index([mimeType])
+  @@map("media_assets")
+}
+
+// ---------- Consentement & audit ----------
+
+model ConsentRecord {
+  id           String         @id @default(cuid())
+  personId     String
+  person       Person         @relation(fields: [personId], references: [id])
+  purpose      ConsentPurpose
+  status       ConsentStatus  @default(DONNE)
+  version      String
+  capturedAt   DateTime       @default(now())
+  capturedById String?
+  capturedBy   User?          @relation(fields: [capturedById], references: [id])
+  withdrawnAt  DateTime?
+
+  @@index([personId, purpose])
+  @@map("consent_records")
+}
+
+// Journal d'audit append-only : ne jamais UPDATE/DELETE (voir lib/audit.ts).
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorId      String?
+  actor        User?    @relation(fields: [actorId], references: [id])
+  action       String
+  entityType   String
+  entityId     String?
+  metadata     Json?
+  occurredAt   DateTime @default(now())
+  ipHash       String?
+
+  @@index([entityType, entityId])
+  @@index([actorId, occurredAt])
+  @@index([occurredAt])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  recipientId String
+  recipient   User      @relation(fields: [recipientId], references: [id])
+  type        String
+  entityType  String?
+  entityId    String?
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([recipientId, readAt])
+  @@map("notifications")
+}

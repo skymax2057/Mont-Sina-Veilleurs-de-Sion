@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Veilleurs de Sion
 
-## Getting Started
+Portail web de la communauté de l'Église Mont-Sinaï (C.I.M.P) : vitrine
+publique, annonces, événements et suivi pastoral confidentiel.
 
-First, run the development server:
+> Promesse produit : **Accueillir. Informer. Relier. Accompagner.**
+
+## Stack
+
+- Next.js 15 (App Router) + TypeScript
+- Tailwind CSS v4 + composants style shadcn/ui
+- Prisma + PostgreSQL
+- Auth.js (NextAuth v5) — sessions JWT, provider Credentials
+- Zod — validation des entrées
+- Interface en français
+
+## Démarrage local
+
+### 1. Prérequis
+
+- Node.js 20+
+- PostgreSQL local (ou une base hébergée)
+
+### 2. Installation
+
+```bash
+npm install
+cp .env.example .env
+# Éditez .env : DATABASE_URL, AUTH_SECRET (openssl rand -base64 32)
+```
+
+### 3. Base de données
+
+```bash
+npx prisma migrate dev --name init   # ou : npx prisma db push
+npx prisma generate
+npm run db:seed                      # rôles, permissions, admin démo
+```
+
+### 4. Lancement
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Site public : http://localhost:3000
+- Connexion équipe : http://localhost:3000/connexion
+- Admin démo : `admin@veilleurs-de-sion.local` / `Veilleurs2026!`
+  (configurable via `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  (public)/          # site vitrine : accueil, contact, événements
+  (auth)/connexion/  # page de connexion
+  (dashboard)/       # espace équipe : tableau-de-bord, personnes,
+                     # contenus, administration
+  api/auth/          # routes Auth.js
+components/
+  ui/                # Button, Card, Badge, Input, Label, Textarea
+  shared/            # header, footer
+lib/
+  prisma.ts          # client Prisma singleton
+  permissions.ts     # codes de permissions et rôles (source de vérité)
+  auth/permissions.ts# helpers serveur (getSessionUser, requirePermission)
+  audit.ts           # journal d'audit append-only
+  validations/       # schémas Zod
+prisma/
+  schema.prisma      # 14 entités du graphe de connaissances
+  seed.ts            # 7 rôles + matrice + admin de démo
+types/               # augmentation next-auth (rôles, permissions)
+```
 
-## Learn More
+## Règles non négociables
 
-To learn more about Next.js, take a look at the following resources:
+- **Autorisation côté serveur** : `requirePermission()` sur chaque page
+  protégée ; le masquage UI n'est qu'un confort, jamais une protection.
+- **Archivage** : `Person`, `Content`, `MediaAsset` utilisent `archivedAt` —
+  pas de suppression dure.
+- **Audit append-only** : `AuditLog` n'est jamais mis à jour ni supprimé ;
+  les métadonnées ne contiennent pas de données personnelles.
+- **Consentement** : le formulaire public exige un accord explicite et
+  journalise uniquement des métadonnées minimales.
+- **Confidentialité** : aucune donnée pastorale sensible dans les
+  notifications, emails ou traces d'observabilité.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts utiles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run lint` | ESLint |
+| `npx prisma studio` | Inspection de la base |
+| `npm run db:seed` | Rôles + permissions + admin démo |
 
-## Deploy on Vercel
+## Feuille de route
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Voir `../docs/` : vision, backlog US-01→US-15, modèle de données, charte UI,
+questions à valider. Le MVP couvre l'accueil public, les contenus validés,
+les fiches personnes protégées et le suivi pastoral.
