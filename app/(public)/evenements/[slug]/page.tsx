@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { MapPin, CalendarDays } from "lucide-react";
+import { getPublishedContentBySlug } from "@/lib/content";
+import { Badge } from "@/components/ui/badge";
+import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const content = await getPublishedContentBySlug(slug);
+  if (!content || content.type !== "EVENEMENT") return { title: "Événement introuvable" };
+  return {
+    title: content.title,
+    description: content.summary ?? undefined,
+  };
+}
+
+export default async function EvenementDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const content = await getPublishedContentBySlug(slug);
+  if (!content || content.type !== "EVENEMENT") notFound();
+  const ev = content.event;
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <Link href="/evenements" className="text-sm text-brand-navy-700 hover:underline">
+        ← Tous les événements
+      </Link>
+      <header className="mt-4">
+        <Badge variant="gold">Événement</Badge>
+        <h1 className="mt-3 text-3xl font-bold text-brand-navy-900">{content.title}</h1>
+      </header>
+
+      {ev && (
+        <dl className="mt-6 grid gap-3 rounded-xl bg-surface-50 p-5 text-sm sm:grid-cols-2">
+          <div className="flex items-center gap-2 text-ink-900">
+            <CalendarDays className="h-4 w-4 text-brand-navy-700" aria-hidden />
+            <span>
+              {formatDateTimeFR(ev.startsAt)}
+              {ev.endsAt ? ` → ${formatDateTimeFR(ev.endsAt)}` : ""}
+            </span>
+          </div>
+          {ev.locationName && (
+            <div className="flex items-center gap-2 text-ink-900">
+              <MapPin className="h-4 w-4 text-brand-navy-700" aria-hidden />
+              <span>
+                {ev.locationName}
+                {ev.locationAddress ? ` — ${ev.locationAddress}` : ""}
+              </span>
+            </div>
+          )}
+          {ev.registrationEnabled && (
+            <div className="sm:col-span-2">
+              <Badge variant="success">Inscription ouverte</Badge>
+            </div>
+          )}
+        </dl>
+      )}
+
+      {content.summary && (
+        <p className="mt-6 text-lg leading-relaxed text-ink-900">{content.summary}</p>
+      )}
+      {content.body && (
+        <div className="mt-4 space-y-4 whitespace-pre-line leading-relaxed text-ink-900">
+          {content.body}
+        </div>
+      )}
+
+      {content.publishedAt && (
+        <p className="mt-8 text-xs text-ink-secondary">
+          Publié le {formatDateFR(content.publishedAt)}
+        </p>
+      )}
+    </article>
+  );
+}

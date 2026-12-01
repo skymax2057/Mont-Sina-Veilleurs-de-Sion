@@ -1,0 +1,50 @@
+import Image from "next/image";
+import { getPublishedContents } from "@/lib/content";
+import { ContentCard } from "@/components/shared/content-card";
+import { formatDateFR } from "@/lib/utils";
+
+export const metadata = { title: "Annonces" };
+export const dynamic = "force-dynamic";
+
+export default async function AnnoncesPage() {
+  const annonces = await getPublishedContents({ type: "ANNONCE", take: 50 });
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <h1 className="text-3xl font-bold text-brand-navy-900">Annonces</h1>
+      <p className="mt-2 max-w-2xl text-ink-secondary">
+        Toute l'actualité de la communauté : nouveautés, informations pratiques
+        et temps forts de l'église.
+      </p>
+
+      {annonces.length === 0 ? (
+        <div className="mt-10 flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-white py-16 text-center">
+          <Image
+            src="/images/empty-state-dove.png"
+            alt=""
+            width={120}
+            height={120}
+            className="opacity-80"
+          />
+          <p className="mt-4 text-ink-secondary">
+            Aucune annonce pour le moment — revenez bientôt !
+          </p>
+        </div>
+      ) : (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {annonces.map((a) => (
+            <ContentCard
+              key={a.id}
+              type={a.type}
+              title={a.title}
+              slug={a.slug}
+              summary={a.summary}
+              basePath="/annonces"
+              meta={a.publishedAt ? formatDateFR(a.publishedAt) : undefined}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

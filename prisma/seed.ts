@@ -105,10 +105,115 @@ async function main() {
     create: { userId: admin.id, roleId: adminRoleId },
   });
 
+  // 4. Contenus publics de démonstration (idempotent via slug)
+  const now = new Date();
+  const inDays = (n: number) => new Date(now.getTime() + n * 86_400_000);
+
+  const demoContents = [
+    {
+      slug: "culte-dimanche-8h30",
+      type: "EVENEMENT" as const,
+      title: "Culte du dimanche",
+      summary: "Le culte principal de la communauté, ouvert à tous.",
+      body: "Rejoignez-nous pour le culte du dimanche matin. Louange, enseignement biblique et moment de communion fraternelle.",
+      publishedAt: inDays(-10),
+      expiresAt: null,
+      archivedAt: null,
+      status: "PUBLIE" as const,
+      event: {
+        startsAt: nextSunday(now),
+        endsAt: null,
+        locationName: "Temple Mont-Sinaï",
+        locationAddress: "Cotonou, Bénin",
+        registrationEnabled: false,
+        status: "PLANIFIE" as const,
+      },
+    },
+    {
+      slug: "nuit-de-priere-2026",
+      type: "EVENEMENT" as const,
+      title: "Nuit de prière",
+      summary: "Une nuit entière de louange et d'intercession pour l'année à venir.",
+      body: "Venez vivre une nuit de prière intense : louange, méditation biblique et intercession. Pique-nique offert.",
+      publishedAt: inDays(-5),
+      expiresAt: null,
+      archivedAt: null,
+      status: "PUBLIE" as const,
+      event: {
+        startsAt: inDays(12),
+        endsAt: null,
+        locationName: "Temple Mont-Sinaï",
+        locationAddress: "Cotonou, Bénin",
+        registrationEnabled: true,
+        capacity: 300,
+        status: "PLANIFIE" as const,
+      },
+    },
+    {
+      slug: "bienvenue-nouveaux-venus",
+      type: "ANNONCE" as const,
+      title: "Bienvenue aux nouveaux venus",
+      summary: "Chaque premier dimanche du mois, un accueil particulier est organisé pour les visiteurs.",
+      body: "Si vous nous rejoignez pour la première fois, notre équipe d'accueil sera là pour vous présenter la communauté et répondre à vos questions.",
+      publishedAt: inDays(-3),
+      expiresAt: null,
+      archivedAt: null,
+      status: "PUBLIE" as const,
+    },
+    {
+      slug: "campagne-priere-octobre",
+      type: "ANNONCE" as const,
+      title: "Campagne de prière d'octobre",
+      summary: "Rejoignez la lecture quotidienne et les temps de prière en commun.",
+      body: "Pendant tout le mois, méditons ensemble sur les promesses de Dieu. Rendez-vous chaque vendredi soir à 19h.",
+      publishedAt: inDays(-20),
+      expiresAt: inDays(-5), // expirée : ne doit plus être visible
+      archivedAt: null,
+      status: "PUBLIE" as const,
+    },
+    {
+      slug: "affiche-nuit-priere",
+      type: "POSTER" as const,
+      title: "Nuit de prière — Affiche",
+      summary: "Visuel officiel de la nuit de prière.",
+      body: null,
+      publishedAt: inDays(-5),
+      expiresAt: null,
+      archivedAt: null,
+      status: "PUBLIE" as const,
+    },
+  ];
+
+  for (const item of demoContents) {
+    const { event, ...data } = item;
+    const content = await prisma.content.upsert({
+      where: { slug: item.slug },
+      update: data,
+      create: { ...data, authorId: admin.id },
+    });
+    if (event) {
+      await prisma.event.upsert({
+        where: { contentId: content.id },
+        update: event,
+        create: { ...event, contentId: content.id },
+      });
+    }
+  }
+
   console.log(`Seed terminé.`);
   console.log(`  Rôles : ${Object.keys(ROLES).length}`);
   console.log(`  Permissions : ${ALL_PERMISSIONS.length}`);
   console.log(`  Admin démo : ${adminEmail}`);
+  console.log(`  Contenus démo : ${demoContents.length}`);
+}
+
+function nextSunday(from: Date): Date {
+  const d = new Date(from);
+  const day = d.getDay(); // 0 = dimanche
+  const delta = day === 0 ? 7 : 7 - day;
+  d.setDate(d.getDate() + delta);
+  d.setHours(8, 30, 0, 0);
+  return d;
 }
 
 main()

@@ -32,8 +32,9 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-3 space-y-2 text-sm text-white/80">
             <li><Link href="/#mission" className="hover:text-white">Notre mission</Link></li>
-            <li><Link href="/#evenements" className="hover:text-white">Événements</Link></li>
-            <li><Link href="/#annonces" className="hover:text-white">Annonces</Link></li>
+            <li><Link href="/evenements" className="hover:text-white">Événements</Link></li>
+            <li><Link href="/annonces" className="hover:text-white">Annonces</Link></li>
+            <li><Link href="/affiches" className="hover:text-white">Affiches</Link></li>
             <li><Link href="/#contact" className="hover:text-white">Nous contacter</Link></li>
           </ul>
         </nav>

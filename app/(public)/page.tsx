@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { prisma } from "@/lib/prisma";
+import { getPublishedContents } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ContentCard } from "@/components/shared/content-card";
 import { ContactForm } from "./contact-form";
 import { formatDateTimeFR } from "@/lib/utils";
 import type { Content, Event } from "@prisma/client";
@@ -14,24 +15,29 @@ const PROMISE = ["Accueillir.", "Informer.", "Relier.", "Accompagner."];
 
 async function getUpcomingEvents(): Promise<(Content & { event: Event | null })[]> {
   try {
-    return await prisma.content.findMany({
-      where: {
-        type: "EVENEMENT",
-        status: "PUBLIE",
-        event: { startsAt: { gte: new Date() } },
-      },
-      include: { event: true },
-      orderBy: { event: { startsAt: "asc" } },
+    return await getPublishedContents({
+      type: "EVENEMENT",
+      upcoming: true,
       take: 3,
     });
   } catch {
-    // Base indisponible (ex. avant `prisma db push`) : page publique dégradée proprement.
+    return [];
+  }
+}
+
+async function getLatestAnnouncements() {
+  try {
+    return await getPublishedContents({ type: "ANNONCE", take: 3 });
+  } catch {
     return [];
   }
 }
 
 export default async function HomePage() {
-  const events = await getUpcomingEvents();
+  const [events, annonces] = await Promise.all([
+    getUpcomingEvents(),
+    getLatestAnnouncements(),
+  ]);
 
   return (
     <>
@@ -127,21 +133,25 @@ export default async function HomePage() {
               </Card>
             ) : (
               events.map((item) => (
-                <Card key={item.id}>
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="gold">Événement</Badge>
-                      <span className="text-xs text-ink-secondary">
-                        {item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : "—"}
-                      </span>
-                    </div>
-                    <CardTitle className="mt-2 text-lg">{item.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2 text-sm text-ink-secondary">
-                    {item.event?.locationName && <p>📍 {item.event.locationName}</p>}
-                    {item.summary && <p>{item.summary}</p>}
-                  </CardContent>
-                </Card>
+                <Link key={item.id} href={`/evenements/${item.slug}`} className="group block h-full">
+                  <Card className="h-full transition-shadow group-hover:shadow-md">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="gold">Événement</Badge>
+                        <span className="text-xs text-ink-secondary">
+                          {item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : "—"}
+                        </span>
+                      </div>
+                      <CardTitle className="mt-2 text-lg group-hover:text-brand-navy-700">
+                        {item.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2 text-sm text-ink-secondary">
+                      {item.event?.locationName && <p>📍 {item.event.locationName}</p>}
+                      {item.summary && <p>{item.summary}</p>}
+                    </CardContent>
+                  </Card>
+                </Link>
               ))
             )}
           </div>
@@ -150,14 +160,35 @@ export default async function HomePage() {
 
       {/* Annonces */}
       <section id="annonces" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-bold text-brand-navy-900">Annonces</h2>
-        <p className="mt-3 max-w-2xl text-ink-secondary">
-          Les annonces de la communauté seront bientôt publiées ici. En
-          attendant, vous pouvez nous contacter pour toute question.
-        </p>
-        <Button asChild variant="outline" className="mt-6">
-          <Link href="#contact">Poser une question</Link>
-        </Button>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold text-brand-navy-900">Annonces</h2>
+            <p className="mt-3 max-w-2xl text-ink-secondary">
+              Les dernières nouvelles de la communauté.
+            </p>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/annonces">Toutes les annonces</Link>
+          </Button>
+        </div>
+        {annonces.length === 0 ? (
+          <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-8 text-center text-ink-secondary">
+            Aucune annonce pour le moment — revenez bientôt !
+          </p>
+        ) : (
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {annonces.map((a) => (
+              <ContentCard
+                key={a.id}
+                type={a.type}
+                title={a.title}
+                slug={a.slug}
+                summary={a.summary}
+                basePath="/annonces"
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Contact */}
