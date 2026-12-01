@@ -48,6 +48,7 @@ model User {
   notifications Notification[]
   consentRecords ConsentRecord[]
   assignedPersons Person[]
+  cancelledRegistrations EventRegistration[] @relation("RegistrationCanceller")
 
   @@index([status])
   @@map("users")
@@ -249,6 +250,35 @@ enum EventStatus {
   ANNULE
 }
 
+enum RegistrationStatus {
+  CONFIRME
+  ANNULE
+}
+
+model EventRegistration {
+  id              String             @id @default(cuid())
+  eventId         String
+  event           Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  firstName       String
+  lastName        String
+  email           String
+  phone           String?
+  guests          Int                @default(0)
+  message         String?
+  status          RegistrationStatus @default(CONFIRME)
+  consentAt       DateTime
+  consentVersion  String             @default("v1")
+  cancelledAt     DateTime?
+  cancelledById   String?
+  cancelledBy     User?              @relation("RegistrationCanceller", fields: [cancelledById], references: [id])
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@unique([eventId, email])
+  @@index([eventId, status])
+  @@map("event_registrations")
+}
+
 model Event {
   id                  String      @id @default(cuid())
   contentId           String      @unique
@@ -260,6 +290,8 @@ model Event {
   registrationEnabled Boolean     @default(false)
   capacity            Int?
   status              EventStatus @default(PLANIFIE)
+
+  registrations       EventRegistration[]
 
   @@index([startsAt])
   @@map("events")

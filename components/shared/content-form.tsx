@@ -27,6 +27,7 @@ type Props = {
     locationName?: string | null;
     locationAddress?: string | null;
     registrationEnabled?: boolean;
+    capacity?: number | null;
     coverMediaId?: string | null;
   };
 };
@@ -168,6 +169,17 @@ export function ContentForm({ mode, action, initial }: Props) {
                 />
                 Inscription ouverte
               </label>
+              <div className="space-y-1.5">
+                <Label htmlFor="capacity">Capacité (places, facultatif)</Label>
+                <Input
+                  id="capacity"
+                  name="capacity"
+                  type="number"
+                  min={1}
+                  defaultValue={initial?.capacity ?? ""}
+                  placeholder="Illimité si vide"
+                />
+              </div>
             </fieldset>
           )}
 

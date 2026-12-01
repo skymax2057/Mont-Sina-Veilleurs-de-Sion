@@ -52,6 +52,7 @@ export default async function EditerContenuPage({
           locationName: content.event?.locationName,
           locationAddress: content.event?.locationAddress,
           registrationEnabled: content.event?.registrationEnabled,
+          capacity: content.event?.capacity,
           coverMediaId: content.coverMediaId,
         }}
       />

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MapPin, CalendarDays } from "lucide-react";
 import { getPublishedContentBySlug } from "@/lib/content";
+import { getEventRegistrationStats } from "@/lib/event-registrations";
+import { RegistrationForm } from "../registration-form";
 import { Badge } from "@/components/ui/badge";
 import { getI18n } from "@/lib/i18n";
 import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
@@ -30,6 +32,15 @@ export default async function EvenementDetailPage({ params }: Props) {
   ]);
   if (!content || content.type !== "EVENEMENT") notFound();
   const ev = content.event;
+
+  const stats = ev?.registrationEnabled ? await getEventRegistrationStats(ev.id) : null;
+  const registrationOpen = Boolean(
+    ev?.registrationEnabled &&
+      ev.status === "PLANIFIE" &&
+      ev.startsAt > new Date() &&
+      stats && stats.remaining !== 0
+  );
+  const { seatsLeft: _seatsLeft, ...regLabels } = t.registration;
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -73,8 +84,22 @@ export default async function EvenementDetailPage({ params }: Props) {
             </div>
           )}
           {ev.registrationEnabled && (
-            <div className="sm:col-span-2">
-              <Badge variant="success">{t.lists.detail.inscriptionActive}</Badge>
+            <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
+              <Badge variant={registrationOpen ? "success" : "outline"}>
+                {registrationOpen
+                  ? t.lists.detail.inscriptionActive
+                  : t.lists.detail.inscriptionFermee}
+              </Badge>
+              {stats && (
+                <span className="text-xs text-ink-secondary">
+                  {stats.remaining === null
+                    ? t.registration.unlimited
+                    : stats.remaining === 0
+                      ? t.registration.complete
+                      : t.registration.seatsLeft(stats.remaining)}
+                  {ev.capacity ? ` / ${ev.capacity}` : ""}
+                </span>
+              )}
             </div>
           )}
         </dl>
@@ -86,6 +111,18 @@ export default async function EvenementDetailPage({ params }: Props) {
       {content.body && (
         <div className="mt-4 space-y-4 whitespace-pre-line leading-relaxed text-ink-900">
           {content.body}
+        </div>
+      )}
+
+      {ev?.registrationEnabled && (
+        <div className="mt-8">
+          {registrationOpen ? (
+            <RegistrationForm slug={content.slug} labels={regLabels} />
+          ) : (
+            <p className="rounded-xl bg-surface-50 p-5 text-center text-sm text-ink-secondary">
+              {t.registration.closed}
+            </p>
+          )}
         </div>
       )}
 

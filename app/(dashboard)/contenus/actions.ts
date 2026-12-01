@@ -30,6 +30,10 @@ const contentSchema = z.object({
     (v) => v === "on" || v === true || v === "true",
     z.boolean()
   ),
+  capacity: z.preprocess(
+    (v) => (v === "" || v === null || v === undefined ? null : Number(v)),
+    z.number().int().min(1).max(100000).nullable()
+  ),
 });
 
 export type ContentFormState = {
@@ -85,6 +89,7 @@ async function saveEventFields(
       locationName: data.locationName || null,
       locationAddress: data.locationAddress || null,
       registrationEnabled: data.registrationEnabled ?? false,
+      capacity: data.capacity ?? null,
     },
     create: {
       contentId,
@@ -93,6 +98,7 @@ async function saveEventFields(
       locationName: data.locationName || null,
       locationAddress: data.locationAddress || null,
       registrationEnabled: data.registrationEnabled ?? false,
+      capacity: data.capacity ?? null,
       status: "PLANIFIE",
     },
   });

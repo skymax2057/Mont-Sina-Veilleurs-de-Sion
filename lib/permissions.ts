@@ -14,6 +14,8 @@ export const PERMISSIONS = {
   TASKS_READ: "tasks:read",
   TASKS_WRITE: "tasks:write",
   NOTIFICATIONS_READ: "notifications:read",
+  REGISTRATIONS_READ: "registrations:read",
+  REGISTRATIONS_WRITE: "registrations:write",
   AUDIT_READ: "audit:read",
   USERS_MANAGE: "users:manage",
   ROLES_MANAGE: "roles:manage",

@@ -16,6 +16,11 @@ import {
 } from "../actions";
 import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateTimeFR } from "@/lib/utils";
+import {
+  getEventRegistrationStats,
+  listEventRegistrations,
+} from "@/lib/event-registrations";
+import { cancelRegistrationAction } from "../registration-actions";
 
 export const metadata = { title: "Détail contenu" };
 export const dynamic = "force-dynamic";
@@ -43,6 +48,18 @@ export default async function ContenuDetailPage({
   const canEdit = editable && (isAuthor || canPublish) && canWrite;
   const canSubmit = ["BROUILLON", "REJETE"].includes(content.status) && (isAuthor || canPublish) && canWrite;
   const missingAltText = Boolean(content.coverMediaId && !content.coverMedia?.altText?.trim());
+
+  // Participants (US-14) — visible selon la permission registrations:read.
+  const canSeeRegistrations = hasPermission(user, PERMISSIONS.REGISTRATIONS_READ);
+  const canCancelRegistration = hasPermission(user, PERMISSIONS.REGISTRATIONS_WRITE);
+  const eventId = content.event?.id;
+  const [regStats, registrations] =
+    eventId && canSeeRegistrations
+      ? await Promise.all([
+          getEventRegistrationStats(eventId),
+          listEventRegistrations(eventId),
+        ])
+      : [null, [] as Awaited<ReturnType<typeof listEventRegistrations>>];
 
   const erreurMessages: Record<string, string> = {
     "alt-text-requis": "La publication est bloquée : le visuel doit avoir un texte alternatif.",
@@ -111,6 +128,59 @@ export default async function ContenuDetailPage({
             {content.event.locationName && <p><span className="text-ink-secondary">Lieu :</span> {content.event.locationName}</p>}
             {content.event.locationAddress && <p><span className="text-ink-secondary">Adresse :</span> {content.event.locationAddress}</p>}
             <p><span className="text-ink-secondary">Inscription :</span> {content.event.registrationEnabled ? "ouverte" : "fermée"}</p>
+          </CardContent>
+        </Card>
+      )}
+
+      {eventId && content.event?.registrationEnabled && canSeeRegistrations && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">
+              Inscriptions
+              {regStats && (
+                <span className="ml-2 text-sm font-normal text-ink-secondary">
+                  {regStats.confirmedCount} inscrit(s)
+                  {content.event.capacity ? ` / ${content.event.capacity} places` : ""}
+                </span>
+              )}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {registrations.length === 0 ? (
+              <p className="text-sm text-ink-secondary">Aucune inscription pour le moment.</p>
+            ) : (
+              <ul className="divide-y divide-slate-100">
+                {registrations.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                    <div>
+                      <p className="font-medium text-ink-900">
+                        {r.firstName} {r.lastName}
+                        {r.guests > 0 && (
+                          <span className="ml-1 text-ink-secondary">(+{r.guests} invité{r.guests > 1 ? "s" : ""})</span>
+                        )}
+                      </p>
+                      <p className="text-xs text-ink-secondary">
+                        {r.email}
+                        {r.phone ? ` · ${r.phone}` : ""} · {formatDateTimeFR(r.createdAt)}
+                      </p>
+                      {r.message && <p className="mt-1 text-xs text-ink-secondary">« {r.message} »</p>}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={r.status === "CONFIRME" ? "success" : "outline"}>
+                        {r.status === "CONFIRME" ? "Confirmée" : "Annulée"}
+                      </Badge>
+                      {r.status === "CONFIRME" && canCancelRegistration && (
+                        <form action={cancelRegistrationAction.bind(null, r.id, content.id)}>
+                          <Button type="submit" variant="outline" size="sm">
+                            Annuler
+                          </Button>
+                        </form>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
       )}
