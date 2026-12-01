@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublishedContentBySlug } from "@/lib/content";
@@ -38,8 +39,20 @@ export default async function AnnonceDetailPage({ params }: Props) {
           </p>
         )}
       </header>
+      {content.coverMedia && (
+        <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-50">
+          <Image
+            src={`/${content.coverMedia.storageKey}`}
+            alt={content.coverMedia.altText}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+          />
+        </div>
+      )}
       {content.summary && (
-        <p className="mt-4 text-lg leading-relaxed text-ink-900">{content.summary}</p>
+        <p className="mt-6 text-lg leading-relaxed text-ink-900">{content.summary}</p>
       )}
       {content.body && (
         <div className="mt-6 space-y-4 whitespace-pre-line leading-relaxed text-ink-900">

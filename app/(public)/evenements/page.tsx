@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
 import { formatDateTimeFR } from "@/lib/utils";
@@ -13,7 +14,19 @@ export default async function EvenementsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold text-brand-navy-900">Événements</h1>
+      <div className="relative mb-8 h-48 overflow-hidden rounded-2xl sm:h-56">
+        <Image
+          src="/images/evenement-communaute.jpg"
+          alt=""
+          fill
+          className="object-cover"
+          sizes="(max-width: 1152px) 100vw, 1152px"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-900/80 to-brand-navy-900/30" />
+        <div className="absolute inset-0 flex items-center px-6">
+          <h1 className="text-3xl font-bold text-white">Événements</h1>
+        </div>
+      </div>
       <p className="mt-2 max-w-2xl text-ink-secondary">
         Cultes, réunions, temps de prière et rendez-vous de la communauté.
       </p>
@@ -34,6 +47,8 @@ export default async function EvenementsPage() {
               summary={e.summary}
               basePath="/evenements"
               meta={e.event?.startsAt ? formatDateTimeFR(e.event.startsAt) : undefined}
+              imageUrl={e.coverMedia ? `/${e.coverMedia.storageKey}` : null}
+              imageAlt={e.coverMedia?.altText}
             />
           ))}
         </div>
@@ -52,6 +67,8 @@ export default async function EvenementsPage() {
                 summary={e.summary}
                 basePath="/evenements"
                 meta={e.event?.startsAt ? formatDateTimeFR(e.event.startsAt) : undefined}
+                imageUrl={e.coverMedia ? `/${e.coverMedia.storageKey}` : null}
+                imageAlt={e.coverMedia?.altText}
               />
             ))}
           </div>

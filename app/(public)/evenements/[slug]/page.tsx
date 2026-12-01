@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MapPin, CalendarDays } from "lucide-react";
@@ -35,6 +36,19 @@ export default async function EvenementDetailPage({ params }: Props) {
         <Badge variant="gold">Événement</Badge>
         <h1 className="mt-3 text-3xl font-bold text-brand-navy-900">{content.title}</h1>
       </header>
+
+      {content.coverMedia && (
+        <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-50">
+          <Image
+            src={`/${content.coverMedia.storageKey}`}
+            alt={content.coverMedia.altText}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+          />
+        </div>
+      )}
 
       {ev && (
         <dl className="mt-6 grid gap-3 rounded-xl bg-surface-50 p-5 text-sm sm:grid-cols-2">

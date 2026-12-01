@@ -1,7 +1,10 @@
 import { prisma } from "@/lib/prisma";
-import type { Content, ContentType, Event } from "@prisma/client";
+import type { Content, ContentType, Event, MediaAsset } from "@prisma/client";
 
-export type PublicContent = Content & { event: Event | null };
+export type PublicContent = Content & {
+  event: Event | null;
+  coverMedia: MediaAsset | null;
+};
 
 type PublishedFilter = {
   type?: ContentType;
@@ -35,7 +38,7 @@ export async function getPublishedContents({
         ? { event: { startsAt: upcoming ? { gte: now } : { lt: now } } }
         : {}),
     },
-    include: { event: true },
+    include: { event: true, coverMedia: true },
     orderBy:
       type === "EVENEMENT" && upcoming
         ? { event: { startsAt: "asc" } }
@@ -54,6 +57,6 @@ export async function getPublishedContentBySlug(
       ...BASE_WHERE,
       OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
     },
-    include: { event: true },
+    include: { event: true, coverMedia: true },
   });
 }

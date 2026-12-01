@@ -105,6 +105,54 @@ async function main() {
     create: { userId: admin.id, roleId: adminRoleId },
   });
 
+  // 3b. Utilisateur équipe démo (accueil + accompagnement pastoral)
+  const equipeEmail = process.env.SEED_EQUIPE_EMAIL ?? "equipe@veilleurs-de-sion.local";
+  const equipePassword = process.env.SEED_EQUIPE_PASSWORD ?? "Equipe2026!";
+  const equipeHash = await bcrypt.hash(equipePassword, 12);
+  const equipe = await prisma.user.upsert({
+    where: { email: equipeEmail },
+    update: {},
+    create: {
+      email: equipeEmail,
+      passwordHash: equipeHash,
+      displayName: "Marie Accueil",
+      status: "ACTIF",
+    },
+  });
+  for (const roleCode of [ROLES.ACCUEILLANT, ROLES.ACCOMPAGNATEUR]) {
+    const roleId = roleIds.get(roleCode)!;
+    await prisma.userRole.upsert({
+      where: { userId_roleId: { userId: equipe.id, roleId } },
+      update: {},
+      create: { userId: equipe.id, roleId },
+    });
+  }
+
+  // 3c. Médiathèque : les visuels publics référencés par les contenus
+  const mediaSeeds = [
+    { storageKey: "images/evenement-communaute.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Communauté réunie lors d'un événement", file: "evenement-communaute.jpg" },
+    { storageKey: "images/annonce-lumiere.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Lumière et accueil dans la communauté", file: "annonce-lumiere.jpg" },
+    { storageKey: "images/priere-espoir.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Moment de prière et d'espérance", file: "priere-espoir.jpg" },
+    { storageKey: "images/hero-accueil.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Accueil chaleureux à l'Église Mont-Sinaï", file: "hero-accueil.jpg" },
+    { storageKey: "images/empty-state-dove.png", mimeType: "image/png", sizeBytes: 0, altText: "Colombe, symbole de paix et d'accueil", file: "empty-state-dove.png" },
+  ];
+  const mediaIds = new Map<string, string>();
+  for (const m of mediaSeeds) {
+    const media = await prisma.mediaAsset.upsert({
+      where: { storageKey: m.storageKey },
+      update: { altText: m.altText },
+      create: {
+        storageKey: m.storageKey,
+        mimeType: m.mimeType,
+        sizeBytes: m.sizeBytes,
+        altText: m.altText,
+        copyrightNote: "Banque d'images Mont-Sinaï",
+        uploadedById: admin.id,
+      },
+    });
+    mediaIds.set(m.file, media.id);
+  }
+
   // 4. Contenus publics de démonstration (idempotent via slug)
   const now = new Date();
   const inDays = (n: number) => new Date(now.getTime() + n * 86_400_000);
@@ -120,6 +168,7 @@ async function main() {
       expiresAt: null,
       archivedAt: null,
       status: "PUBLIE" as const,
+      cover: "evenement-communaute.jpg",
       event: {
         startsAt: nextSunday(now),
         endsAt: null,
@@ -139,6 +188,7 @@ async function main() {
       expiresAt: null,
       archivedAt: null,
       status: "PUBLIE" as const,
+      cover: "priere-espoir.jpg",
       event: {
         startsAt: inDays(12),
         endsAt: null,
@@ -159,6 +209,7 @@ async function main() {
       expiresAt: null,
       archivedAt: null,
       status: "PUBLIE" as const,
+      cover: "annonce-lumiere.jpg",
     },
     {
       slug: "campagne-priere-octobre",
@@ -181,15 +232,18 @@ async function main() {
       expiresAt: null,
       archivedAt: null,
       status: "PUBLIE" as const,
+      cover: "empty-state-dove.png",
     },
   ];
 
   for (const item of demoContents) {
-    const { event, ...data } = item;
+    const { event, ...rest } = item;
+    const { cover, ...data } = rest as typeof rest & { cover?: string };
+    const coverMediaId = cover ? mediaIds.get(cover) : undefined;
     const content = await prisma.content.upsert({
       where: { slug: item.slug },
-      update: data,
-      create: { ...data, authorId: admin.id },
+      update: { ...data, ...(coverMediaId ? { coverMediaId } : {}) },
+      create: { ...data, coverMediaId, authorId: admin.id },
     });
     if (event) {
       await prisma.event.upsert({

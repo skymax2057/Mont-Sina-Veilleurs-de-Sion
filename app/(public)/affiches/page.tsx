@@ -38,6 +38,8 @@ export default async function AffichesPage() {
               slug={a.slug}
               summary={a.summary}
               basePath="/affiches"
+              imageUrl={a.coverMedia ? `/${a.coverMedia.storageKey}` : null}
+              imageAlt={a.coverMedia?.altText}
             />
           ))}
         </div>

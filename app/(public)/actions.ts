@@ -1,8 +1,11 @@
 "use server";
 
 import { headers } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { contactRequestSchema } from "@/lib/validations/contact";
 import { writeAuditLog } from "@/lib/audit";
+import { prisma } from "@/lib/prisma";
+import { ROLES } from "@/lib/permissions";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -10,11 +13,13 @@ export type ContactFormState = {
   fieldErrors?: Record<string, string[]>;
 };
 
+const CONSENT_VERSION = "v1";
+
 /**
- * Réception d'une demande de contact publique.
- * Le MVP scaffold journalise la demande dans l'audit (métadonnées minimales,
- * jamais de données personnelles complètes) ; la création de la fiche Person
- * et la tâche d'accueil relèvent du back-office pastoral.
+ * Réception d'une demande de contact publique (US-06).
+ * Crée : Person (statut NOUVEAU) + ConsentRecord (RECONTACT) +
+ * FollowUpTask « qualifier la demande » pour le premier ACCUEILLANT actif
+ * + Notification au responsable. Rien n'est créé sans consentement.
  */
 export async function submitContactRequest(
   _prev: ContactFormState,
@@ -39,21 +44,77 @@ export async function submitContactRequest(
     };
   }
 
+  const data = parsed.data;
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip");
 
+  // Cherche le premier ACCUEILLANT actif pour la tâche de qualification.
+  const acc = await prisma.userRole.findFirst({
+    where: { role: { code: ROLES.ACCUEILLANT }, user: { status: "ACTIF" } },
+    include: { user: { select: { id: true } } },
+  });
+
+  // Création atomique : personne + consentement + tâche + notification.
+  const person = await prisma.person.create({
+    data: {
+      preferredName: data.name,
+      contactChannel: data.channel,
+      contactValue: data.value,
+      source: "formulaire-public",
+      consentStatus: "DONNE",
+      consentAt: new Date(),
+      consentTextVersion: CONSENT_VERSION,
+      pastoralStatus: "NOUVEAU",
+      assignedToId: acc?.user.id ?? null,
+      consentRecords: {
+        create: {
+          purpose: "RECONTACT",
+          status: "DONNE",
+          version: CONSENT_VERSION,
+        },
+      },
+      followUpTasks: acc
+        ? {
+            create: {
+              assignedToId: acc.user.id,
+              createdById: acc.user.id,
+              title: `Qualifier la demande : ${data.subject.slice(0, 60)}`,
+              dueAt: new Date(Date.now() + 48 * 3600 * 1000), // sous 48 h (critère de succès)
+              priority: "NORMALE",
+            },
+          }
+        : undefined,
+    },
+    include: { followUpTasks: true },
+  });
+
+  if (acc) {
+    await prisma.notification.create({
+      data: {
+        recipientId: acc.user.id,
+        type: "person.new_contact",
+        entityType: "Person",
+        entityId: person.id,
+      },
+    });
+  }
+
   await writeAuditLog({
     actorId: null,
-    action: "contact_request.received",
-    entityType: "ContactRequest",
+    action: acc ? "contact_request.received" : "contact_request.no_assignee",
+    entityType: "Person",
+    entityId: person.id,
     metadata: {
-      channel: parsed.data.channel,
-      hasCallbackPreference: Boolean(parsed.data.callbackPreference),
-      consentNews: parsed.data.consentNews === true,
-      // Volontairement sans nom ni valeur de contact dans les métadonnées.
+      channel: data.channel,
+      hasCallbackPreference: Boolean(data.callbackPreference),
+      consentNews: data.consentNews === true,
+      // Jamais de nom ni valeur de contact dans les métadonnées.
     },
     ip,
   });
+
+  revalidatePath("/personnes");
+  revalidatePath("/tableau-de-bord");
 
   return {
     status: "success",

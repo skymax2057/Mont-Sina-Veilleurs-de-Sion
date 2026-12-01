@@ -11,7 +11,19 @@ export default async function AnnoncesPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold text-brand-navy-900">Annonces</h1>
+      <div className="relative mb-8 h-48 overflow-hidden rounded-2xl sm:h-56">
+        <Image
+          src="/images/annonce-lumiere.jpg"
+          alt=""
+          fill
+          className="object-cover"
+          sizes="(max-width: 1152px) 100vw, 1152px"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-900/80 to-brand-navy-900/30" />
+        <div className="absolute inset-0 flex items-center px-6">
+          <h1 className="text-3xl font-bold text-white">Annonces</h1>
+        </div>
+      </div>
       <p className="mt-2 max-w-2xl text-ink-secondary">
         Toute l'actualité de la communauté : nouveautés, informations pratiques
         et temps forts de l'église.
@@ -41,6 +53,8 @@ export default async function AnnoncesPage() {
               summary={a.summary}
               basePath="/annonces"
               meta={a.publishedAt ? formatDateFR(a.publishedAt) : undefined}
+              imageUrl={a.coverMedia ? `/${a.coverMedia.storageKey}` : null}
+              imageAlt={a.coverMedia?.altText}
             />
           ))}
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { ContentType } from "@prisma/client";
@@ -18,12 +19,34 @@ type ContentCardProps = {
   basePath: string;
   /** Date ou info affichée en badge à droite (ex. date d'événement) */
   meta?: string;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
 };
 
-export function ContentCard({ type, title, slug, summary, basePath, meta }: ContentCardProps) {
+export function ContentCard({
+  type,
+  title,
+  slug,
+  summary,
+  basePath,
+  meta,
+  imageUrl,
+  imageAlt,
+}: ContentCardProps) {
   return (
     <Link href={`${basePath}/${slug}`} className="group block h-full">
-      <Card className="h-full transition-shadow group-hover:shadow-md">
+      <Card className="h-full overflow-hidden transition-shadow group-hover:shadow-md">
+        {imageUrl && (
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-50">
+            <Image
+              src={imageUrl}
+              alt={imageAlt ?? ""}
+              fill
+              className="object-cover transition-transform group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 33vw"
+            />
+          </div>
+        )}
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between gap-2">
             <Badge variant="gold">{TYPE_LABELS[type]}</Badge>

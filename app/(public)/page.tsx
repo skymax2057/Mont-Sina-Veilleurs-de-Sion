@@ -1,19 +1,23 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getPublishedContents } from "@/lib/content";
+import { getPublishedContents, type PublicContent } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ContentCard } from "@/components/shared/content-card";
 import { ContactForm } from "./contact-form";
 import { formatDateTimeFR } from "@/lib/utils";
-import type { Content, Event } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
 
 const PROMISE = ["Accueillir.", "Informer.", "Relier.", "Accompagner."];
 
-async function getUpcomingEvents(): Promise<(Content & { event: Event | null })[]> {
+const COMMUNAUTE_IMAGES = Array.from(
+  { length: 7 },
+  (_, i) => `/images/equipe-0${i + 1}.jpg`
+);
+
+async function getUpcomingEvents(): Promise<PublicContent[]> {
   try {
     return await getPublishedContents({
       type: "EVENEMENT",
@@ -134,7 +138,18 @@ export default async function HomePage() {
             ) : (
               events.map((item) => (
                 <Link key={item.id} href={`/evenements/${item.slug}`} className="group block h-full">
-                  <Card className="h-full transition-shadow group-hover:shadow-md">
+                  <Card className="h-full overflow-hidden transition-shadow group-hover:shadow-md">
+                    {item.coverMedia && (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-50">
+                        <Image
+                          src={`/${item.coverMedia.storageKey}`}
+                          alt={item.coverMedia.altText}
+                          fill
+                          className="object-cover transition-transform group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      </div>
+                    )}
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between gap-2">
                         <Badge variant="gold">Événement</Badge>
@@ -155,6 +170,33 @@ export default async function HomePage() {
               ))
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Communauté en images */}
+      <section className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-bold text-brand-navy-900">
+          Les visages de la communauté
+        </h2>
+        <p className="mt-3 max-w-2xl text-ink-secondary">
+          Des sourires, des prières et des moments partagés — l'Église
+          Mont-Sinaï est d'abord une famille.
+        </p>
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {COMMUNAUTE_IMAGES.map((src, i) => (
+            <div
+              key={src}
+              className="relative aspect-square overflow-hidden rounded-xl bg-surface-50"
+            >
+              <Image
+                src={src}
+                alt={`Portrait communauté Mont-Sinaï ${i + 1}`}
+                fill
+                className="object-cover transition-transform hover:scale-105"
+                sizes="(max-width: 768px) 50vw, 25vw"
+              />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -185,6 +227,8 @@ export default async function HomePage() {
                 slug={a.slug}
                 summary={a.summary}
                 basePath="/annonces"
+                imageUrl={a.coverMedia ? `/${a.coverMedia.storageKey}` : null}
+                imageAlt={a.coverMedia?.altText}
               />
             ))}
           </div>
