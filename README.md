@@ -29,13 +29,17 @@ cp .env.example .env
 # Éditez .env : DATABASE_URL, AUTH_SECRET (openssl rand -base64 32)
 ```
 
-### 3. Base de données
+### 3. Base de données (Docker)
 
 ```bash
-npx prisma migrate dev --name init   # ou : npx prisma db push
-npx prisma generate
-npm run db:seed                      # rôles, permissions, admin démo
+docker compose up -d        # PostgreSQL 16 sur localhost:5432
+docker compose ps           # attendre "healthy"
+npx prisma migrate dev      # appliquer les migrations
+npm run db:seed             # rôles, permissions, admin démo
 ```
+
+Réinitialiser la base : `docker compose down -v && docker compose up -d`
+puis relancer `migrate dev` + `db:seed`.
 
 ### 4. Lancement
 

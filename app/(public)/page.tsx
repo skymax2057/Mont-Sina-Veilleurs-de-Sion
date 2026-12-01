@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -35,8 +36,17 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-navy-900 text-white">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <section className="relative overflow-hidden bg-brand-navy-900 text-white">
+        <Image
+          src="/images/hero-accueil.jpg"
+          alt=""
+          fill
+          priority
+          className="object-cover opacity-25"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/70 via-brand-navy-900/80 to-brand-navy-900" />
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <p className="text-sm font-medium uppercase tracking-widest text-brand-gold-300">
             Église Mont-Sinaï · C.I.M.P
           </p>
