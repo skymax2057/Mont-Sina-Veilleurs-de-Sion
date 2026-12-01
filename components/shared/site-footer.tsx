@@ -1,58 +1,93 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getI18n } from "@/lib/i18n";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { t } = await getI18n();
+
+  const COLUMNS = [
+    {
+      title: t.footer.discover,
+      links: [
+        { href: "/a-propos", label: t.footer.liens.aPropos },
+        { href: "/evenements", label: t.footer.liens.evenements },
+        { href: "/annonces", label: t.footer.liens.annonces },
+        { href: "/affiches", label: t.footer.liens.affiches },
+        { href: "/galerie", label: t.footer.liens.galerie },
+      ],
+    },
+    {
+      title: t.footer.community,
+      links: [
+        { href: "/faq", label: t.footer.liens.faq },
+        { href: "/contact", label: t.footer.liens.contact },
+        { href: "/connexion", label: t.footer.liens.connexion },
+      ],
+    },
+  ];
+
   return (
-    <footer className="border-t border-slate-200 bg-brand-navy-900 text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
-        <div>
-          <div className="flex items-center gap-3">
-            <Image
-              src="/logo-mont-sinai.jpg"
-              alt=""
-              width={48}
-              height={48}
-              className="h-12 w-12 rounded-full object-cover"
-            />
-            <div>
-              <p className="font-semibold">Veilleurs de Sion</p>
-              <p className="text-sm text-white/70">
-                Centre d'Impact Mondial Prophétique
-              </p>
+    <footer className="relative overflow-hidden bg-navy-gradient text-white">
+      <div className="grain absolute inset-0" />
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/logo-mont-sinai.jpg"
+                alt=""
+                width={52}
+                height={52}
+                className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-gold-500/50"
+              />
+              <div>
+                <p className="font-display text-lg font-semibold">Veilleurs de Sion</p>
+                <p className="text-xs uppercase tracking-[0.16em] text-brand-gold-300/80">
+                  Centre d'Impact Mondial Prophétique
+                </p>
+              </div>
             </div>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
+              {t.footer.tagline} — {t.footer.desc}
+            </p>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-white/70">
-            Accueillir. Informer. Relier. Accompagner.
-          </p>
+
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-300">
+                {col.title}
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="transition-colors hover:text-brand-gold-300">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-300">
+              {t.footer.horaires}
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <li>{t.footer.dim}</li>
+              <li>{t.footer.mer}</li>
+              <li>{t.footer.lieu}</li>
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-white/50">
+              {t.footer.confidentialite}
+            </p>
+          </div>
         </div>
 
-        <nav aria-label="Liens utiles">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-gold-300">
-            Liens utiles
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/80">
-            <li><Link href="/#mission" className="hover:text-white">Notre mission</Link></li>
-            <li><Link href="/evenements" className="hover:text-white">Événements</Link></li>
-            <li><Link href="/annonces" className="hover:text-white">Annonces</Link></li>
-            <li><Link href="/affiches" className="hover:text-white">Affiches</Link></li>
-            <li><Link href="/#contact" className="hover:text-white">Nous contacter</Link></li>
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-gold-300">
-            Confidentialité
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-white/70">
-            Vos données nous sont confiées avec soin. Nous collectons le
-            minimum nécessaire, avec votre accord, et ne partageons jamais vos
-            informations sans votre consentement.
-          </p>
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
+          <p>© {new Date().getFullYear()} Veilleurs de Sion — Église Mont-Sinaï. {t.footer.droits}</p>
+          <p className="font-display italic text-white/40">{t.footer.citation}</p>
         </div>
-      </div>
-
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">
-        © {new Date().getFullYear()} Veilleurs de Sion — Église Mont-Sinaï. Tous droits réservés.
       </div>
     </footer>
   );

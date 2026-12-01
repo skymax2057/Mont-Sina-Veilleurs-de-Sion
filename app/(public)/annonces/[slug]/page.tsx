@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublishedContentBySlug } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
+import { getI18n } from "@/lib/i18n";
 import { formatDateFR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -22,20 +23,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AnnonceDetailPage({ params }: Props) {
   const { slug } = await params;
-  const content = await getPublishedContentBySlug(slug);
+  const [{ lang, t }, content] = await Promise.all([
+    getI18n(),
+    getPublishedContentBySlug(slug),
+  ]);
   if (!content || content.type !== "ANNONCE") notFound();
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Link href="/annonces" className="text-sm text-brand-navy-700 hover:underline">
-        ← Toutes les annonces
+        ← {t.lists.annonces.title}
       </Link>
       <header className="mt-4">
-        <Badge variant="gold">Annonce</Badge>
-        <h1 className="mt-3 text-3xl font-bold text-brand-navy-900">{content.title}</h1>
+        <Badge variant="gold">{lang === "en" ? "News" : "Annonce"}</Badge>
+        <h1 className="mt-3 font-display text-3xl font-semibold text-brand-navy-900">{content.title}</h1>
         {content.publishedAt && (
           <p className="mt-2 text-sm text-ink-secondary">
-            Publié le {formatDateFR(content.publishedAt)}
+            {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
           </p>
         )}
       </header>

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { MapPin, CalendarDays } from "lucide-react";
 import { getPublishedContentBySlug } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
+import { getI18n } from "@/lib/i18n";
 import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -23,18 +24,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EvenementDetailPage({ params }: Props) {
   const { slug } = await params;
-  const content = await getPublishedContentBySlug(slug);
+  const [{ lang, t }, content] = await Promise.all([
+    getI18n(),
+    getPublishedContentBySlug(slug),
+  ]);
   if (!content || content.type !== "EVENEMENT") notFound();
   const ev = content.event;
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Link href="/evenements" className="text-sm text-brand-navy-700 hover:underline">
-        ← Tous les événements
+        ← {t.lists.evenements.title}
       </Link>
       <header className="mt-4">
-        <Badge variant="gold">Événement</Badge>
-        <h1 className="mt-3 text-3xl font-bold text-brand-navy-900">{content.title}</h1>
+        <Badge variant="gold">{lang === "en" ? "Event" : "Événement"}</Badge>
+        <h1 className="mt-3 text-3xl font-display font-semibold text-brand-navy-900">{content.title}</h1>
       </header>
 
       {content.coverMedia && (
@@ -70,7 +74,7 @@ export default async function EvenementDetailPage({ params }: Props) {
           )}
           {ev.registrationEnabled && (
             <div className="sm:col-span-2">
-              <Badge variant="success">Inscription ouverte</Badge>
+              <Badge variant="success">{t.lists.detail.inscriptionActive}</Badge>
             </div>
           )}
         </dl>
@@ -87,7 +91,7 @@ export default async function EvenementDetailPage({ params }: Props) {
 
       {content.publishedAt && (
         <p className="mt-8 text-xs text-ink-secondary">
-          Publié le {formatDateFR(content.publishedAt)}
+          {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
         </p>
       )}
     </article>

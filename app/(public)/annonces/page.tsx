@@ -1,13 +1,22 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
+import { getI18n } from "@/lib/i18n";
 import { formatDateFR } from "@/lib/utils";
 
-export const metadata = { title: "Annonces" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.lists.annonces.title, description: t.lists.annonces.desc };
+}
+
 export const dynamic = "force-dynamic";
 
 export default async function AnnoncesPage() {
-  const annonces = await getPublishedContents({ type: "ANNONCE", take: 50 });
+  const [{ t }, annonces] = await Promise.all([
+    getI18n(),
+    getPublishedContents({ type: "ANNONCE", take: 50 }),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -21,13 +30,10 @@ export default async function AnnoncesPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-900/80 to-brand-navy-900/30" />
         <div className="absolute inset-0 flex items-center px-6">
-          <h1 className="text-3xl font-bold text-white">Annonces</h1>
+          <h1 className="font-display text-3xl font-semibold text-white">{t.lists.annonces.title}</h1>
         </div>
       </div>
-      <p className="mt-2 max-w-2xl text-ink-secondary">
-        Toute l'actualité de la communauté : nouveautés, informations pratiques
-        et temps forts de l'église.
-      </p>
+      <p className="mt-2 max-w-2xl text-ink-secondary">{t.lists.annonces.desc}</p>
 
       {annonces.length === 0 ? (
         <div className="mt-10 flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-white py-16 text-center">
@@ -38,9 +44,7 @@ export default async function AnnoncesPage() {
             height={120}
             className="opacity-80"
           />
-          <p className="mt-4 text-ink-secondary">
-            Aucune annonce pour le moment — revenez bientôt !
-          </p>
+          <p className="mt-4 text-ink-secondary">{t.lists.annonces.empty}</p>
         </div>
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,16 +1,24 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
+import { getI18n } from "@/lib/i18n";
 import { formatDateTimeFR } from "@/lib/utils";
 
-export const metadata = { title: "Événements" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.lists.evenements.title, description: t.lists.evenements.desc };
+}
+
 export const dynamic = "force-dynamic";
 
 export default async function EvenementsPage() {
-  const [aVenir, passes] = await Promise.all([
+  const [{ t }, aVenir, passes] = await Promise.all([
+    getI18n(),
     getPublishedContents({ type: "EVENEMENT", upcoming: true, take: 50 }),
     getPublishedContents({ type: "EVENEMENT", upcoming: false, take: 20 }),
   ]);
+  const e = t.lists.evenements;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -24,31 +32,29 @@ export default async function EvenementsPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-900/80 to-brand-navy-900/30" />
         <div className="absolute inset-0 flex items-center px-6">
-          <h1 className="text-3xl font-bold text-white">Événements</h1>
+          <h1 className="font-display text-3xl font-semibold text-white">{e.title}</h1>
         </div>
       </div>
-      <p className="mt-2 max-w-2xl text-ink-secondary">
-        Cultes, réunions, temps de prière et rendez-vous de la communauté.
-      </p>
+      <p className="mt-2 max-w-2xl text-ink-secondary">{e.desc}</p>
 
-      <h2 className="mt-10 text-xl font-semibold text-brand-navy-900">À venir</h2>
+      <h2 className="mt-10 font-display text-xl font-semibold text-brand-navy-900">{e.aVenir}</h2>
       {aVenir.length === 0 ? (
         <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-ink-secondary">
-          Aucun événement à venir pour le moment.
+          {e.empty}
         </p>
       ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {aVenir.map((e) => (
+          {aVenir.map((item) => (
             <ContentCard
-              key={e.id}
-              type={e.type}
-              title={e.title}
-              slug={e.slug}
-              summary={e.summary}
+              key={item.id}
+              type={item.type}
+              title={item.title}
+              slug={item.slug}
+              summary={item.summary}
               basePath="/evenements"
-              meta={e.event?.startsAt ? formatDateTimeFR(e.event.startsAt) : undefined}
-              imageUrl={e.coverMedia ? `/${e.coverMedia.storageKey}` : null}
-              imageAlt={e.coverMedia?.altText}
+              meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
+              imageUrl={item.coverMedia ? `/${item.coverMedia.storageKey}` : null}
+              imageAlt={item.coverMedia?.altText}
             />
           ))}
         </div>
@@ -56,19 +62,19 @@ export default async function EvenementsPage() {
 
       {passes.length > 0 && (
         <>
-          <h2 className="mt-12 text-xl font-semibold text-ink-secondary">Passés</h2>
+          <h2 className="mt-12 font-display text-xl font-semibold text-ink-secondary">{e.passes}</h2>
           <div className="mt-4 grid gap-4 opacity-70 sm:grid-cols-2 lg:grid-cols-3">
-            {passes.map((e) => (
+            {passes.map((item) => (
               <ContentCard
-                key={e.id}
-                type={e.type}
-                title={e.title}
-                slug={e.slug}
-                summary={e.summary}
+                key={item.id}
+                type={item.type}
+                title={item.title}
+                slug={item.slug}
+                summary={item.summary}
                 basePath="/evenements"
-                meta={e.event?.startsAt ? formatDateTimeFR(e.event.startsAt) : undefined}
-                imageUrl={e.coverMedia ? `/${e.coverMedia.storageKey}` : null}
-                imageAlt={e.coverMedia?.altText}
+                meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
+                imageUrl={item.coverMedia ? `/${item.coverMedia.storageKey}` : null}
+                imageAlt={item.coverMedia?.altText}
               />
             ))}
           </div>

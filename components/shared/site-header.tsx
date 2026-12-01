@@ -1,56 +1,67 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { getI18n } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
 
-const NAV = [
-  { href: "/#mission", label: "Mission" },
-  { href: "/evenements", label: "Événements" },
-  { href: "/annonces", label: "Annonces" },
-  { href: "/affiches", label: "Affiches" },
-  { href: "/#contact", label: "Contact" },
-];
+export async function SiteHeader() {
+  const { lang, t } = await getI18n();
+  const NAV = [
+    { href: "/a-propos", label: t.nav.aPropos },
+    { href: "/evenements", label: t.nav.evenements },
+    { href: "/annonces", label: t.nav.annonces },
+    { href: "/galerie", label: t.nav.galerie },
+    { href: "/faq", label: t.nav.faq },
+    { href: "/contact", label: t.nav.contact },
+  ];
 
-export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/logo-mont-sinai.jpg"
-            alt="Logo Église Mont-Sinaï"
-            width={44}
-            height={44}
-            className="h-11 w-11 rounded-full object-cover"
-            priority
-          />
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-navy-900/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="relative">
+            <Image
+              src="/logo-mont-sinai.jpg"
+              alt="Logo Église Mont-Sinaï"
+              width={48}
+              height={48}
+              className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-gold-500/60 transition-shadow group-hover:ring-brand-gold-300"
+              priority
+            />
+          </span>
           <span className="leading-tight">
-            <span className="block text-sm font-semibold text-brand-navy-900">
+            <span className="block font-display text-base font-semibold tracking-wide text-white">
               Veilleurs de Sion
             </span>
-            <span className="block text-xs text-ink-secondary">
+            <span className="block text-[11px] uppercase tracking-[0.18em] text-brand-gold-300/80">
               Église Mont-Sinaï · C.I.M.P
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Navigation principale">
+        <nav
+          className="hidden items-center gap-7 lg:flex"
+          aria-label="Navigation principale"
+        >
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-ink-900 hover:text-brand-navy-700"
+              className="group relative text-sm font-medium text-white/75 transition-colors hover:text-white"
             >
               {item.label}
+              <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-brand-gold-400 transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <Link href="/connexion">Connexion</Link>
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher lang={lang} dark />
+          <Button asChild variant="ghost" size="sm" className="hidden text-white/80 hover:bg-white/10 hover:text-white sm:inline-flex">
+            <Link href="/connexion">{t.nav.connexion}</Link>
           </Button>
-          <Button asChild size="sm">
-            <Link href="/#contact">Nous contacter</Link>
+          <Button asChild size="sm" variant="gold">
+            <Link href="/contact">{t.nav.nousContacter}</Link>
           </Button>
         </div>
       </div>
