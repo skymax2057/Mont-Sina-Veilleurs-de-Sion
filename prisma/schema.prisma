@@ -39,6 +39,7 @@ model User {
   createdTasks  FollowUpTask[]     @relation("TaskCreator")
   authoredContents Content[]      @relation("ContentAuthor")
   reviewedContents Content[]      @relation("ContentReviewer")
+  contentHistory ContentStatusHistory[]
   uploadedMedia MediaAsset[]
   auditLogs     AuditLog[]
   notifications Notification[]
@@ -203,6 +204,7 @@ enum ContentStatus {
   BROUILLON
   A_VALIDER
   PUBLIE
+  REJETE
   ARCHIVE
 }
 
@@ -211,10 +213,13 @@ model Content {
   type          ContentType
   title         String
   slug          String        @unique
+  category      String?
   summary       String?
   body          String?
   coverMediaId  String?
+  coverMedia    MediaAsset?   @relation("ContentCover", fields: [coverMediaId], references: [id])
   status        ContentStatus @default(BROUILLON)
+  rejectionReason String?
   authorId      String
   author        User          @relation("ContentAuthor", fields: [authorId], references: [id])
   reviewerId    String?
@@ -226,6 +231,7 @@ model Content {
   archivedAt    DateTime?
 
   event Event?
+  statusHistory ContentStatusHistory[]
 
   @@index([status, publishedAt])
   @@index([type, status])
@@ -256,6 +262,22 @@ model Event {
   @@map("events")
 }
 
+// Historique des transitions de statut — alimente la timeline de revue.
+model ContentStatusHistory {
+  id         String        @id @default(cuid())
+  contentId  String
+  content    Content       @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  fromStatus ContentStatus
+  toStatus   ContentStatus
+  actorId    String?
+  actor      User?         @relation(fields: [actorId], references: [id])
+  note       String?
+  createdAt  DateTime      @default(now())
+
+  @@index([contentId, createdAt])
+  @@map("content_status_history")
+}
+
 model MediaAsset {
   id            String    @id @default(cuid())
   storageKey    String    @unique
@@ -267,6 +289,7 @@ model MediaAsset {
   copyrightNote String?
   uploadedById  String
   uploadedBy    User      @relation(fields: [uploadedById], references: [id])
+  coverOf       Content[] @relation("ContentCover")
   createdAt     DateTime  @default(now())
   archivedAt    DateTime?
 

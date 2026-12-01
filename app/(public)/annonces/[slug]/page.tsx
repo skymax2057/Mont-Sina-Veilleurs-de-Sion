@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublishedContentBySlug } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
-import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
+import { formatDateFR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 

@@ -200,6 +200,36 @@ async function main() {
     }
   }
 
+  // Contenus de test du workflow éditorial (brouillon + à valider)
+  const workflowSeeds = [
+    {
+      slug: "brouillon-reunion-jeunes",
+      status: "BROUILLON" as const,
+      title: "Réunion des jeunes (brouillon)",
+      summary: "Brouillon de travail pour la prochaine réunion des jeunes.",
+    },
+    {
+      slug: "a-valider-temoignage",
+      status: "A_VALIDER" as const,
+      title: "Témoignage à valider",
+      summary: "Un témoignage soumis pour validation éditoriale.",
+    },
+  ];
+  for (const item of workflowSeeds) {
+    await prisma.content.upsert({
+      where: { slug: item.slug },
+      update: { status: item.status, title: item.title, summary: item.summary },
+      create: {
+        slug: item.slug,
+        status: item.status,
+        title: item.title,
+        summary: item.summary,
+        type: "ANNONCE",
+        authorId: admin.id,
+      },
+    });
+  }
+
   console.log(`Seed terminé.`);
   console.log(`  Rôles : ${Object.keys(ROLES).length}`);
   console.log(`  Permissions : ${ALL_PERMISSIONS.length}`);
