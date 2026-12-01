@@ -23,8 +23,9 @@ export default async function TableauDeBordPage({
   const canTasks = hasPermission(user, PERMISSIONS.TASKS_READ);
   const canPeople = hasPermission(user, PERMISSIONS.PEOPLE_READ);
   const canPublish = hasPermission(user, PERMISSIONS.CONTENT_PUBLISH);
+  const canNotify = hasPermission(user, PERMISSIONS.NOTIFICATIONS_READ);
 
-  const [tasksLate, tasksUpcoming, newContacts, toReview] = await Promise.all([
+  const [tasksLate, tasksUpcoming, newContacts, toReview, unreadNotifs] = await Promise.all([
     canTasks
       ? prisma.followUpTask.count({
           where: { assignedToId: user?.id, status: { in: ["A_FAIRE", "EN_COURS"] }, dueAt: { lt: now } },
@@ -48,6 +49,13 @@ export default async function TableauDeBordPage({
     canPublish
       ? prisma.content.count({ where: { status: "A_VALIDER" } })
       : 0,
+    canNotify && user
+      ? prisma.notification.findMany({
+          where: { recipientId: user.id, readAt: null },
+          orderBy: { createdAt: "desc" },
+          take: 5,
+        })
+      : Promise.resolve([]),
   ]);
 
   const counters = [
@@ -128,6 +136,29 @@ export default async function TableauDeBordPage({
           )}
         </CardContent>
       </Card>
+
+      {canNotify && unreadNotifs.length > 0 && (
+        <Card>
+          <CardHeader className="flex-row items-center justify-between">
+            <CardTitle>Notifications récentes</CardTitle>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/notifications">Tout voir</Link>
+            </Button>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {unreadNotifs.map((n) => (
+              <Link
+                key={n.id}
+                href="/notifications"
+                className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2 text-sm hover:bg-surface-50"
+              >
+                <span className="text-ink-900">{n.type.replace(/[._]/g, " ")}</span>
+                <span className="text-xs text-ink-secondary">{formatDateTimeFR(n.createdAt)}</span>
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
