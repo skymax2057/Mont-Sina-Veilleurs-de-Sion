@@ -1,12 +1,14 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { verifyTicket } from "@/lib/mfa-ticket";
 
+// Le mot de passe est vérifié en amont (server action /connexion) puis un
+// ticket MFA signé est exigé ici — jamais de mot de passe dans ce flux.
 const credentialsSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(1),
+  ticket: z.string().min(10),
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -16,15 +18,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     Credentials({
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Mot de passe", type: "password" },
+        ticket: { label: "Ticket MFA", type: "text" },
       },
       async authorize(rawCredentials) {
         const parsed = credentialsSchema.safeParse(rawCredentials);
         if (!parsed.success) return null;
-        const { email, password } = parsed.data;
+        const { email, ticket } = parsed.data;
+
+        // Le ticket doit provenir du parcours MFA complet (étape "mfa").
+        const payload = await verifyTicket(ticket);
+        if (!payload || payload.stage !== "mfa") return null;
 
         const user = await prisma.user.findUnique({
-          where: { email: email.toLowerCase() },
+          where: { id: payload.uid },
           include: {
             userRoles: {
               include: {
@@ -38,10 +44,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           },
         });
 
-        if (!user || user.status !== "ACTIF") return null;
-
-        const valid = await bcrypt.compare(password, user.passwordHash);
-        if (!valid) return null;
+        // Double sécurité : l'email du ticket doit correspondre au compte.
+        if (!user || user.status !== "ACTIF" || user.email !== email.toLowerCase()) {
+          return null;
+        }
+        if (!user.mfaEnabled) return null; // MFA obligatoire : jamais de session sans 2FA
 
         const roles = user.userRoles.map((ur) => ur.role.code);
         const permissions = [
@@ -52,7 +59,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           ),
         ];
 
-        // Met à jour lastLoginAt sans bloquer la connexion en cas d'échec.
         prisma.user
           .update({ where: { id: user.id }, data: { lastLoginAt: new Date() } })
           .catch(() => {});

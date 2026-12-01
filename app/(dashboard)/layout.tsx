@@ -85,6 +85,9 @@ export default async function DashboardLayout({
                   .map((r) => ROLE_LABELS[r as RoleCode] ?? r)
                   .join(" · ") || "Aucun rôle"}
               </p>
+              <Link href="/parametres/securite" className="text-xs text-brand-navy-700 underline-offset-2 hover:underline">
+                Sécurité du compte
+              </Link>
             </div>
             <form
               action={async () => {

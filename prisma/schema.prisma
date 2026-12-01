@@ -30,6 +30,9 @@ model User {
   phone         String?
   status        UserStatus @default(ACTIF)
   lastLoginAt   DateTime?
+  // MFA TOTP (obligatoire) — secret chiffré AES-256-GCM, jamais en clair.
+  mfaSecret     String?
+  mfaEnabled    Boolean    @default(false)
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 

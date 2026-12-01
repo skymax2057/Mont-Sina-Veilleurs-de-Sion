@@ -8,6 +8,8 @@ const PROTECTED_PREFIXES = [
   "/personnes",
   "/contenus",
   "/administration",
+  "/notifications",
+  "/parametres",
 ];
 
 export default auth((req) => {
@@ -29,5 +31,13 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/tableau-de-bord/:path*", "/personnes/:path*", "/contenus/:path*", "/administration/:path*", "/connexion"],
+  matcher: [
+    "/tableau-de-bord/:path*",
+    "/personnes/:path*",
+    "/contenus/:path*",
+    "/administration/:path*",
+    "/notifications/:path*",
+    "/parametres/:path*",
+    "/connexion/:path*",
+  ],
 };

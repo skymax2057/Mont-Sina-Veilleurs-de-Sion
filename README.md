@@ -26,7 +26,8 @@ publique, annonces, événements et suivi pastoral confidentiel.
 ```bash
 npm install
 cp .env.example .env
-# Éditez .env : DATABASE_URL, AUTH_SECRET (openssl rand -base64 32)
+# Éditez .env : DATABASE_URL, AUTH_SECRET, MFA_SECRET_KEY
+# (openssl rand -base64 32 pour chacun)
 ```
 
 ### 3. Base de données (Docker)
@@ -51,6 +52,19 @@ npm run dev
 - Connexion équipe : http://localhost:3000/connexion
 - Admin démo : `admin@veilleurs-de-sion.local` / `Veilleurs2026!`
   (configurable via `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`)
+
+### Double authentification (MFA/TOTP)
+
+La MFA est **obligatoire** pour tous les comptes. Au premier login, après le
+mot de passe, l'utilisateur scanne un QR code avec une application
+d'authentification (Google Authenticator, Microsoft Authenticator, Authy…) et
+saisit le code à 6 chiffres. Aux connexions suivantes : email + mot de passe +
+code TOTP.
+
+- Secrets stockés **chiffrés** en base (AES-256-GCM, clé `MFA_SECRET_KEY`)
+- Tickets MFA signés HMAC (10 min, 5 tentatives max)
+- Pas de session Auth.js sans `mfaEnabled` — impossible de contourner
+- `/parametres/securite` : statut MFA + régénération du secret (mot de passe requis)
 
 ## Structure
 
