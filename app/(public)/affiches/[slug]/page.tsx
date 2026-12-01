@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getPublishedContentBySlug } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { getI18n } from "@/lib/i18n";
+import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +44,7 @@ export default async function AfficheDetailPage({ params }: Props) {
       {content.coverMedia && (
         <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-50">
           <Image
-            src={`/${content.coverMedia.storageKey}`}
+            src={mediaPublicUrl(content.coverMedia.storageKey)}
             alt={content.coverMedia.altText}
             fill
             className="object-cover"

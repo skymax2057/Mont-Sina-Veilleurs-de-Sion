@@ -42,3 +42,6 @@ next-env.d.ts
 dev.log
 cookies.txt
 public/uploads/
+
+# Sauvegardes locales
+backups/

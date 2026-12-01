@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { getLang } from "@/lib/i18n";
+import { PwaRegister } from "@/components/shared/pwa-register";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -16,12 +17,34 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.AUTH_URL ?? "http://localhost:3000"),
   title: {
     default: "Veilleurs de Sion — Église Mont-Sinaï",
     template: "%s — Veilleurs de Sion",
   },
   description:
     "Accueillir. Informer. Relier. Accompagner. Le portail de la communauté de l'Église Mont-Sinaï (C.I.M.P).",
+  openGraph: {
+    siteName: "Veilleurs de Sion",
+    locale: "fr_FR",
+    type: "website",
+    images: [{ url: "/images/hero-accueil.jpg", width: 1200, height: 630, alt: "Église Mont-Sinaï" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Veilleurs de Sion",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#071B4A",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default async function RootLayout({
@@ -34,6 +57,7 @@ export default async function RootLayout({
         className={`${fraunces.variable} ${manrope.variable} font-sans antialiased`}
       >
         {children}
+        <PwaRegister />
       </body>
     </html>
   );

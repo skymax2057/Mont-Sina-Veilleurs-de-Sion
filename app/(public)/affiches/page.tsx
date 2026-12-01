@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
 import { getI18n } from "@/lib/i18n";
+import { mediaPublicUrl } from "@/lib/storage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -43,7 +44,7 @@ export default async function AffichesPage() {
               slug={a.slug}
               summary={a.summary}
               basePath="/affiches"
-              imageUrl={a.coverMedia ? `/${a.coverMedia.storageKey}` : null}
+              imageUrl={a.coverMedia ? mediaPublicUrl(a.coverMedia.storageKey) : null}
               imageAlt={a.coverMedia?.altText}
             />
           ))}

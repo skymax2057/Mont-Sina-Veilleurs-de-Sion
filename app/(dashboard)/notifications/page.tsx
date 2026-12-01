@@ -20,12 +20,16 @@ const TYPE_LABELS: Record<string, string> = {
   "content.rejected": "Contenu rejeté",
   "content.published": "Contenu publié",
   "content.archived": "Contenu archivé",
+  "event.registration": "Nouvelle inscription",
+  "message.new": "Nouveau message",
 };
 
 function entityHref(n: { entityType: string | null; entityId: string | null }) {
   if (!n.entityType || !n.entityId) return null;
   if (n.entityType === "Person") return `/personnes/${n.entityId}`;
   if (n.entityType === "Content") return `/contenus/${n.entityId}`;
+  if (n.entityType === "Message") return `/messages/${n.entityId}`;
+  if (n.entityType === "Event") return "/contenus";
   return null;
 }
 

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
 import { getI18n } from "@/lib/i18n";
+import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -57,7 +58,7 @@ export default async function AnnoncesPage() {
               summary={a.summary}
               basePath="/annonces"
               meta={a.publishedAt ? formatDateFR(a.publishedAt) : undefined}
-              imageUrl={a.coverMedia ? `/${a.coverMedia.storageKey}` : null}
+              imageUrl={a.coverMedia ? mediaPublicUrl(a.coverMedia.storageKey) : null}
               imageAlt={a.coverMedia?.altText}
             />
           ))}

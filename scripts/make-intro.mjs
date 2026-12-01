@@ -2,7 +2,7 @@
 // + cartouche final logo sur navy. Nécessite ffmpeg dans le PATH.
 // Usage : node scripts/make-intro.mjs
 import { execSync } from "node:child_process";
-import { mkdirSync, rmSync, existsSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 

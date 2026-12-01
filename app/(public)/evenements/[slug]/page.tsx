@@ -8,6 +8,7 @@ import { getEventRegistrationStats } from "@/lib/event-registrations";
 import { RegistrationForm } from "../registration-form";
 import { Badge } from "@/components/ui/badge";
 import { getI18n } from "@/lib/i18n";
+import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -40,7 +41,8 @@ export default async function EvenementDetailPage({ params }: Props) {
       ev.startsAt > new Date() &&
       stats && stats.remaining !== 0
   );
-  const { seatsLeft: _seatsLeft, ...regLabels } = t.registration;
+  const { seatsLeft, ...regLabels } = t.registration;
+  void seatsLeft; // fonction non sérialisable — utilisée côté serveur uniquement
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -55,7 +57,7 @@ export default async function EvenementDetailPage({ params }: Props) {
       {content.coverMedia && (
         <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-50">
           <Image
-            src={`/${content.coverMedia.storageKey}`}
+            src={mediaPublicUrl(content.coverMedia.storageKey)}
             alt={content.coverMedia.altText}
             fill
             className="object-cover"
@@ -130,6 +132,34 @@ export default async function EvenementDetailPage({ params }: Props) {
         <p className="mt-8 text-xs text-ink-secondary">
           {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
         </p>
+      )}
+
+      {ev && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Event",
+              name: content.title,
+              description: content.summary ?? undefined,
+              startDate: ev.startsAt.toISOString(),
+              endDate: ev.endsAt?.toISOString(),
+              eventStatus: "https://schema.org/EventScheduled",
+              location: ev.locationName
+                ? {
+                    "@type": "Place",
+                    name: ev.locationName,
+                    address: ev.locationAddress ?? undefined,
+                  }
+                : undefined,
+              organizer: {
+                "@type": "Organization",
+                name: "Église Mont-Sinaï — C.I.M.P",
+              },
+            }),
+          }}
+        />
       )}
     </article>
   );

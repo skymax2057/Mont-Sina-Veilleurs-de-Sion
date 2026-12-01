@@ -8,6 +8,7 @@ import { ContentCard } from "@/components/shared/content-card";
 import { Reveal } from "@/components/shared/reveal";
 import { ContactForm } from "./contact-form";
 import { getI18n } from "@/lib/i18n";
+import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateTimeFR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -182,7 +183,7 @@ export default async function HomePage() {
                       {item.coverMedia && (
                         <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-50">
                           <Image
-                            src={`/${item.coverMedia.storageKey}`}
+                            src={mediaPublicUrl(item.coverMedia.storageKey)}
                             alt={item.coverMedia.altText}
                             fill
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -273,7 +274,7 @@ export default async function HomePage() {
                   slug={a.slug}
                   summary={a.summary}
                   basePath="/annonces"
-                  imageUrl={a.coverMedia ? `/${a.coverMedia.storageKey}` : null}
+                  imageUrl={a.coverMedia ? mediaPublicUrl(a.coverMedia.storageKey) : null}
                   imageAlt={a.coverMedia?.altText}
                 />
               </Reveal>

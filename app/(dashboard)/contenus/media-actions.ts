@@ -1,9 +1,8 @@
 "use server";
 
 import { randomUUID } from "crypto";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { revalidatePath } from "next/cache";
+import { putObject } from "@/lib/storage";
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
 import { requirePermission } from "@/lib/auth/permissions";
@@ -23,9 +22,9 @@ export type MediaFormState = {
 };
 
 /**
- * Upload d'un média vers public/uploads (stockage disque local — solution
- * de développement ; prévoir stockage objet/S3 en production).
- * L'alt text est exigé à la saisie et revérifié avant publication (US-04).
+ * Upload d'un média via lib/storage (disque local par défaut,
+ * S3 si configuré). L'alt text est exigé à la saisie et revérifié
+ * avant publication (US-04).
  */
 export async function uploadMediaAction(
   _prev: MediaFormState,
@@ -52,11 +51,8 @@ export async function uploadMediaAction(
 
   const ext = ALLOWED_MIME[file.type];
   const storageKey = `uploads/${randomUUID()}.${ext}`;
-  const absPath = path.join(process.cwd(), "public", storageKey);
-
-  await mkdir(path.dirname(absPath), { recursive: true });
   const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(absPath, buffer);
+  await putObject(storageKey, buffer, file.type);
 
   const media = await prisma.mediaAsset.create({
     data: {

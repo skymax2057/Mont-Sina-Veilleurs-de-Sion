@@ -50,6 +50,12 @@ export default async function DashboardLayout({
           </div>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation équipe">
+            <Link
+              href="/messages"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-900 hover:bg-surface-50 hover:text-brand-navy-700"
+            >
+              Messages
+            </Link>
             {visibleNav.map((item) => (
               <Link
                 key={item.href}

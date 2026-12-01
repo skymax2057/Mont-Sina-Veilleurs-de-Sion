@@ -49,6 +49,8 @@ model User {
   consentRecords ConsentRecord[]
   assignedPersons Person[]
   cancelledRegistrations EventRegistration[] @relation("RegistrationCanceller")
+  sentMessages     Message[] @relation("MessageSender")
+  receivedMessages Message[] @relation("MessageRecipient")
 
   @@index([status])
   @@map("users")
@@ -366,6 +368,22 @@ model AuditLog {
   @@index([actorId, occurredAt])
   @@index([occurredAt])
   @@map("audit_logs")
+}
+
+model Message {
+  id          String    @id @default(cuid())
+  senderId    String
+  sender      User      @relation("MessageSender", fields: [senderId], references: [id])
+  recipientId String
+  recipient   User      @relation("MessageRecipient", fields: [recipientId], references: [id])
+  subject     String
+  body        String
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([recipientId, readAt])
+  @@index([senderId, createdAt])
+  @@map("messages")
 }
 
 model Notification {

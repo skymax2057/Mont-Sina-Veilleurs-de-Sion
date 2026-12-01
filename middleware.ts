@@ -10,6 +10,7 @@ const PROTECTED_PREFIXES = [
   "/administration",
   "/notifications",
   "/parametres",
+  "/messages",
 ];
 
 export default auth((req) => {
@@ -38,6 +39,7 @@ export const config = {
     "/administration/:path*",
     "/notifications/:path*",
     "/parametres/:path*",
+    "/messages/:path*",
     "/connexion/:path*",
   ],
 };

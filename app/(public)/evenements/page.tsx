@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
 import { getI18n } from "@/lib/i18n";
+import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateTimeFR } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,7 +54,7 @@ export default async function EvenementsPage() {
               summary={item.summary}
               basePath="/evenements"
               meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
-              imageUrl={item.coverMedia ? `/${item.coverMedia.storageKey}` : null}
+              imageUrl={item.coverMedia ? mediaPublicUrl(item.coverMedia.storageKey) : null}
               imageAlt={item.coverMedia?.altText}
             />
           ))}
@@ -73,7 +74,7 @@ export default async function EvenementsPage() {
                 summary={item.summary}
                 basePath="/evenements"
                 meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
-                imageUrl={item.coverMedia ? `/${item.coverMedia.storageKey}` : null}
+                imageUrl={item.coverMedia ? mediaPublicUrl(item.coverMedia.storageKey) : null}
                 imageAlt={item.coverMedia?.altText}
               />
             ))}

@@ -112,6 +112,36 @@ types/               # augmentation next-auth (rôles, permissions)
 | `npm run lint` | ESLint |
 | `npx prisma studio` | Inspection de la base |
 | `npm run db:seed` | Rôles + permissions + admin démo |
+| `npm run test:smoke` | Recette automatisée (routes, API, auth) |
+| `npm run db:backup` | Dump PostgreSQL compressé dans `backups/` |
+
+### Sauvegarde & restauration
+
+```bash
+npm run db:backup   # → backups/veilleurs-YYYYMMDD-HHmm.sql.gz (rétention 14 j)
+# Restauration :
+gunzip -c backups/veilleurs-XXX.sql.gz | docker compose exec -T db psql -U postgres -d veilleurs_de_sion
+```
+
+### Stockage S3 (production)
+
+Par défaut les médias uploadés vont dans `public/uploads/` (gitignoré).
+Pour un stockage objet, renseignez `S3_BUCKET`, `S3_REGION`,
+`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` et `S3_PUBLIC_URL`
+(détails dans `.env.example`). Compatible AWS S3, Cloudflare R2, MinIO.
+
+### Cron d'archivage
+
+`GET /api/cron/archive-expired` (header `Authorization: Bearer $CRON_SECRET`)
+archive les contenus expirés. À planifier quotidiennement
+(Vercel Cron, Task Scheduler…).
+
+### PWA & SEO
+
+- `app/manifest.ts` + `public/sw.js` : installable, hors-ligne léger.
+- `sitemap.xml` / `robots.txt` générés automatiquement ; les contenus
+  expirés sont exclus du sitemap.
+- Recette des 5 parcours critiques : `docs/recette-checklist.md`.
 
 ## Feuille de route
 
