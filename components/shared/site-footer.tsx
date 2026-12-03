@@ -34,7 +34,7 @@ export async function SiteFooter() {
           <div>
             <div className="flex items-center gap-3">
               <Image
-                src="/logo-mont-sinai.jpg"
+                src="/logo-sion.jpg"
                 alt=""
                 width={52}
                 height={52}
@@ -85,7 +85,7 @@ export async function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} Veilleurs de Sion — Église Mont-Sinaï. {t.footer.droits}</p>
+          <p>© {new Date().getFullYear()} Veilleurs de Sion — Église Sion. {t.footer.droits}</p>
           <p className="font-display italic text-white/40">{t.footer.citation}</p>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { buildQrDataUrl } from "@/lib/mfa";
 import { decryptSecret } from "@/lib/crypto";
 import { RegenerateForm } from "./regenerate-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { PageHeader } from "@/components/shared/page-header";
 
 export const metadata = { title: "Sécurité du compte" };
 export const dynamic = "force-dynamic";
@@ -31,12 +32,10 @@ export default async function SecuritePage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-semibold text-brand-navy-900">Sécurité du compte</h1>
-        <p className="mt-1 text-sm text-ink-secondary">
-          Double authentification (TOTP) — obligatoire sur Veilleurs de Sion.
-        </p>
-      </div>
+      <PageHeader
+        title="Sécurité du compte"
+        description="Double authentification (TOTP) — obligatoire sur Veilleurs de Sion."
+      />
 
       <Card>
         <CardHeader>

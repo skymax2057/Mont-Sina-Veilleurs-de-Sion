@@ -1,0 +1,7 @@
+export const MAX_MEDIA_SIZE_BYTES = 5 * 1024 * 1024;
+export const ALLOWED_MEDIA_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+export const ALLOWED_MEDIA_EXTENSIONS: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Bell } from "lucide-react";
 import { requirePermission, hasPermission } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/prisma";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateTimeFR } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/page-header";
+import { EmptyState } from "@/components/shared/empty-state";
 import { markNotificationReadAction, markAllNotificationsReadAction } from "./actions";
 
 export const metadata = { title: "Notifications" };
@@ -24,12 +27,12 @@ const TYPE_LABELS: Record<string, string> = {
   "message.new": "Nouveau message",
 };
 
-function entityHref(n: { entityType: string | null; entityId: string | null }) {
-  if (!n.entityType || !n.entityId) return null;
-  if (n.entityType === "Person") return `/personnes/${n.entityId}`;
-  if (n.entityType === "Content") return `/contenus/${n.entityId}`;
-  if (n.entityType === "Message") return `/messages/${n.entityId}`;
-  if (n.entityType === "Event") return "/contenus";
+function entityHref(notification: { entityType: string | null; entityId: string | null }) {
+  if (!notification.entityType || !notification.entityId) return null;
+  if (notification.entityType === "Person") return `/personnes/${notification.entityId}`;
+  if (notification.entityType === "Content") return `/contenus/${notification.entityId}`;
+  if (notification.entityType === "Message") return `/messages/${notification.entityId}`;
+  if (notification.entityType === "Event") return "/contenus";
   return null;
 }
 
@@ -43,51 +46,59 @@ export default async function NotificationsPage() {
     orderBy: { createdAt: "desc" },
     take: 100,
   });
-  const unread = notifications.filter((n) => !n.readAt).length;
+  const unread = notifications.filter((notification) => !notification.readAt).length;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-brand-navy-900">Notifications</h1>
-          <p className="mt-1 text-ink-secondary">
-            {unread > 0 ? `${unread} notification${unread > 1 ? "s" : ""} non lue${unread > 1 ? "s" : ""}` : "Tout est lu. Belle journée !"}
-          </p>
-        </div>
-        {unread > 0 && (
-          <form action={markAllNotificationsReadAction}>
-            <Button type="submit" variant="outline" size="sm">
-              Tout marquer comme lu
-            </Button>
-          </form>
-        )}
-      </div>
+      <PageHeader
+        title="Notifications"
+        description={
+          unread > 0
+            ? `${unread} notification${unread > 1 ? "s" : ""} non lue${unread > 1 ? "s" : ""}`
+            : "Tout est lu. Belle journée !"
+        }
+        actions={
+          unread > 0 ? (
+            <form action={markAllNotificationsReadAction}>
+              <Button type="submit" variant="outline" size="sm">
+                Tout marquer comme lu
+              </Button>
+            </form>
+          ) : undefined
+        }
+      />
 
       {notifications.length === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center text-ink-secondary">
-            Aucune notification pour le moment.
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={<Bell className="h-5 w-5" aria-hidden />}
+          title="Aucune notification"
+          description="Aucune notification pour le moment."
+        />
       ) : (
-        <div className="space-y-2">
-          {notifications.map((n) => {
-            const href = entityHref(n);
+        <div className="space-y-3">
+          {notifications.map((notification) => {
+            const href = entityHref(notification);
             const allowed =
-              n.entityType === "Person" ? canPeople : n.entityType === "Content" ? canContent : true;
+              notification.entityType === "Person"
+                ? canPeople
+                : notification.entityType === "Content"
+                  ? canContent
+                  : true;
             const inner = (
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className={`text-sm ${n.readAt ? "text-ink-secondary" : "font-medium text-ink-900"}`}>
-                    {TYPE_LABELS[n.type] ?? n.type}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className={`text-sm ${notification.readAt ? "text-muted-foreground" : "font-semibold text-foreground"}`}>
+                    {TYPE_LABELS[notification.type] ?? notification.type}
                   </p>
-                  <p className="text-xs text-ink-secondary">{formatDateTimeFR(n.createdAt)}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {formatDateTimeFR(notification.createdAt)}
+                  </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  {!n.readAt && <Badge variant="gold">Nouvelle</Badge>}
-                  {!n.readAt && (
+                <div className="flex shrink-0 items-center gap-2">
+                  {!notification.readAt && <Badge variant="gold">Nouvelle</Badge>}
+                  {!notification.readAt && (
                     <form action={markNotificationReadAction}>
-                      <input type="hidden" name="id" value={n.id} />
+                      <input type="hidden" name="id" value={notification.id} />
                       <Button type="submit" variant="ghost" size="sm">
                         Marquer lue
                       </Button>
@@ -97,9 +108,18 @@ export default async function NotificationsPage() {
               </div>
             );
             return (
-              <Card key={n.id} className={!n.readAt ? "border-brand-gold-500/40" : ""}>
+              <Card
+                key={notification.id}
+                className={!notification.readAt ? "border-brand-gold-500/40 bg-brand-gold-100/30" : "border-border bg-surface"}
+              >
                 <CardContent className="py-3">
-                  {href && allowed ? <Link href={href} className="block hover:opacity-80">{inner}</Link> : inner}
+                  {href && allowed ? (
+                    <Link href={href} className="block rounded-lg hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
+                      {inner}
+                    </Link>
+                  ) : (
+                    inner
+                  )}
                 </CardContent>
               </Card>
             );

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { CalendarDays } from "lucide-react";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
+import { EmptyState } from "@/components/shared/empty-state";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateTimeFR } from "@/lib/utils";
@@ -40,9 +42,12 @@ export default async function EvenementsPage() {
 
       <h2 className="mt-10 font-display text-xl font-semibold text-brand-navy-900">{e.aVenir}</h2>
       {aVenir.length === 0 ? (
-        <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-ink-secondary">
-          {e.empty}
-        </p>
+        <EmptyState
+          className="mt-4"
+          icon={<CalendarDays className="h-5 w-5" aria-hidden />}
+          title={e.aVenir}
+          description={e.empty}
+        />
       ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {aVenir.map((item) => (

@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PERMISSIONS, ROLE_LABELS, type RoleCode } from "@/lib/permissions";
 import { formatDateFR } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/page-header";
+import { StatusMessage } from "@/components/shared/status-message";
 import {
   createUserAction,
   updateUserRolesAction,
@@ -72,25 +74,20 @@ export default async function AdministrationPage({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-brand-navy-900">Administration</h1>
-          <p className="mt-1 text-ink-secondary">
-            Utilisateurs, rôles, permissions et journal d'audit — chaque action
-            est tracée.
-          </p>
-        </div>
-        {canReadAudit && (
-          <Button asChild variant="outline">
-            <Link href="/administration/audit">Journal d'audit</Link>
-          </Button>
-        )}
-      </div>
+      <PageHeader
+        title="Administration"
+        description="Utilisateurs, rôles, permissions et journal d'audit — chaque action est tracée."
+        actions={
+          canReadAudit ? (
+            <Button asChild variant="outline">
+              <Link href="/administration/audit">Journal d'audit</Link>
+            </Button>
+          ) : undefined
+        }
+      />
 
       {erreur && erreurMessages[erreur] && (
-        <p className="rounded-lg bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
-          {erreurMessages[erreur]}
-        </p>
+        <StatusMessage variant="error">{erreurMessages[erreur]}</StatusMessage>
       )}
 
       {/* ---------- Utilisateurs ---------- */}
@@ -122,7 +119,7 @@ export default async function AdministrationPage({
           </CardContent>
         </Card>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-ink-secondary">

@@ -1,25 +1,13 @@
 "use server";
 
-import { randomUUID } from "crypto";
 import { revalidatePath } from "next/cache";
-import { putObject } from "@/lib/storage";
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
 import { requirePermission } from "@/lib/auth/permissions";
 import { PERMISSIONS } from "@/lib/permissions";
+import { saveMediaUpload, type MediaUploadResult } from "@/lib/media-upload";
 
-const MAX_SIZE = 5 * 1024 * 1024; // 5 Mo
-const ALLOWED_MIME: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
-
-export type MediaFormState = {
-  status: "idle" | "success" | "error";
-  message?: string;
-  mediaId?: string;
-};
+export type MediaFormState = MediaUploadResult;
 
 /**
  * Upload d'un média via lib/storage (disque local par défaut,
@@ -31,50 +19,7 @@ export async function uploadMediaAction(
   formData: FormData
 ): Promise<MediaFormState> {
   const user = await requirePermission(PERMISSIONS.MEDIA_WRITE);
-
-  const file = formData.get("file");
-  const altText = String(formData.get("altText") ?? "").trim();
-  const copyrightNote = String(formData.get("copyrightNote") ?? "").trim();
-
-  if (!(file instanceof File) || file.size === 0) {
-    return { status: "error", message: "Merci de sélectionner un fichier image." };
-  }
-  if (!ALLOWED_MIME[file.type]) {
-    return { status: "error", message: "Format non supporté (JPEG, PNG ou WebP)." };
-  }
-  if (file.size > MAX_SIZE) {
-    return { status: "error", message: "Le fichier dépasse 5 Mo." };
-  }
-  if (altText.length < 3) {
-    return { status: "error", message: "Le texte alternatif est obligatoire." };
-  }
-
-  const ext = ALLOWED_MIME[file.type];
-  const storageKey = `uploads/${randomUUID()}.${ext}`;
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await putObject(storageKey, buffer, file.type);
-
-  const media = await prisma.mediaAsset.create({
-    data: {
-      storageKey,
-      mimeType: file.type,
-      sizeBytes: file.size,
-      altText,
-      copyrightNote: copyrightNote || null,
-      uploadedById: user.id,
-    },
-  });
-
-  await writeAuditLog({
-    actorId: user.id,
-    action: "media.uploaded",
-    entityType: "MediaAsset",
-    entityId: media.id,
-    metadata: { mimeType: file.type, sizeBytes: file.size },
-  });
-
-  revalidatePath("/contenus");
-  return { status: "success", message: "Visuel ajouté.", mediaId: media.id };
+  return saveMediaUpload(user, formData);
 }
 
 /** Met à jour l'alt text et la note de droits d'un média existant. */

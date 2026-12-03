@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { getI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { MobileNav } from "@/components/shared/mobile-nav";
 
 export async function SiteHeader() {
   const { lang, t } = await getI18n();
@@ -21,8 +22,8 @@ export async function SiteHeader() {
         <Link href="/" className="group flex items-center gap-3">
           <span className="relative">
             <Image
-              src="/logo-mont-sinai.jpg"
-              alt="Logo Église Mont-Sinaï"
+              src="/logo-sion.jpg"
+              alt="Logo Église Sion"
               width={48}
               height={48}
               className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-gold-500/60 transition-shadow group-hover:ring-brand-gold-300"
@@ -34,7 +35,7 @@ export async function SiteHeader() {
               Veilleurs de Sion
             </span>
             <span className="block text-[11px] uppercase tracking-[0.18em] text-brand-gold-300/80">
-              Église Mont-Sinaï · C.I.M.P
+              Église Sion · C.I.M.P
             </span>
           </span>
         </Link>
@@ -57,12 +58,17 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher lang={lang} dark />
-          <Button asChild variant="ghost" size="sm" className="hidden text-white/80 hover:bg-white/10 hover:text-white sm:inline-flex">
+          <Button asChild variant="ghost" size="sm" className="hidden text-white/80 hover:bg-white/10 hover:text-white md:inline-flex">
             <Link href="/connexion">{t.nav.connexion}</Link>
           </Button>
-          <Button asChild size="sm" variant="gold">
+          <Button asChild size="sm" variant="gold" className="hidden sm:inline-flex">
             <Link href="/contact">{t.nav.nousContacter}</Link>
           </Button>
+          <MobileNav
+            items={[...NAV, { href: "/connexion", label: t.nav.connexion }]}
+            dark
+            label="Ouvrir la navigation"
+          />
         </div>
       </div>
     </header>

@@ -72,7 +72,7 @@ export default async function ConfigurerMfaPage({
         </CardContent>
       </Card>
       <p className="mt-6 flex items-center gap-2 text-xs text-white/50">
-        <Image src="/logo-mont-sinai.jpg" alt="" width={20} height={20} className="rounded-full" />
+        <Image src="/logo-sion.jpg" alt="" width={20} height={20} className="rounded-full" />
         Veilleurs de Sion — espace sécurisé
       </p>
     </div>

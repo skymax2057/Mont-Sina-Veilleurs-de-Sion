@@ -138,7 +138,7 @@ async function main() {
     { storageKey: "images/evenement-communaute.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Communauté réunie lors d'un événement", file: "evenement-communaute.jpg" },
     { storageKey: "images/annonce-lumiere.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Lumière et accueil dans la communauté", file: "annonce-lumiere.jpg" },
     { storageKey: "images/priere-espoir.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Moment de prière et d'espérance", file: "priere-espoir.jpg" },
-    { storageKey: "images/hero-accueil.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Accueil chaleureux à l'Église Mont-Sinaï", file: "hero-accueil.jpg" },
+    { storageKey: "images/hero-accueil.jpg", mimeType: "image/jpeg", sizeBytes: 0, altText: "Accueil chaleureux à l'Église Sion", file: "hero-accueil.jpg" },
     { storageKey: "images/empty-state-dove.png", mimeType: "image/png", sizeBytes: 0, altText: "Colombe, symbole de paix et d'accueil", file: "empty-state-dove.png" },
   ];
   const mediaIds = new Map<string, string>();
@@ -151,7 +151,7 @@ async function main() {
         mimeType: m.mimeType,
         sizeBytes: m.sizeBytes,
         altText: m.altText,
-        copyrightNote: "Banque d'images Mont-Sinaï",
+        copyrightNote: "Banque d'images Sion",
         uploadedById: admin.id,
       },
     });
@@ -177,7 +177,7 @@ async function main() {
       event: {
         startsAt: nextSunday(now),
         endsAt: null,
-        locationName: "Temple Mont-Sinaï",
+        locationName: "Temple Sion",
         locationAddress: "Cotonou, Bénin",
         registrationEnabled: false,
         status: "PLANIFIE" as const,
@@ -197,7 +197,7 @@ async function main() {
       event: {
         startsAt: inDays(12),
         endsAt: null,
-        locationName: "Temple Mont-Sinaï",
+        locationName: "Temple Sion",
         locationAddress: "Cotonou, Bénin",
         registrationEnabled: true,
         capacity: 300,

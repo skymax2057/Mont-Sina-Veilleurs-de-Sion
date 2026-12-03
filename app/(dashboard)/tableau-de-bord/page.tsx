@@ -1,4 +1,11 @@
 import Link from "next/link";
+import {
+  AlarmClock,
+  Bell,
+  CalendarClock,
+  FileCheck2,
+  UserPlus,
+} from "lucide-react";
 import { getSessionUser, hasPermission } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +13,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateTimeFR } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/page-header";
+import { StatusMessage } from "@/components/shared/status-message";
+import { StatCard } from "@/components/dashboard/stat-card";
+import { ProgressCard } from "@/components/dashboard/progress-card";
 
 export const metadata = { title: "Tableau de bord" };
 export const dynamic = "force-dynamic";
@@ -25,135 +36,227 @@ export default async function TableauDeBordPage({
   const canPublish = hasPermission(user, PERMISSIONS.CONTENT_PUBLISH);
   const canNotify = hasPermission(user, PERMISSIONS.NOTIFICATIONS_READ);
 
-  const [tasksLate, tasksUpcoming, newContacts, toReview, unreadNotifs] = await Promise.all([
-    canTasks
-      ? prisma.followUpTask.count({
-          where: { assignedToId: user?.id, status: { in: ["A_FAIRE", "EN_COURS"] }, dueAt: { lt: now } },
-        })
-      : 0,
-    canTasks
-      ? prisma.followUpTask.findMany({
-          where: {
-            assignedToId: user?.id,
-            status: { in: ["A_FAIRE", "EN_COURS"] },
-            dueAt: { gte: now, lte: in7days },
-          },
-          include: { person: { select: { id: true, preferredName: true, firstName: true, lastName: true } } },
-          orderBy: { dueAt: "asc" },
-          take: 10,
-        })
-      : [],
-    canPeople
-      ? prisma.person.count({ where: { pastoralStatus: "NOUVEAU", archivedAt: null } })
-      : 0,
-    canPublish
-      ? prisma.content.count({ where: { status: "A_VALIDER" } })
-      : 0,
-    canNotify && user
-      ? prisma.notification.findMany({
-          where: { recipientId: user.id, readAt: null },
-          orderBy: { createdAt: "desc" },
-          take: 5,
-        })
-      : Promise.resolve([]),
-  ]);
+  const [tasksLate, tasksSoon, tasksCompleted, tasksOpen, actionTasks, newContacts, toReview, unreadNotifs] =
+    await Promise.all([
+      canTasks && user
+        ? prisma.followUpTask.count({
+            where: {
+              assignedToId: user.id,
+              status: { in: ["A_FAIRE", "EN_COURS"] },
+              dueAt: { lt: now },
+            },
+          })
+        : 0,
+      canTasks && user
+        ? prisma.followUpTask.count({
+            where: {
+              assignedToId: user.id,
+              status: { in: ["A_FAIRE", "EN_COURS"] },
+              dueAt: { gte: now, lte: in7days },
+            },
+          })
+        : 0,
+      canTasks && user
+        ? prisma.followUpTask.count({
+            where: { assignedToId: user.id, status: "TERMINEE" },
+          })
+        : 0,
+      canTasks && user
+        ? prisma.followUpTask.count({
+            where: { assignedToId: user.id, status: { in: ["A_FAIRE", "EN_COURS"] } },
+          })
+        : 0,
+      canTasks && user
+        ? prisma.followUpTask.findMany({
+            where: {
+              assignedToId: user.id,
+              status: { in: ["A_FAIRE", "EN_COURS"] },
+              dueAt: { lte: in7days },
+            },
+            include: {
+              person: { select: { id: true, preferredName: true, firstName: true, lastName: true } },
+            },
+            orderBy: { dueAt: "asc" },
+            take: 8,
+          })
+        : [],
+      canPeople
+        ? prisma.person.count({ where: { pastoralStatus: "NOUVEAU", archivedAt: null } })
+        : 0,
+      canPublish
+        ? prisma.content.count({ where: { status: "A_VALIDER" } })
+        : 0,
+      canNotify && user
+        ? prisma.notification.findMany({
+            where: { recipientId: user.id, readAt: null },
+            orderBy: { createdAt: "desc" },
+            take: 5,
+          })
+        : Promise.resolve([]),
+    ]);
 
   const counters = [
-    { label: "Tâches en retard", value: tasksLate, perm: canTasks, href: "/personnes" },
-    { label: "Tâches sous 7 jours", value: tasksUpcoming.length, perm: canTasks, href: "/personnes" },
-    { label: "Nouveaux contacts", value: newContacts, perm: canPeople, href: "/personnes" },
-    { label: "Contenus à valider", value: toReview, perm: canPublish, href: "/contenus?statut=A_VALIDER" },
-  ];
+    {
+      label: "Tâches en retard",
+      value: tasksLate,
+      icon: <AlarmClock className="h-5 w-5" aria-hidden />,
+      href: "/personnes",
+      hint: "Suivi pastoral à reprendre",
+    },
+    {
+      label: "Tâches sous 7 jours",
+      value: tasksSoon,
+      icon: <CalendarClock className="h-5 w-5" aria-hidden />,
+      href: "/personnes",
+      hint: "Échéances proches",
+    },
+    {
+      label: "Nouveaux contacts",
+      value: newContacts,
+      icon: <UserPlus className="h-5 w-5" aria-hidden />,
+      href: "/personnes",
+      hint: "Fiches à accueillir",
+    },
+    {
+      label: "Contenus à valider",
+      value: toReview,
+      icon: <FileCheck2 className="h-5 w-5" aria-hidden />,
+      href: "/contenus?statut=A_VALIDER",
+      hint: "Brouillons en attente",
+    },
+  ].filter((counter) =>
+    counter.label === "Tâches en retard" || counter.label === "Tâches sous 7 jours"
+      ? canTasks
+      : counter.label === "Nouveaux contacts"
+        ? canPeople
+        : canPublish
+  );
+
+  const taskTotal = tasksCompleted + tasksOpen;
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-brand-navy-900">Bonjour {user?.name}</h1>
-        <p className="mt-1 text-ink-secondary">
-          Voici vos priorités du jour. Chaque action est traçable et réversible.
-        </p>
-      </div>
+      <PageHeader
+        title={`Bonjour ${user?.name ?? ""}`.trim()}
+        description="Voici vos priorités du jour. Chaque action est traçable et réversible."
+      />
 
       {erreur === "acces-refuse" && (
-        <p className="rounded-lg bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
+        <StatusMessage variant="error">
           Vous n'avez pas accès à cette section.
-        </p>
+        </StatusMessage>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {counters.map((c) => (
-          <Link key={c.label} href={c.perm ? c.href : "#"}>
-            <Card className={c.perm ? "transition-shadow hover:shadow-md" : "opacity-60"}>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-ink-secondary">
-                  {c.label}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-3xl font-bold text-brand-navy-900">{c.perm ? c.value : "—"}</p>
+      {counters.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {counters.map((counter) => (
+            <StatCard
+              key={counter.label}
+              label={counter.label}
+              value={counter.value}
+              icon={counter.icon}
+              href={counter.href}
+              hint={counter.hint}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+        <Card className="border-border bg-surface">
+          <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
+            <CardTitle className="text-lg">Mes prochaines actions</CardTitle>
+            {canPeople && (
+              <Button asChild variant="outline" size="sm">
+                <Link href="/personnes">Voir les personnes</Link>
+              </Button>
+            )}
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {actionTasks.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-border bg-surface-subtle px-4 py-8 text-center">
+                <p className="text-sm font-medium text-foreground">Aucune action urgente</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {canTasks
+                    ? "Aucune tâche à venir sous 7 jours. Belle semaine !"
+                    : "Vous n'avez pas accès aux tâches assignées."}
+                </p>
+              </div>
+            ) : (
+              actionTasks.map((task) => {
+                const isLate = task.dueAt < now;
+                const personName =
+                  [task.person.firstName, task.person.lastName].filter(Boolean).join(" ") ||
+                  task.person.preferredName;
+                return (
+                  <Link
+                    key={task.id}
+                    href={`/personnes/${task.person.id}`}
+                    className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-brand-gold-500/50 hover:bg-brand-gold-100/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-foreground">{task.title}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {personName} · {formatDateTimeFR(task.dueAt)}
+                      </p>
+                    </div>
+                    <Badge variant={isLate ? "danger" : "gold"}>
+                      {isLate ? "En retard" : "À venir"}
+                    </Badge>
+                  </Link>
+                );
+              })
+            )}
+          </CardContent>
+        </Card>
+
+        <div className="space-y-6">
+          {canTasks && (
+            <ProgressCard
+              title="Avancement des tâches"
+              completed={tasksCompleted}
+              total={taskTotal}
+              href="/personnes"
+              emptyLabel="Aucune tâche assignée pour le moment."
+            />
+          )}
+          {canNotify && unreadNotifs.length === 0 && (
+            <Card className="border-border bg-surface">
+              <CardContent className="flex items-center gap-3 py-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-success/10 text-success">
+                  <Bell className="h-5 w-5" aria-hidden />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Notifications à jour</p>
+                  <p className="text-xs text-muted-foreground">Aucune notification non lue.</p>
+                </div>
               </CardContent>
             </Card>
-          </Link>
-        ))}
+          )}
+        </div>
       </div>
 
-      <Card>
-        <CardHeader className="flex-row items-center justify-between">
-          <CardTitle>Mes prochaines actions</CardTitle>
-          <Button asChild variant="outline" size="sm">
-            <Link href="/personnes">Voir les personnes</Link>
-          </Button>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {tasksUpcoming.length === 0 ? (
-            <p className="text-sm text-ink-secondary">
-              Aucune tâche à venir sous 7 jours. Belle semaine !
-            </p>
-          ) : (
-            tasksUpcoming.map((t) => {
-              const isLate = t.dueAt < now;
-              const pname =
-                [t.person.firstName, t.person.lastName].filter(Boolean).join(" ") ||
-                t.person.preferredName;
-              return (
-                <Link
-                  key={t.id}
-                  href={`/personnes/${t.person.id}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 p-3 text-sm hover:bg-surface-50"
-                >
-                  <div>
-                    <p className="font-medium text-ink-900">{t.title}</p>
-                    <p className="text-xs text-ink-secondary">
-                      {pname} · {formatDateTimeFR(t.dueAt)}
-                    </p>
-                  </div>
-                  <Badge variant={isLate ? "danger" : "outline"}>
-                    {isLate ? "En retard" : "À venir"}
-                  </Badge>
-                </Link>
-              );
-            })
-          )}
-        </CardContent>
-      </Card>
-
       {canNotify && unreadNotifs.length > 0 && (
-        <Card>
-          <CardHeader className="flex-row items-center justify-between">
-            <CardTitle>Notifications récentes</CardTitle>
+        <Card className="border-border bg-surface">
+          <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
+            <CardTitle className="text-lg">Notifications récentes</CardTitle>
             <Button asChild variant="outline" size="sm">
               <Link href="/notifications">Tout voir</Link>
             </Button>
           </CardHeader>
           <CardContent className="space-y-2">
-            {unreadNotifs.map((n) => (
+            {unreadNotifs.map((notification) => (
               <Link
-                key={n.id}
+                key={notification.id}
                 href="/notifications"
-                className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2 text-sm hover:bg-surface-50"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border px-4 py-3 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
               >
-                <span className="text-ink-900">{n.type.replace(/[._]/g, " ")}</span>
-                <span className="text-xs text-ink-secondary">{formatDateTimeFR(n.createdAt)}</span>
+                <span className="min-w-0 truncate font-medium text-foreground">
+                  {notification.type.replace(/[._]/g, " ")}
+                </span>
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  {formatDateTimeFR(notification.createdAt)}
+                </span>
               </Link>
             ))}
           </CardContent>

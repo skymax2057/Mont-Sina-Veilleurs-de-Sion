@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
 import { requirePermission, getSessionUser } from "@/lib/auth/permissions";
 import { PERMISSIONS } from "@/lib/permissions";
+import { sendNotificationEmail, getSiteUrl } from "@/lib/email";
 
 // ---------- Utilisateurs ----------
 
@@ -40,6 +41,23 @@ export async function createUserAction(formData: FormData) {
     action: "user.created",
     entityType: "User",
     entityId: newUser.id,
+  });
+
+  await sendNotificationEmail({
+    subject: "Nouveau compte utilisateur créé",
+    heading: "Un compte équipe vient d'être créé dans l'administration.",
+    fields: [
+      { label: "Nom affiché", value: d.displayName },
+      { label: "Email du compte", value: d.email },
+      {
+        label: "Rôles",
+        value: "À attribuer dans Administration → Utilisateurs",
+      },
+    ],
+    link: {
+      href: `${getSiteUrl()}/administration`,
+      label: "Gérer les utilisateurs",
+    },
   });
 
   revalidatePath("/administration");

@@ -4,7 +4,7 @@
 // pour éviter les versions obsolètes. /intro.mp4 et /uploads exclus.
 
 const CACHE = "vs-cache-v1";
-const PRECACHE = ["/icons/icon-192.png", "/icons/icon-512.png", "/logo-mont-sinai.jpg"];
+const PRECACHE = ["/icons/icon-192.png", "/icons/icon-512.png", "/logo-sion.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

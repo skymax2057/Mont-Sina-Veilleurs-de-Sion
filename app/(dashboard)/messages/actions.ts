@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
 import { getSessionUser } from "@/lib/auth/permissions";
+import { sendNotificationEmail, getSiteUrl } from "@/lib/email";
 
 const messageSchema = z.object({
   recipientId: z.string().min(1, "Choisissez un destinataire."),
@@ -46,7 +47,7 @@ export async function sendMessageAction(
 
   const recipient = await prisma.user.findFirst({
     where: { id: data.recipientId, status: "ACTIF" },
-    select: { id: true },
+    select: { id: true, displayName: true, email: true },
   });
   if (!recipient) {
     return { status: "error", message: "Destinataire introuvable ou inactif." };
@@ -67,6 +68,21 @@ export async function sendMessageAction(
       type: "message.new",
       entityType: "Message",
       entityId: message.id,
+    },
+  });
+
+  await sendNotificationEmail({
+    subject: `Nouveau message : ${data.subject}`,
+    heading: "Un message interne vient d'être envoyé.",
+    fields: [
+      { label: "De", value: user.name ?? user.email ?? user.id },
+      { label: "À", value: recipient.displayName },
+      { label: "Objet", value: data.subject },
+    ],
+    body: data.body,
+    link: {
+      href: `${getSiteUrl()}/messages/${message.id}`,
+      label: "Ouvrir le message",
     },
   });
   await writeAuditLog({

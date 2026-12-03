@@ -1,7 +1,8 @@
-import Image from "next/image";
 import type { Metadata } from "next";
+import { FileImage } from "lucide-react";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
+import { EmptyState } from "@/components/shared/empty-state";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 
@@ -24,16 +25,12 @@ export default async function AffichesPage() {
       <p className="mt-2 max-w-2xl text-ink-secondary">{t.lists.affiches.desc}</p>
 
       {affiches.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <Image
-            src="/images/priere-espoir.jpg"
-            alt=""
-            width={160}
-            height={100}
-            className="rounded-lg object-cover opacity-70"
-          />
-          <p className="mt-4 text-ink-secondary">{t.lists.affiches.empty}</p>
-        </div>
+        <EmptyState
+          className="mt-10"
+          icon={<FileImage className="h-5 w-5" aria-hidden />}
+          title={t.lists.affiches.title}
+          description={t.lists.affiches.empty}
+        />
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {affiches.map((a) => (

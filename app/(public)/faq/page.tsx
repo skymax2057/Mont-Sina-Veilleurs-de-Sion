@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.nav.faq,
     description:
-      "Questions fréquentes sur l'Église Mont-Sinaï : cultes, comment venir, enfants, contact et accompagnement.",
+      "Questions fréquentes sur l'Église Sion : cultes, comment venir, enfants, contact et accompagnement.",
   };
 }
 

@@ -3,7 +3,6 @@ import Image from "next/image";
 import { getPublishedContents, type PublicContent } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { ContentCard } from "@/components/shared/content-card";
 import { Reveal } from "@/components/shared/reveal";
 import { ContactForm } from "./contact-form";
@@ -178,36 +177,16 @@ export default async function HomePage() {
             ) : (
               events.map((item, i) => (
                 <Reveal key={item.id} delay={i * 110}>
-                  <Link href={`/evenements/${item.slug}`} className="group block h-full">
-                    <Card className="card-premium h-full overflow-hidden border-0 bg-white text-ink-900">
-                      {item.coverMedia && (
-                        <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-50">
-                          <Image
-                            src={mediaPublicUrl(item.coverMedia.storageKey)}
-                            alt={item.coverMedia.altText}
-                            fill
-                            className="object-cover transition-transform duration-700 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                          />
-                        </div>
-                      )}
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <Badge variant="gold">{t.home.badgeEvent}</Badge>
-                          <span className="text-xs text-ink-secondary">
-                            {item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : "—"}
-                          </span>
-                        </div>
-                        <CardTitle className="mt-2 font-display text-lg group-hover:text-brand-navy-700">
-                          {item.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-2 text-sm text-ink-secondary">
-                        {item.event?.locationName && <p>📍 {item.event.locationName}</p>}
-                        {item.summary && <p>{item.summary}</p>}
-                      </CardContent>
-                    </Card>
-                  </Link>
+                  <ContentCard
+                    type={item.type}
+                    title={item.title}
+                    slug={item.slug}
+                    summary={item.summary}
+                    basePath="/evenements"
+                    meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
+                    imageUrl={item.coverMedia ? mediaPublicUrl(item.coverMedia.storageKey) : null}
+                    imageAlt={item.coverMedia?.altText}
+                  />
                 </Reveal>
               ))
             )}

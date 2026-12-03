@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.nav.galerie,
     description:
-      "Les visages et les moments de la communauté de l'Église Mont-Sinaï : cultes, prière, événements et sourires partagés.",
+      "Les visages et les moments de la communauté de l'Église Sion : cultes, prière, événements et sourires partagés.",
   };
 }
 
@@ -28,8 +28,8 @@ const PHOTOS = [
 
 const ALTS: Record<string, [string, string]> = {
   hero: [
-    "Accueil chaleureux à l'Église Mont-Sinaï",
-    "A warm welcome at Mont-Sinaï Church",
+    "Accueil chaleureux à l'Église Sion",
+    "A warm welcome at Sion Church",
   ],
   communaute: [
     "Communauté réunie lors d'un événement",

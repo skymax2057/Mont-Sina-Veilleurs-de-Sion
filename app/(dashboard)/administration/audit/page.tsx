@@ -4,6 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { PageHeader } from "@/components/shared/page-header";
 import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateTimeFR } from "@/lib/utils";
 
@@ -52,32 +55,30 @@ export default async function AuditPage({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-brand-navy-900">Journal d'audit</h1>
-        <p className="mt-1 text-ink-secondary">
-          Journal append-only des actions sensibles : qui, quoi, quand, objet.
-          Les IP sont hashées et aucun export n'est disponible.
-        </p>
-      </div>
+      <PageHeader
+        title="Journal d'audit"
+        description="Journal append-only des actions sensibles : qui, quoi, quand, objet. Les IP sont hashées et aucun export n'est disponible."
+      />
 
       <form method="get" className="flex flex-wrap gap-3">
-        <select
+        <Select
           name="entite"
           defaultValue={entityType ?? ""}
-          className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+          className="w-full sm:w-52"
           aria-label="Filtrer par type d'entité"
         >
           <option value="">Toutes les entités</option>
-          {ENTITY_TYPES.map((t) => (
-            <option key={t} value={t}>{t}</option>
+          {ENTITY_TYPES.map((entity) => (
+            <option key={entity} value={entity}>{entity}</option>
           ))}
-        </select>
-        <input
+        </Select>
+        <Input
           type="search"
           name="action"
           defaultValue={action ?? ""}
           placeholder="Action (ex. person.created)"
-          className="h-10 w-56 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+          className="w-full sm:w-64"
+          aria-label="Filtrer par action"
         />
         <Button type="submit" variant="outline" size="sm">Filtrer</Button>
       </form>
@@ -86,10 +87,10 @@ export default async function AuditPage({
         {total} entrée{total > 1 ? "s" : ""} — page {page} / {totalPages}
       </p>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-ink-secondary">
+            <tr className="border-b border-border bg-surface-subtle/70 text-left text-xs uppercase tracking-wide text-muted-foreground">
               <th className="px-4 py-3">Date</th>
               <th className="px-4 py-3">Acteur</th>
               <th className="px-4 py-3">Action</th>
@@ -106,7 +107,7 @@ export default async function AuditPage({
               </tr>
             ) : (
               logs.map((log) => (
-                <tr key={log.id} className="border-b border-slate-100 last:border-0">
+                <tr key={log.id} className="border-b border-border/70 last:border-0 hover:bg-surface-muted/50">
                   <td className="whitespace-nowrap px-4 py-3 text-ink-secondary">
                     {formatDateTimeFR(log.occurredAt)}
                   </td>

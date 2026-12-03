@@ -19,6 +19,13 @@
   --color-success: #1f8a5b;
   --color-danger: #b42318;
 
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2f8;
+  --color-surface-subtle: #f7f9fc;
+  --color-border: #e2e8f0;
+  --color-foreground: #172033;
+  --color-muted-foreground: #5d687a;
+
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
 }
@@ -31,6 +38,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: clip;
 }
 
 /* ---------- Utilitaires premium ---------- */
@@ -144,11 +152,28 @@ body {
   animation: marquee 30s linear infinite;
 }
 
+@keyframes intro-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
 .intro-word {
   animation: intro-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.intro-zoom {
+  animation: intro-zoom 14s ease-in-out infinite alternate;
+}
 .intro-logo {
   animation: intro-logo 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-media {
+  object-fit: cover;
+}
+@media (max-aspect-ratio: 16/9) {
+  .intro-media {
+    object-fit: contain;
+  }
 }
 
 .text-shimmer {

@@ -1,0 +1,32 @@
+# Périmètre d'extraction Graphify — Veilleurs de Sion
+# Secrets et environnement
+.env
+.env.*
+*.pem
+
+# Dépendances et build
+node_modules/
+.next/
+out/
+build/
+coverage/
+.pnp
+.yarn/*
+
+# Données et sauvegardes
+backups/
+*.sql
+*.sql.gz
+*.dump
+public/uploads/
+
+# Logs et artefacts locaux
+dev.log
+cookies.txt
+*.tsbuildinfo
+next-env.d.ts
+
+# Sortie Graphify elle-même
+graphify-out/
+graphify-analysis/
+.graphifyignore

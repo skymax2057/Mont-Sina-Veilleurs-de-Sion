@@ -7,6 +7,7 @@ import { writeAuditLog } from "@/lib/audit";
 import { ROLES } from "@/lib/permissions";
 import { registrationSchema } from "@/lib/validations/registration";
 import { getEventRegistrationStats } from "@/lib/event-registrations";
+import { sendNotificationEmail, getSiteUrl } from "@/lib/email";
 
 export type RegistrationState = {
   status: "idle" | "success" | "error";
@@ -139,6 +140,37 @@ export async function registerForEvent(
       },
     });
   }
+
+  await sendNotificationEmail({
+    subject: `Nouvelle inscription : ${content.title}`,
+    heading: "Un participant vient de s'inscrire à un événement.",
+    fields: [
+      { label: "Événement", value: content.title },
+      {
+        label: "Date",
+        value: event.startsAt.toLocaleString("fr-FR", {
+          dateStyle: "long",
+          timeStyle: "short",
+        }),
+      },
+      {
+        label: "Participant",
+        value: `${data.firstName} ${data.lastName}`,
+      },
+      { label: "Email", value: email },
+      { label: "Téléphone", value: data.phone ?? "Non renseigné" },
+      { label: "Invités", value: String(data.guests) },
+      {
+        label: "Réinscription",
+        value: existing ? "Oui (réactivation)" : "Non",
+      },
+    ],
+    body: data.message,
+    link: {
+      href: `${getSiteUrl()}/contenus/${content.id}`,
+      label: "Voir les inscriptions dans le dashboard",
+    },
+  });
 
   await writeAuditLog({
     actorId: null,

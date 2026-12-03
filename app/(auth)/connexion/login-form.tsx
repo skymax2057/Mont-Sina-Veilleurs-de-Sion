@@ -1,10 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
+import { Lock, Mail, ShieldCheck } from "lucide-react";
 import { authenticate, type LoginState } from "./actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const initialState: LoginState = {};
@@ -13,11 +15,18 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   const [state, formAction, pending] = useActionState(authenticate, initialState);
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md shadow-xl">
       <CardHeader className="text-center">
-        <CardTitle>Connexion à l'espace équipe</CardTitle>
+        <div className="mb-2 flex justify-center">
+          <Badge variant="gold" className="gap-1.5 px-3 py-1">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Espace administrateur
+          </Badge>
+        </div>
+        <CardTitle>Connexion à la plateforme</CardTitle>
         <CardDescription>
-          Accès réservé aux membres autorisés de l'équipe Veilleurs de Sion.
+          Veilleurs de Sion — Église Sion. Accès réservé aux membres de
+          l'équipe et aux administrateurs autorisés.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -25,11 +34,17 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
           <input type="hidden" name="callbackUrl" value={callbackUrl ?? "/tableau-de-bord"} />
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" required autoComplete="email" />
+            <div className="relative">
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input id="email" name="email" type="email" required autoComplete="email" className="pl-9" />
+            </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="password">Mot de passe</Label>
-            <Input id="password" name="password" type="password" required autoComplete="current-password" />
+            <div className="relative">
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input id="password" name="password" type="password" required autoComplete="current-password" className="pl-9" />
+            </div>
           </div>
           {state.error && (
             <p className="text-sm text-danger" role="alert">{state.error}</p>

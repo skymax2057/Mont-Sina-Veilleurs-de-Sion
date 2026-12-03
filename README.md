@@ -1,6 +1,6 @@
 # Veilleurs de Sion
 
-Portail web de la communauté de l'Église Mont-Sinaï (C.I.M.P) : vitrine
+Portail web de la communauté de l'Église Sion (C.I.M.P) : vitrine
 publique, annonces, événements et suivi pastoral confidentiel.
 
 > Promesse produit : **Accueillir. Informer. Relier. Accompagner.**

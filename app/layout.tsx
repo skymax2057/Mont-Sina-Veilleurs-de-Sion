@@ -19,16 +19,16 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.AUTH_URL ?? "http://localhost:3000"),
   title: {
-    default: "Veilleurs de Sion — Église Mont-Sinaï",
+    default: "Veilleurs de Sion — Église Sion",
     template: "%s — Veilleurs de Sion",
   },
   description:
-    "Accueillir. Informer. Relier. Accompagner. Le portail de la communauté de l'Église Mont-Sinaï (C.I.M.P).",
+    "Accueillir. Informer. Relier. Accompagner. Le portail de la communauté de l'Église Sion (C.I.M.P).",
   openGraph: {
     siteName: "Veilleurs de Sion",
     locale: "fr_FR",
     type: "website",
-    images: [{ url: "/images/hero-accueil.jpg", width: 1200, height: 630, alt: "Église Mont-Sinaï" }],
+    images: [{ url: "/images/hero-accueil.jpg", width: 1200, height: 630, alt: "Église Sion" }],
   },
   appleWebApp: {
     capable: true,

@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.nav.contact,
     description:
-      "Contactez l'équipe de l'Église Mont-Sinaï : horaires des cultes, localisation, accompagnement pastoral et formulaire de demande de recontact.",
+      "Contactez l'équipe de l'Église Sion : horaires des cultes, localisation, accompagnement pastoral et formulaire de demande de recontact.",
   };
 }
 

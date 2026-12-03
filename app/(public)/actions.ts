@@ -6,6 +6,7 @@ import { contactRequestSchema } from "@/lib/validations/contact";
 import { writeAuditLog } from "@/lib/audit";
 import { prisma } from "@/lib/prisma";
 import { ROLES } from "@/lib/permissions";
+import { sendNotificationEmail, getSiteUrl } from "@/lib/email";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -98,6 +99,29 @@ export async function submitContactRequest(
       },
     });
   }
+
+  await sendNotificationEmail({
+    subject: "Nouvelle demande de contact",
+    heading: "Un visiteur vient de soumettre le formulaire de contact.",
+    fields: [
+      { label: "Nom", value: data.name },
+      { label: "Canal préféré", value: data.channel },
+      { label: "Coordonnées", value: data.value },
+      { label: "Sujet", value: data.subject },
+      {
+        label: "Préférence de rappel",
+        value: data.callbackPreference ?? "Aucune",
+      },
+      {
+        label: "Consentement newsletter",
+        value: data.consentNews === true ? "Oui" : "Non",
+      },
+    ],
+    link: {
+      href: `${getSiteUrl()}/personnes/${person.id}`,
+      label: "Ouvrir la fiche personne",
+    },
+  });
 
   await writeAuditLog({
     actorId: null,

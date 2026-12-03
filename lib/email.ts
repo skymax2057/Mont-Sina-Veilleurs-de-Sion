@@ -1,0 +1,144 @@
+import nodemailer from "nodemailer";
+
+/**
+ * Notifications email sortantes (formulaires publics, messages, comptes).
+ *
+ * Le destinataire par défaut est NOTIFY_EMAIL (ou l'adresse de référence
+ * du projet). L'envoi est volontairement non bloquant : si SMTP n'est pas
+ * configuré ou si le serveur refuse, la fonction retourne false et l'action
+ * appelante continue normalement — un email ne doit jamais faire échouer
+ * un formulaire.
+ *
+ * Variables d'environnement :
+ *   NOTIFY_EMAIL   destinataire des notifications (défaut : adresse projet)
+ *   SMTP_HOST      hôte SMTP (ex. smtp.gmail.com, smtp.ovh.net)
+ *   SMTP_PORT      port (défaut 587 ; 465 = TLS implicite)
+ *   SMTP_SECURE    "true" force TLS implicite
+ *   SMTP_USER      identifiant SMTP
+ *   SMTP_PASS      mot de passe / app password
+ *   SMTP_FROM      expéditeur affiché (défaut « Veilleurs de Sion »)
+ */
+
+export const DEFAULT_NOTIFY_EMAIL = "doukagambadinga6@gmail.com";
+
+export function getNotifyEmail(): string {
+  return process.env.NOTIFY_EMAIL?.trim() || DEFAULT_NOTIFY_EMAIL;
+}
+
+/** URL publique du site, utilisée pour les liens contenus dans les emails. */
+export function getSiteUrl(): string {
+  return (process.env.AUTH_URL ?? "http://localhost:3000").replace(/\/$/, "");
+}
+
+type Transporter = nodemailer.Transporter;
+let cached: Transporter | null | undefined;
+
+function getTransporter(): Transporter | null {
+  if (cached !== undefined) return cached;
+  const host = process.env.SMTP_HOST?.trim();
+  if (!host) {
+    cached = null;
+    return null;
+  }
+  const port = Number(process.env.SMTP_PORT ?? 587) || 587;
+  cached = nodemailer.createTransport({
+    host,
+    port,
+    secure: process.env.SMTP_SECURE === "true" || port === 465,
+    auth: process.env.SMTP_USER
+      ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS ?? "" }
+      : undefined,
+  });
+  return cached;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export type NotificationEmail = {
+  subject: string;
+  /** Titre affiché en haut du corps HTML. */
+  heading: string;
+  /** Lignes « Libellé : valeur » affichées dans le corps. */
+  fields: { label: string; value: string }[];
+  /** Corps libre optionnel (ex. message), inséré après les champs. */
+  body?: string;
+  /** Lien absolu ou relatif vers la fiche concernée dans le dashboard. */
+  link?: { href: string; label?: string };
+};
+
+/**
+ * Envoie une notification email au destinataire configuré.
+ * Retourne true si le message est parti, false sinon (jamais d'exception).
+ */
+export async function sendNotificationEmail(
+  email: NotificationEmail
+): Promise<boolean> {
+  const transporter = getTransporter();
+  if (!transporter) {
+    console.warn(
+      `[email] SMTP non configuré — notification non envoyée : ${email.subject}`
+    );
+    return false;
+  }
+
+  const to = getNotifyEmail();
+  const siteName = "Veilleurs de Sion";
+  const subject = `[${siteName}] ${email.subject}`;
+
+  const textLines = [
+    email.heading,
+    "",
+    ...email.fields.map((f) => `${f.label} : ${f.value}`),
+    ...(email.body ? ["", email.body] : []),
+    ...(email.link ? ["", `${email.link.label ?? "Ouvrir"} : ${email.link.href}`] : []),
+  ];
+
+  const htmlFields = email.fields
+    .map(
+      (f) =>
+        `<tr><td style="padding:4px 12px 4px 0;color:#5D687A;vertical-align:top;white-space:nowrap">${escapeHtml(f.label)}</td><td style="padding:4px 0">${escapeHtml(f.value)}</td></tr>`
+    )
+    .join("");
+
+  const html = `
+    <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#172033">
+      <div style="background:#071B4A;padding:16px 20px;border-radius:8px 8px 0 0">
+        <span style="color:#F3C95B;font-weight:bold">${escapeHtml(siteName)}</span>
+        <span style="color:#EEF2F8;font-size:13px;margin-left:8px">— notification du site</span>
+      </div>
+      <div style="border:1px solid #EEF2F8;border-top:none;padding:20px;border-radius:0 0 8px 8px">
+        <h2 style="margin:0 0 12px;font-size:18px;color:#071B4A">${escapeHtml(email.heading)}</h2>
+        <table style="border-collapse:collapse;font-size:14px">${htmlFields}</table>
+        ${
+          email.body
+            ? `<div style="margin-top:14px;padding:12px;background:#F7F9FC;border-left:3px solid #D9A514;border-radius:4px;font-size:14px;white-space:pre-wrap">${escapeHtml(email.body)}</div>`
+            : ""
+        }
+        ${
+          email.link
+            ? `<p style="margin-top:16px"><a href="${escapeHtml(email.link.href)}" style="color:#1E5299;font-weight:bold">${escapeHtml(email.link.label ?? "Ouvrir dans le dashboard")}</a></p>`
+            : ""
+        }
+      </div>
+    </div>`;
+
+  try {
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM?.trim() || `${siteName} <no-reply@veilleurs-de-sion.local>`,
+      to,
+      subject,
+      text: textLines.join("\n"),
+      html,
+    });
+    return true;
+  } catch (error) {
+    console.error(`[email] Échec d'envoi « ${email.subject} » :`, error);
+    return false;
+  }
+}

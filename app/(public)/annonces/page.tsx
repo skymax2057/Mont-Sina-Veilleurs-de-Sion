@@ -1,7 +1,9 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { Megaphone } from "lucide-react";
 import { getPublishedContents } from "@/lib/content";
 import { ContentCard } from "@/components/shared/content-card";
+import { EmptyState } from "@/components/shared/empty-state";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR } from "@/lib/utils";
@@ -37,16 +39,12 @@ export default async function AnnoncesPage() {
       <p className="mt-2 max-w-2xl text-ink-secondary">{t.lists.annonces.desc}</p>
 
       {annonces.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <Image
-            src="/images/empty-state-dove.png"
-            alt=""
-            width={120}
-            height={120}
-            className="opacity-80"
-          />
-          <p className="mt-4 text-ink-secondary">{t.lists.annonces.empty}</p>
-        </div>
+        <EmptyState
+          className="mt-10"
+          icon={<Megaphone className="h-5 w-5" aria-hidden />}
+          title={t.lists.annonces.title}
+          description={t.lists.annonces.empty}
+        />
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {annonces.map((a) => (

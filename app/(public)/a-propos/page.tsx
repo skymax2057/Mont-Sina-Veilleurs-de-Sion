@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.nav.aPropos,
     description:
-      "Mission, valeurs et équipe de l'Église Mont-Sinaï — Centre d'Impact Mondial Prophétique. Un lieu d'accueil, d'écoute et d'accompagnement.",
+      "Mission, valeurs et équipe de l'Église Sion — Centre d'Impact Mondial Prophétique. Un lieu d'accueil, d'écoute et d'accompagnement.",
   };
 }
 

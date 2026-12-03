@@ -50,7 +50,7 @@ CLIPS.forEach(({ file, secs }, i) => {
 const logoSeg = join(tmp, "seg-logo.mp4");
 run(
   `ffmpeg -y -f lavfi -i "color=c=#071b4a:s=1920x1080:d=${LOGO_SECS}:r=${FPS}" ` +
-    `-loop 1 -framerate ${FPS} -t ${LOGO_SECS} -i "${join(root, "public", "logo-mont-sinai.jpg")}" ` +
+    `-loop 1 -framerate ${FPS} -t ${LOGO_SECS} -i "${join(root, "public", "logo-sion.jpg")}" ` +
     `-filter_complex "[1:v]scale=440:-1[logo];[0:v][logo]overlay=(W-w)/2:(H-h)/2-30,` +
     `fade=t=in:st=0:d=0.8,fade=t=out:st=${LOGO_SECS - 0.8}:d=0.8,format=yuv420p[v]" ` +
     `-map "[v]" -c:v libx264 -preset medium -crf 21 -an "${logoSeg}"`

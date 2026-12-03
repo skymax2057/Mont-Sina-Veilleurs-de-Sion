@@ -8,8 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ContentType } from "@prisma/client";
-import { uploadMediaAction } from "@/app/(dashboard)/contenus/media-actions";
 import type { ContentFormState } from "@/app/(dashboard)/contenus/actions";
+import { FileDropzone, uploadMediaWithProgress } from "@/components/shared/file-dropzone";
 
 type Props = {
   mode: "create" | "edit";
@@ -42,6 +42,9 @@ export function ContentForm({ mode, action, initial }: Props) {
   const [type, setType] = useState<ContentType>(initial?.type ?? "ANNONCE");
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,15 +56,17 @@ export function ContentForm({ mode, action, initial }: Props) {
       setError(null);
       setFieldErrors({});
 
-      // Upload du visuel avant création si un fichier est sélectionné.
-      const fileInput = form.elements.namedItem("file") as HTMLInputElement | null;
-      const file = fileInput?.files?.[0];
-      if (file && file.size > 0) {
-        const mfd = new FormData();
-        mfd.set("file", file);
-        mfd.set("altText", String(fd.get("altText") ?? ""));
-        mfd.set("copyrightNote", String(fd.get("copyrightNote") ?? ""));
-        const up = await uploadMediaAction({ status: "idle" }, mfd);
+      // Envoi du visuel via l'endpoint API (progression réelle) avant création.
+      if (selectedFile) {
+        setUploading(true);
+        setUploadProgress(0);
+        const up = await uploadMediaWithProgress(
+          selectedFile,
+          String(fd.get("altText") ?? ""),
+          String(fd.get("copyrightNote") ?? ""),
+          (progress) => setUploadProgress(progress.percent)
+        );
+        setUploading(false);
         if (up.status === "error") {
           setError(up.message ?? "Erreur d'envoi du visuel.");
           return;
@@ -191,21 +196,45 @@ export function ContentForm({ mode, action, initial }: Props) {
             </p>
           </div>
 
-          <fieldset className="grid gap-4 rounded-lg bg-surface-50 p-4 sm:grid-cols-2">
-            <legend className="px-1 text-sm font-semibold text-brand-navy-900">
+          <fieldset className="grid gap-4 rounded-2xl border border-border bg-surface-subtle/60 p-4 sm:grid-cols-2">
+            <legend className="px-2 text-sm font-semibold text-foreground">
               Visuel (facultatif)
             </legend>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="file">Image (JPEG, PNG, WebP — 5 Mo max)</Label>
-              <Input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp" />
+            <div className="space-y-3 sm:col-span-2">
+              <FileDropzone
+                file={selectedFile}
+                onFileChange={setSelectedFile}
+                onError={(message) => setError(message || null)}
+                disabled={pending || uploading}
+              />
+              {uploading && (
+                <div className="space-y-2" aria-live="polite">
+                  <div
+                    className="h-2 overflow-hidden rounded-full bg-surface-muted"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={uploadProgress ?? 0}
+                    aria-label="Progression de l'envoi du visuel"
+                  >
+                    <div
+                      className="h-full rounded-full bg-gold-gradient transition-[width] duration-200"
+                      style={{ width: `${uploadProgress ?? 0}%` }}
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Envoi du visuel… {uploadProgress != null ? `${uploadProgress} %` : "en cours"}
+                  </p>
+                </div>
+              )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="altText">Texte alternatif *</Label>
-              <Input id="altText" name="altText" placeholder="Décrivez l'image pour l'accessibilité" />
+              <Input id="altText" name="altText" placeholder="Décrivez l'image pour l'accessibilité" disabled={pending || uploading} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="copyrightNote">Droits d'usage</Label>
-              <Input id="copyrightNote" name="copyrightNote" placeholder="ex. Photo commune autorisée" />
+              <Input id="copyrightNote" name="copyrightNote" placeholder="ex. Photo commune autorisée" disabled={pending || uploading} />
             </div>
           </fieldset>
 

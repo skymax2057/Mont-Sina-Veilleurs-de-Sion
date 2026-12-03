@@ -155,7 +155,7 @@ export default async function EvenementDetailPage({ params }: Props) {
                 : undefined,
               organizer: {
                 "@type": "Organization",
-                name: "Église Mont-Sinaï — C.I.M.P",
+                name: "Église Sion — C.I.M.P",
               },
             }),
           }}
