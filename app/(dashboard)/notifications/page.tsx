@@ -110,7 +110,7 @@ export default async function NotificationsPage() {
             return (
               <Card
                 key={notification.id}
-                className={!notification.readAt ? "border-brand-gold-500/40 bg-brand-gold-100/30" : "border-border bg-surface"}
+                className={!notification.readAt ? "border-brand-gold-500/40 bg-brand-gold-100/30 dark:bg-brand-gold-500/10" : "border-border bg-surface"}
               >
                 <CardContent className="py-3">
                   {href && allowed ? (

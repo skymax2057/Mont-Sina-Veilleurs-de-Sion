@@ -59,10 +59,10 @@ export default async function PersonneDetailPage({
       {/* En-tête fiche */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/personnes" className="text-sm text-brand-navy-700 hover:underline">
+          <Link href="/personnes" className="text-sm text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
             ← Personnes suivies
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-brand-navy-900">{fullName}</h1>
+          <h1 className="mt-2 text-2xl font-bold text-ink-900">{fullName}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Badge variant="gold">{PASTORAL_STATUS_LABELS[person.pastoralStatus]}</Badge>
             {person.source && <Badge variant="outline">Source : {person.source}</Badge>}
@@ -110,7 +110,7 @@ export default async function PersonneDetailPage({
                 </p>
               )}
               {person.consentRecords.map((c) => (
-                <div key={c.id} className="border-t border-slate-100 pt-2 text-xs text-ink-secondary">
+                <div key={c.id} className="border-t border-border pt-2 text-xs text-ink-secondary">
                   {c.purpose} · {c.status} · v{c.version} · {formatDateFR(c.capturedAt)}
                   {c.withdrawnAt && ` · retiré le ${formatDateFR(c.withdrawnAt)}`}
                 </div>
@@ -127,7 +127,7 @@ export default async function PersonneDetailPage({
                   <select
                     name="status"
                     defaultValue={person.pastoralStatus}
-                    className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                    className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm"
                   >
                     {(Object.keys(PASTORAL_STATUS_LABELS) as PastoralStatus[]).map((s) => (
                       <option key={s} value={s}>{PASTORAL_STATUS_LABELS[s]}</option>
@@ -156,7 +156,7 @@ export default async function PersonneDetailPage({
               {openTasks.map((t) => {
                 const isLate = t.dueAt < now;
                 return (
-                  <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 p-3 text-sm">
+                  <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 text-sm">
                     <div>
                       <p className="font-medium text-ink-900">{t.title}</p>
                       <p className="text-xs text-ink-secondary">
@@ -202,7 +202,7 @@ export default async function PersonneDetailPage({
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="priority">Priorité</Label>
-                    <select id="priority" name="priority" className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+                    <select id="priority" name="priority" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
                       <option value="BASSE">Basse</option>
                       <option value="NORMALE" selected>Normale</option>
                       <option value="HAUTE">Haute</option>
@@ -211,7 +211,7 @@ export default async function PersonneDetailPage({
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label htmlFor="assignedTo">Assigné à</Label>
-                    <select id="assignedTo" name="assignedToId" className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+                    <select id="assignedTo" name="assignedToId" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
                       {users.map((u) => (
                         <option key={u.id} value={u.id}>{u.displayName}</option>
                       ))}
@@ -234,7 +234,7 @@ export default async function PersonneDetailPage({
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <Label htmlFor="itype">Type</Label>
-                      <select id="itype" name="type" className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+                      <select id="itype" name="type" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
                         <option value="appel">Appel téléphonique</option>
                         <option value="visite">Visite</option>
                         <option value="message">Message</option>
@@ -244,7 +244,7 @@ export default async function PersonneDetailPage({
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="ivis">Visibilité</Label>
-                      <select id="ivis" name="visibilityScope" className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+                      <select id="ivis" name="visibilityScope" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
                         <option value="EQUIPE_SUIVI">Équipe de suivi</option>
                         <option value="RESTREINT">Restreint</option>
                       </select>
@@ -260,7 +260,7 @@ export default async function PersonneDetailPage({
 
               <ol className="space-y-3">
                 {person.interactions.map((i) => (
-                  <li key={i.id} className="rounded-lg border border-slate-100 p-3 text-sm">
+                  <li key={i.id} className="rounded-lg border border-border p-3 text-sm">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-medium capitalize text-ink-900">{i.type}</span>
                       <span className="text-xs text-ink-secondary">

@@ -26,7 +26,7 @@ export function StatCard({
         disabled && "opacity-70"
       )}
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gold-100 text-brand-navy-700 transition-transform group-hover:scale-105">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gold-100 dark:bg-brand-gold-500/10 text-brand-navy-700 dark:text-brand-gold-300 transition-transform group-hover:scale-105">
         {icon}
       </div>
       <div className="min-w-0 flex-1">

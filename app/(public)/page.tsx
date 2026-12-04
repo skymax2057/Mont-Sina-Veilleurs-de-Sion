@@ -88,7 +88,7 @@ export default async function HomePage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                className="border-white/30 bg-transparent text-white hover:bg-surface/10 hover:text-white"
               >
                 <Link href="/evenements">{t.home.ctaEvents}</Link>
               </Button>
@@ -117,10 +117,10 @@ export default async function HomePage() {
       <section id="mission" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal>
-            <p className="eyebrow text-brand-navy-700">
+            <p className="eyebrow text-brand-navy-700 dark:text-brand-gold-300">
               {t.home.missionEyebrow}
             </p>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-brand-navy-900 sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
               {t.home.missionTitle}
             </h2>
             <p className="mt-5 leading-relaxed text-ink-900">{t.home.missionP1}</p>
@@ -129,7 +129,7 @@ export default async function HomePage() {
               <Button asChild variant="outline">
                 <Link href="/a-propos">{t.home.ctaApropos}</Link>
               </Button>
-              <Button asChild variant="ghost" className="text-brand-navy-700">
+              <Button asChild variant="ghost" className="text-brand-navy-700 dark:text-brand-gold-300">
                 <Link href="/galerie">{t.home.ctaGalerie} →</Link>
               </Button>
             </div>
@@ -137,9 +137,9 @@ export default async function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {t.home.cards.map(([title, text], i) => (
               <Reveal key={title} delay={i * 90} className={i % 2 === 1 ? "sm:mt-8" : ""}>
-                <Card className="card-premium h-full border-0 bg-white shadow-sm">
+                <Card className="card-premium h-full border-0 bg-surface shadow-sm">
                   <CardHeader className="pb-2">
-                    <CardTitle className="font-display text-base text-brand-navy-900">
+                    <CardTitle className="font-display text-base text-ink-900">
                       {title}
                     </CardTitle>
                   </CardHeader>
@@ -163,13 +163,13 @@ export default async function HomePage() {
                 {t.home.eventsTitle}
               </h2>
             </div>
-            <Button asChild variant="outline" className="border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white">
+            <Button asChild variant="outline" className="border-white/25 bg-transparent text-white hover:bg-surface/10 hover:text-white">
               <Link href="/evenements">{t.home.eventsAll}</Link>
             </Button>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {events.length === 0 ? (
-              <Card className="border-dashed bg-white/5 md:col-span-3 text-white backdrop-blur-sm">
+              <Card className="border-dashed bg-surface/5 md:col-span-3 text-white backdrop-blur-sm">
                 <CardContent className="py-10 text-center text-white/70">
                   {t.home.eventsEmpty}
                 </CardContent>
@@ -197,8 +197,8 @@ export default async function HomePage() {
       {/* Communauté en images */}
       <section className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow justify-center text-brand-navy-700">{t.home.communauteEyebrow}</p>
-          <h2 className="mt-4 font-display text-3xl font-semibold text-brand-navy-900 sm:text-4xl">
+          <p className="eyebrow justify-center text-brand-navy-700 dark:text-brand-gold-300">{t.home.communauteEyebrow}</p>
+          <h2 className="mt-4 font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
             {t.home.communauteTitle}
           </h2>
           <p className="mt-4 text-ink-secondary">{t.home.communauteDesc}</p>
@@ -229,8 +229,8 @@ export default async function HomePage() {
       <section id="annonces" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow text-brand-navy-700">{t.home.annoncesEyebrow}</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-brand-navy-900 sm:text-4xl">
+            <p className="eyebrow text-brand-navy-700 dark:text-brand-gold-300">{t.home.annoncesEyebrow}</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
               {t.home.annoncesTitle}
             </h2>
             <p className="mt-3 max-w-2xl text-ink-secondary">{t.home.annoncesDesc}</p>
@@ -240,7 +240,7 @@ export default async function HomePage() {
           </Button>
         </Reveal>
         {annonces.length === 0 ? (
-          <p className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-ink-secondary">
+          <p className="mt-8 rounded-2xl border border-dashed border-border bg-surface px-6 py-10 text-center text-ink-secondary">
             {t.home.annoncesEmpty}
           </p>
         ) : (
@@ -266,7 +266,7 @@ export default async function HomePage() {
       <section className="bg-surface-50 py-16">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <h2 className="font-display text-2xl font-semibold text-brand-navy-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               {t.home.faqTitle}
             </h2>
             <p className="mt-2 max-w-xl text-ink-secondary">{t.home.faqDesc}</p>

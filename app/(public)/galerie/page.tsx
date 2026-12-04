@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Reveal } from "@/components/shared/reveal";
+import { GalleryMosaic } from "@/components/shared/gallery-mosaic";
 import { getI18n } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -69,25 +68,13 @@ export default async function GaleriePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid auto-rows-[220px] grid-cols-2 gap-4 md:grid-cols-4">
-          {PHOTOS.map((p, i) => (
-            <Reveal key={p.src} delay={(i % 4) * 80} className={p.span}>
-              <figure className="group relative h-full w-full overflow-hidden rounded-2xl bg-surface-50">
-                <Image
-                  src={p.src}
-                  alt={ALTS[p.altKey][lang === "en" ? 1 : 0]}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-900/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 p-4 text-sm font-medium text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  {ALTS[p.altKey][lang === "en" ? 1 : 0]}
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+        <GalleryMosaic
+          photos={PHOTOS.map((p) => ({
+            src: p.src,
+            alt: ALTS[p.altKey][lang === "en" ? 1 : 0],
+            span: p.span,
+          }))}
+        />
       </section>
     </>
   );

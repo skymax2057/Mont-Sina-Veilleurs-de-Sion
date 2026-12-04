@@ -13,6 +13,7 @@ const IMAGES = [
   "/images/intro/intro-05.jpeg",
   "/images/intro/intro-06.jpeg",
   "/images/intro/intro-07.jpeg",
+  "/logo-sion.jpg",
 ];
 const PROMISE = ["Accueillir.", "Informer.", "Relier.", "Accompagner."];
 

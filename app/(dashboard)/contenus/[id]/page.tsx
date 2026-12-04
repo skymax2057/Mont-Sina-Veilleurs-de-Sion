@@ -70,10 +70,10 @@ export default async function ContenuDetailPage({
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/contenus" className="text-sm text-brand-navy-700 hover:underline">
+          <Link href="/contenus" className="text-sm text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
             ← Tous les contenus
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-brand-navy-900">{content.title}</h1>
+          <h1 className="mt-2 text-2xl font-bold text-ink-900">{content.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Badge variant="outline">{TYPE_LABELS[content.type]}</Badge>
             {content.category && <Badge variant="outline">{content.category}</Badge>}
@@ -110,7 +110,7 @@ export default async function ContenuDetailPage({
           {!content.summary && !content.body && (
             <p className="text-ink-secondary">Aucun texte pour le moment.</p>
           )}
-          <dl className="grid gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
+          <dl className="grid gap-2 border-t border-border pt-3 sm:grid-cols-2">
             <div><dt className="text-xs text-ink-secondary">Auteur</dt><dd>{content.author.displayName}</dd></div>
             <div><dt className="text-xs text-ink-secondary">Slug public</dt><dd><code>/{content.type === "EVENEMENT" ? "evenements" : content.type === "POSTER" ? "affiches" : "annonces"}/{content.slug}</code></dd></div>
             {content.publishedAt && <div><dt className="text-xs text-ink-secondary">Publié le</dt><dd>{formatDateTimeFR(content.publishedAt)}</dd></div>}
@@ -149,7 +149,7 @@ export default async function ContenuDetailPage({
             {registrations.length === 0 ? (
               <p className="text-sm text-ink-secondary">Aucune inscription pour le moment.</p>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-border">
                 {registrations.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
                     <div>
@@ -233,7 +233,7 @@ export default async function ContenuDetailPage({
                   required
                   minLength={5}
                   placeholder="Expliquez pourquoi ce contenu est rejeté…"
-                  className="flex h-10 flex-1 rounded-lg border border-slate-300 px-3 text-sm"
+                  className="flex h-10 flex-1 rounded-lg border border-border px-3 text-sm"
                 />
                 <Button type="submit" variant="danger" size="sm">Rejeter</Button>
               </div>

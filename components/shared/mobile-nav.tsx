@@ -123,7 +123,7 @@ export function MobileNav({
                     "rounded-xl px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
                     dark
                       ? "text-white/80 hover:bg-white/10 hover:text-white"
-                      : "text-ink-900 hover:bg-surface-muted hover:text-brand-navy-700"
+                      : "text-ink-900 hover:bg-surface-muted hover:text-brand-navy-700 dark:hover:text-brand-gold-300"
                   )}
                 >
                   {item.label}

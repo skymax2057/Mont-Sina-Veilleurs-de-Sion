@@ -28,7 +28,7 @@ export default function PublicError({
         <div className="flex flex-wrap justify-center gap-3">
           <button
             onClick={reset}
-            className="rounded-lg bg-brand-gold-500 px-5 py-2.5 text-sm font-semibold text-brand-navy-900 transition hover:bg-brand-gold-300"
+            className="rounded-lg bg-brand-gold-500 px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-brand-gold-300"
           >
             Réessayer
           </button>

@@ -34,9 +34,9 @@ export default async function ContactPage() {
           <Reveal className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
               {t.contact.infos.map((info) => (
-                <Card key={info.titre} className="card-premium border-0 bg-white shadow-sm">
+                <Card key={info.titre} className="card-premium border-0 bg-surface shadow-sm">
                   <CardContent className="p-5">
-                    <h2 className="font-display text-base font-semibold text-brand-navy-900">
+                    <h2 className="font-display text-base font-semibold text-ink-900">
                       {info.titre}
                     </h2>
                     <ul className="mt-2 space-y-1 text-sm text-ink-secondary">

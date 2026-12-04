@@ -31,7 +31,7 @@ export default async function EditerContenuPage({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-navy-900">Modifier « {content.title} »</h1>
+        <h1 className="text-2xl font-bold text-ink-900">Modifier « {content.title} »</h1>
         <p className="mt-1 text-ink-secondary">
           Statut actuel : {content.status}. Les contenus publiés ne sont pas modifiables ici.
         </p>

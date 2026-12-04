@@ -100,7 +100,7 @@ export default async function ContenusPage({
                 {contents.map((content) => (
                   <tr key={content.id} className="border-b border-border/70 last:border-0 hover:bg-surface-muted/50">
                     <td className="px-4 py-3">
-                      <Link href={`/contenus/${content.id}`} className="font-semibold text-brand-navy-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
+                      <Link href={`/contenus/${content.id}`} className="font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
                         {content.title}
                       </Link>
                       {content.category && (
@@ -123,7 +123,7 @@ export default async function ContenusPage({
                 <CardContent className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <Link href={`/contenus/${content.id}`} className="font-semibold text-brand-navy-700 hover:underline">
+                      <Link href={`/contenus/${content.id}`} className="font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
                         {content.title}
                       </Link>
                       {content.category && (

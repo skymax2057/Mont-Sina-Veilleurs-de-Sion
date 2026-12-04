@@ -45,8 +45,8 @@ export default async function ConfigurerMfaPage({
   const { callbackUrl } = await searchParams;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-brand-navy-900 px-4 py-12">
-      <Card className="w-full max-w-md">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-surface-subtle px-4 py-12">
+      <Card className="w-full max-w-md shadow-xl">
         <CardHeader className="text-center">
           <CardTitle>Activez la double authentification</CardTitle>
           <CardDescription>
@@ -71,7 +71,7 @@ export default async function ConfigurerMfaPage({
           <SetupForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
         </CardContent>
       </Card>
-      <p className="mt-6 flex items-center gap-2 text-xs text-white/50">
+      <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
         <Image src="/logo-sion.jpg" alt="" width={20} height={20} className="rounded-full" />
         Veilleurs de Sion — espace sécurisé
       </p>

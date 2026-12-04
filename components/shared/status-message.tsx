@@ -12,7 +12,7 @@ const VARIANTS = {
     icon: CheckCircle2,
   },
   info: {
-    className: "border-brand-navy-700/20 bg-brand-navy-700/5 text-brand-navy-700",
+    className: "border-brand-navy-700/20 bg-brand-navy-700/5 text-brand-navy-700 dark:text-brand-gold-300",
     icon: Info,
   },
 } as const;

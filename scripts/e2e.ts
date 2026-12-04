@@ -7,12 +7,16 @@
 
 import { chromium, type Browser, type Page } from "playwright";
 import { TOTP, Secret } from "otpauth";
+import bcrypt from "bcryptjs";
 import { prisma } from "../lib/prisma";
-import { decryptSecret } from "../lib/crypto";
+import { decryptSecret, encryptSecret } from "../lib/crypto";
+import { generateTotpSecret } from "../lib/mfa";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? "admin@veilleurs-de-sion.local";
-const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD ?? "Veilleurs2026!";
+// Compte admin dédié aux tests : provisionné par la suite elle-même,
+// indépendant des identifiants réels (mot de passe admin personnalisé, etc.).
+const ADMIN_EMAIL = "e2e-admin@test.local";
+const ADMIN_PASSWORD = "E2eAdmin2026!";
 const EQUIPE_EMAIL = process.env.SEED_EQUIPE_EMAIL ?? "equipe@veilleurs-de-sion.local";
 const EQUIPE_PASSWORD = process.env.SEED_EQUIPE_PASSWORD ?? "Equipe2026!";
 const MARK = `E2E-${Date.now()}`;
@@ -94,6 +98,32 @@ async function main() {
   });
   assert(acc, "aucun ACCUEILLANT actif en base");
 
+  // Provisionne (ou réinitialise) le compte admin de test avec MFA actif.
+  const adminRole = await prisma.role.findUniqueOrThrow({ where: { code: "ADMINISTRATEUR" } });
+  const e2ePasswordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+  const e2eMfaSecret = generateTotpSecret();
+  const e2eAdmin = await prisma.user.upsert({
+    where: { email: ADMIN_EMAIL },
+    update: {
+      passwordHash: e2ePasswordHash,
+      mfaSecret: encryptSecret(e2eMfaSecret),
+      mfaEnabled: true,
+      status: "ACTIF",
+    },
+    create: {
+      email: ADMIN_EMAIL,
+      displayName: "Admin E2E",
+      passwordHash: e2ePasswordHash,
+      mfaSecret: encryptSecret(e2eMfaSecret),
+      mfaEnabled: true,
+    },
+  });
+  await prisma.userRole.upsert({
+    where: { userId_roleId: { userId: e2eAdmin.id, roleId: adminRole.id } },
+    update: {},
+    create: { userId: e2eAdmin.id, roleId: adminRole.id },
+  });
+
   const browser: Browser = await chromium.launch();
 
   // ==================== 1. FRONT PUBLIC ====================
@@ -154,6 +184,25 @@ async function main() {
       assert(overflow <= 2, `${p} déborde de ${overflow}px à 375px`);
     }
     await pub.setViewportSize({ width: 1280, height: 900 });
+  });
+
+  await check("Thème : bascule jour/nuit + persistance localStorage", async () => {
+    await pub.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+    const hasDark = () =>
+      pub.evaluate(() => document.documentElement.classList.contains("dark"));
+    const initial = await hasDark();
+    await pub.locator('button[aria-label*="thème" i], button[title*="Thème"]').first().click();
+    await pub.waitForTimeout(300);
+    assert((await hasDark()) !== initial, "le thème n'a pas basculé");
+    await pub.reload({ waitUntil: "domcontentloaded" });
+    assert((await hasDark()) !== initial, "le thème n'est pas persisté après reload");
+    const stored = await pub.evaluate(() => window.localStorage.getItem("vs-theme"));
+    assert(stored === "dark" || stored === "light", `vs-theme invalide : ${stored}`);
+    // Remet dans l'état initial pour ne pas impacter les tests suivants.
+    if ((await hasDark()) === initial) {
+      await pub.locator('button[aria-label*="thème" i], button[title*="Thème"]').first().click();
+      await pub.waitForTimeout(200);
+    }
   });
 
   // ==================== 2. FORMULAIRE DE CONTACT ====================

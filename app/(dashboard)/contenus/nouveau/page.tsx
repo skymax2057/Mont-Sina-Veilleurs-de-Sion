@@ -11,7 +11,7 @@ export default async function NouveauContenuPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-navy-900">Nouveau contenu</h1>
+        <h1 className="text-2xl font-bold text-ink-900">Nouveau contenu</h1>
         <p className="mt-1 text-ink-secondary">
           Le brouillon sera soumis à validation avant publication.
         </p>

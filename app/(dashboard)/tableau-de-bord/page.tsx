@@ -192,7 +192,7 @@ export default async function TableauDeBordPage({
                   <Link
                     key={task.id}
                     href={`/personnes/${task.person.id}`}
-                    className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-brand-gold-500/50 hover:bg-brand-gold-100/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+                    className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-brand-gold-500/50 hover:bg-brand-gold-100/40 dark:bg-brand-gold-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-foreground">{task.title}</p>

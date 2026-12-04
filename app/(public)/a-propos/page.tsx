@@ -54,8 +54,8 @@ export default async function AProposPage() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal>
-            <p className="eyebrow text-brand-navy-700">{a.missionEyebrow}</p>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-brand-navy-900 sm:text-4xl">
+            <p className="eyebrow text-brand-navy-700 dark:text-brand-gold-300">{a.missionEyebrow}</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
               {a.missionTitle}
             </h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-secondary">
@@ -81,19 +81,19 @@ export default async function AProposPage() {
       <section className="bg-surface-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow justify-center text-brand-navy-700">{a.valeursEyebrow}</p>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-brand-navy-900 sm:text-4xl">
+            <p className="eyebrow justify-center text-brand-navy-700 dark:text-brand-gold-300">{a.valeursEyebrow}</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
               {a.valeursTitle}
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {a.valeurs.map(([titre, texte], i) => (
               <Reveal key={titre} delay={i * 100}>
-                <div className="card-premium h-full rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                <div className="card-premium h-full rounded-2xl border border-border bg-surface p-6 shadow-sm">
                   <span className="font-display text-3xl text-brand-gold-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-semibold text-brand-navy-900">
+                  <h3 className="mt-3 font-display text-lg font-semibold text-ink-900">
                     {titre}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -109,8 +109,8 @@ export default async function AProposPage() {
       {/* Équipe */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="eyebrow text-brand-navy-700">{a.equipeEyebrow}</p>
-          <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold text-brand-navy-900 sm:text-4xl">
+          <p className="eyebrow text-brand-navy-700 dark:text-brand-gold-300">{a.equipeEyebrow}</p>
+          <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
             {a.equipeTitle}
           </h2>
           <p className="mt-4 max-w-2xl text-ink-secondary">{a.equipeDesc}</p>
@@ -129,7 +129,7 @@ export default async function AProposPage() {
                   />
                 </div>
                 <figcaption className="mt-3">
-                  <p className="text-sm font-semibold text-brand-navy-900">{a.equipeRoles[i]}</p>
+                  <p className="text-sm font-semibold text-ink-900">{a.equipeRoles[i]}</p>
                   <p className="text-xs text-ink-secondary">{a.equipeTag}</p>
                 </figcaption>
               </figure>
@@ -154,7 +154,7 @@ export default async function AProposPage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                className="border-white/30 bg-transparent text-white hover:bg-surface/10 hover:text-white"
               >
                 <Link href="/evenements">{a.cta2}</Link>
               </Button>

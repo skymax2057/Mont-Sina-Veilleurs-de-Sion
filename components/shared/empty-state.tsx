@@ -22,7 +22,7 @@ export function EmptyState({
         className
       )}
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gold-100 text-brand-navy-700">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gold-100 dark:bg-brand-gold-500/10 text-brand-navy-700 dark:text-brand-gold-300">
         {icon ?? <Inbox className="h-5 w-5" aria-hidden />}
       </div>
       <h2 className="font-display text-lg font-semibold text-foreground">{title}</h2>

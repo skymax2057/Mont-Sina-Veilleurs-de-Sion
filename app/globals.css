@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Veilleurs de Sion — design tokens (charte UI issue du logo) */
   --color-brand-navy-900: #071b4a;
@@ -33,6 +35,26 @@
 :root {
   --background: #f7f9fc;
   --foreground: #172033;
+  color-scheme: light;
+}
+
+html.dark {
+  --background: #0a1226;
+  --foreground: #e8edf6;
+  color-scheme: dark;
+
+  --color-surface: #0d1830;
+  --color-surface-muted: #14213e;
+  --color-surface-subtle: #0a1226;
+  --color-surface-50: #101c3a;
+  --color-surface-100: #1a2a52;
+  --color-border: #26395c;
+  --color-foreground: #e8edf6;
+  --color-muted-foreground: #9aa9c2;
+  --color-ink-900: #eef1f8;
+  --color-ink-secondary: #9aa9c2;
+  --color-success: #4ecb8f;
+  --color-danger: #f97066;
 }
 
 body {

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "@/components/shared/mobile-nav";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { signOutAction } from "@/app/(dashboard)/actions";
 
 const ICONS = {
@@ -67,14 +68,14 @@ function NavLink({
       className={cn(
         "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
         active
-          ? "bg-brand-gold-100/80 text-brand-navy-900"
+          ? "bg-brand-gold-100/80 text-brand-navy-900 dark:bg-brand-gold-500/15 dark:text-brand-gold-300"
           : "text-muted-foreground hover:bg-surface-muted hover:text-foreground"
       )}
     >
       {active && (
         <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold-gradient" />
       )}
-      <Icon className={cn("h-5 w-5 shrink-0", active ? "text-brand-navy-700" : "text-muted-foreground")} aria-hidden />
+      <Icon className={cn("h-5 w-5 shrink-0", active ? "text-brand-navy-700 dark:text-brand-gold-300" : "text-muted-foreground")} aria-hidden />
       {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
       {!collapsed && item.badge != null && item.badge > 0 && (
         <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-gold-500 px-1.5 text-[10px] font-bold text-brand-navy-900">
@@ -211,9 +212,12 @@ export function DashboardShell({
 
   const mobileFooter = (
     <div className="space-y-3">
-      <div>
-        <p className="truncate text-sm font-semibold">{user.name}</p>
-        <p className="truncate text-xs opacity-70">{user.roles}</p>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold">{user.name}</p>
+          <p className="truncate text-xs opacity-70">{user.roles}</p>
+        </div>
+        <ThemeToggle />
       </div>
       <form action={signOutAction}>
         <button
@@ -267,7 +271,7 @@ export function DashboardShell({
             unreadCount={unreadCount}
             canNotify={canNotify}
           />
-          <div className="border-t border-border p-3">
+          <div className="flex items-center gap-2 border-t border-border p-3">
             <button
               type="button"
               onClick={() => {
@@ -275,12 +279,13 @@ export function DashboardShell({
                 setCollapsed(next);
                 window.localStorage.setItem("veilleurs-sidebar-collapsed", next ? "1" : "0");
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
               aria-expanded={!collapsed}
             >
               {collapsed ? <PanelLeftOpen className="h-4 w-4" aria-hidden /> : <PanelLeftClose className="h-4 w-4" aria-hidden />}
               {!collapsed && "Réduire le menu"}
             </button>
+            <ThemeToggle className={cn(collapsed && "hidden")} />
           </div>
         </aside>
 

@@ -32,12 +32,12 @@ export default async function AnnonceDetailPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Link href="/annonces" className="text-sm text-brand-navy-700 hover:underline">
+      <Link href="/annonces" className="text-sm text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
         ← {t.lists.annonces.title}
       </Link>
       <header className="mt-4">
         <Badge variant="gold">{lang === "en" ? "News" : "Annonce"}</Badge>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-brand-navy-900">{content.title}</h1>
+        <h1 className="mt-3 font-display text-3xl font-semibold text-ink-900">{content.title}</h1>
         {content.publishedAt && (
           <p className="mt-2 text-sm text-ink-secondary">
             {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}

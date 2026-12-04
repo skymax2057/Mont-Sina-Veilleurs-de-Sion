@@ -43,14 +43,14 @@ export function ProgressCard({
               <span className="text-muted-foreground">
                 {completed} sur {total} terminée{total > 1 ? "s" : ""}
               </span>
-              <span className="font-semibold text-brand-navy-700">{percent} %</span>
+              <span className="font-semibold text-brand-navy-700 dark:text-brand-gold-300">{percent} %</span>
             </div>
           </>
         )}
         {href && (
           <Link
             href={href}
-            className="mt-4 inline-flex text-sm font-semibold text-brand-navy-700 hover:text-brand-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+            className="mt-4 inline-flex text-sm font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:text-brand-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
           >
             Voir le suivi →
           </Link>

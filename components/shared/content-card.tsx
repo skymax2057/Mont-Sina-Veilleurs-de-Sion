@@ -69,7 +69,7 @@ export async function ContentCard({
               <span className="min-w-0 truncate text-right text-xs text-muted-foreground">{meta}</span>
             )}
           </div>
-          <CardTitle className="mt-3 line-clamp-3 font-display text-lg leading-snug group-hover:text-brand-navy-700">
+          <CardTitle className="mt-3 line-clamp-3 font-display text-lg leading-snug group-hover:text-brand-navy-700 dark:group-hover:text-brand-gold-300">
             {title}
           </CardTitle>
         </CardHeader>
@@ -79,7 +79,7 @@ export async function ContentCard({
               {summary}
             </p>
           )}
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-navy-700 transition-transform group-hover:translate-x-1">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-navy-700 dark:text-brand-gold-300 transition-transform group-hover:translate-x-1">
             {lang === "en" ? "Read more" : "Lire la suite"}
             <span aria-hidden>→</span>
           </span>

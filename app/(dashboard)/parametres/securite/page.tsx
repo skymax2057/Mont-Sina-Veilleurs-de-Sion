@@ -48,7 +48,7 @@ export default async function SecuritePage() {
         </CardHeader>
         <CardContent>
           <p className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-            dbUser.mfaEnabled ? "bg-success/10 text-success" : "bg-brand-gold-500/15 text-brand-navy-900"
+            dbUser.mfaEnabled ? "bg-success/10 text-success" : "bg-brand-gold-500/15 text-brand-navy-900 dark:text-brand-gold-300"
           }`}>
             {dbUser.mfaEnabled ? "MFA activée" : "MFA non confirmée"}
           </p>
@@ -71,7 +71,7 @@ export default async function SecuritePage() {
             {manualSecret && (
               <div className="rounded-lg bg-surface-50 p-3 text-center">
                 <p className="text-xs text-ink-secondary">Clé manuelle :</p>
-                <code className="mt-1 block break-all text-xs font-semibold text-brand-navy-900">
+                <code className="mt-1 block break-all text-xs font-semibold text-brand-navy-900 dark:text-brand-gold-300">
                   {manualSecret}
                 </code>
               </div>

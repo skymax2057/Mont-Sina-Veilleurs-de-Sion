@@ -94,11 +94,11 @@ export default async function MessagesPage({
                   "block rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
                   message.readAt
                     ? "border-border bg-surface"
-                    : "border-brand-gold-500/50 bg-brand-gold-100/40"
+                    : "border-brand-gold-500/50 bg-brand-gold-100/40 dark:bg-brand-gold-500/15"
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className={cn("min-w-0 truncate text-sm", message.readAt ? "font-medium text-foreground" : "font-semibold text-brand-navy-900")}>
+                  <p className={cn("min-w-0 truncate text-sm", message.readAt ? "font-medium text-foreground" : "font-semibold text-ink-900")}>
                     {message.subject}
                   </p>
                   {!message.readAt && <Badge variant="gold">Nouveau</Badge>}

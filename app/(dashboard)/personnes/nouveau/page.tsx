@@ -27,7 +27,7 @@ export default async function NouvellePersonnePage({
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-navy-900">Nouvelle fiche personne</h1>
+        <h1 className="text-2xl font-bold text-ink-900">Nouvelle fiche personne</h1>
         <p className="mt-1 text-ink-secondary">
           Ne collectez que le nécessaire. Le consentement est obligatoire et
           tracé avec sa version.
@@ -61,7 +61,7 @@ export default async function NouvellePersonnePage({
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="contactChannel">Moyen de contact</Label>
-                <select id="contactChannel" name="contactChannel" className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+                <select id="contactChannel" name="contactChannel" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
                   <option value="">—</option>
                   <option value="EMAIL">Email</option>
                   <option value="TELEPHONE">Téléphone</option>
@@ -86,7 +86,7 @@ export default async function NouvellePersonnePage({
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="assignedToId">Responsable du suivi</Label>
-              <select id="assignedToId" name="assignedToId" className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <select id="assignedToId" name="assignedToId" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
                 <option value="">— Non assigné —</option>
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>{u.displayName}</option>
@@ -95,7 +95,7 @@ export default async function NouvellePersonnePage({
             </div>
 
             <fieldset className="space-y-3 rounded-lg bg-surface-50 p-4">
-              <legend className="px-1 text-sm font-semibold text-brand-navy-900">
+              <legend className="px-1 text-sm font-semibold text-ink-900">
                 Consentement
               </legend>
               <label className="flex items-start gap-2 text-sm">

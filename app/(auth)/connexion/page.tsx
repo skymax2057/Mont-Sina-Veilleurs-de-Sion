@@ -63,13 +63,13 @@ export default async function ConnexionPage({
             height={48}
             className="h-12 w-12 rounded-full object-cover"
           />
-          <span className="text-lg font-semibold text-brand-navy-900">
+          <span className="text-lg font-semibold text-ink-900">
             Veilleurs de Sion
           </span>
         </Link>
         <LoginForm callbackUrl={callbackUrl} />
         <p className="mt-6 text-sm text-muted-foreground">
-          <Link href="/" className="text-brand-navy-700 underline">
+          <Link href="/" className="text-brand-navy-700 dark:text-brand-gold-300 underline">
             Retour à l'accueil
           </Link>
         </p>

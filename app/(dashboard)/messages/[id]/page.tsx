@@ -32,14 +32,14 @@ export default async function MessageDetailPage({
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <Link href="/messages" className="text-sm text-brand-navy-700 hover:underline">
+      <Link href="/messages" className="text-sm text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
         ← Messages
       </Link>
 
       <Card>
         <CardHeader className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-lg font-bold text-brand-navy-900">{message.subject}</h1>
+            <h1 className="text-lg font-bold text-ink-900">{message.subject}</h1>
             {isRecipient && <Badge variant={message.readAt ? "outline" : "gold"}>
               {message.readAt ? "Lu" : "Nouveau"}
             </Badge>}
@@ -50,7 +50,7 @@ export default async function MessageDetailPage({
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="whitespace-pre-line leading-relaxed text-ink-900">{message.body}</p>
-          <div className="border-t border-slate-100 pt-4">
+          <div className="border-t border-border pt-4">
             <Button asChild variant="outline" size="sm">
               <Link href={`/messages/rediger?a=${other.id}&sujet=${encodeURIComponent(message.subject.replace(/^Re:\s*/i, ""))}`}>
                 Répondre

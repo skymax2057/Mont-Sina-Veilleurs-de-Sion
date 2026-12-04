@@ -40,7 +40,7 @@ export default async function EvenementsPage() {
       </div>
       <p className="mt-2 max-w-2xl text-ink-secondary">{e.desc}</p>
 
-      <h2 className="mt-10 font-display text-xl font-semibold text-brand-navy-900">{e.aVenir}</h2>
+      <h2 className="mt-10 font-display text-xl font-semibold text-ink-900">{e.aVenir}</h2>
       {aVenir.length === 0 ? (
         <EmptyState
           className="mt-4"

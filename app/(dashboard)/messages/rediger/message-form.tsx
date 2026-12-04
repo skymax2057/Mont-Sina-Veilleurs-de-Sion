@@ -32,7 +32,7 @@ export function MessageForm({
           name="recipientId"
           required
           defaultValue={defaultRecipientId ?? ""}
-          className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+          className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
         >
           <option value="">Choisir un membre de l'équipe…</option>
           {recipients.map((r) => (

@@ -112,7 +112,7 @@ export default async function PersonnesPage({
                   return (
                     <tr key={person.id} className="border-b border-border/70 last:border-0 hover:bg-surface-muted/50">
                       <td className="px-4 py-3">
-                        <Link href={`/personnes/${person.id}`} className="font-semibold text-brand-navy-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
+                        <Link href={`/personnes/${person.id}`} className="font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
                           {name}
                         </Link>
                       </td>
@@ -146,7 +146,7 @@ export default async function PersonnesPage({
                   <CardContent className="space-y-3 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <Link href={`/personnes/${person.id}`} className="font-semibold text-brand-navy-700 hover:underline">
+                        <Link href={`/personnes/${person.id}`} className="font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
                           {name}
                         </Link>
                         <p className="mt-1 text-xs text-muted-foreground">

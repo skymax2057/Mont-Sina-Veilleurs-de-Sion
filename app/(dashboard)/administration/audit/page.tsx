@@ -122,7 +122,7 @@ export default async function AuditPage({
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    <code className="rounded bg-surface-50 px-1.5 py-0.5 text-xs text-brand-navy-700">
+                    <code className="rounded bg-surface-50 px-1.5 py-0.5 text-xs text-brand-navy-700 dark:text-brand-gold-300">
                       {log.action}
                     </code>
                   </td>
@@ -143,7 +143,7 @@ export default async function AuditPage({
                       <span className="text-xs text-ink-secondary">—</span>
                     )}
                     {log.ipHash && (
-                      <span className="text-[10px] text-slate-400" title="Empreinte IP hashée">
+                      <span className="text-[10px] text-muted-foreground" title="Empreinte IP hashée">
                         ip:{log.ipHash.slice(0, 8)}…
                       </span>
                     )}

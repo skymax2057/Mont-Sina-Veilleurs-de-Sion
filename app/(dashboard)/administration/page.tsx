@@ -92,7 +92,7 @@ export default async function AdministrationPage({
 
       {/* ---------- Utilisateurs ---------- */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-brand-navy-900">Utilisateurs</h2>
+        <h2 className="text-lg font-semibold text-ink-900">Utilisateurs</h2>
 
         <Card>
           <CardHeader>
@@ -122,7 +122,7 @@ export default async function AdministrationPage({
         <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-ink-secondary">
+              <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-ink-secondary">
                 <th className="px-4 py-3">Utilisateur</th>
                 <th className="px-4 py-3">Rôles</th>
                 <th className="px-4 py-3">Statut</th>
@@ -132,7 +132,7 @@ export default async function AdministrationPage({
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-b border-slate-100 align-top last:border-0">
+                <tr key={u.id} className="border-b border-border align-top last:border-0">
                   <td className="px-4 py-3">
                     <p className="font-medium text-ink-900">{u.displayName}</p>
                     <p className="text-xs text-ink-secondary">{u.email}</p>
@@ -159,7 +159,7 @@ export default async function AdministrationPage({
                   </td>
                   <td className="px-4 py-3">
                     <details className="group">
-                      <summary className="cursor-pointer text-xs font-medium text-brand-navy-700 hover:underline">
+                      <summary className="cursor-pointer text-xs font-medium text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
                         Gérer
                       </summary>
                       <div className="mt-3 space-y-3">
@@ -191,7 +191,7 @@ export default async function AdministrationPage({
                           <select
                             name="status"
                             defaultValue={u.status}
-                            className="h-8 rounded-md border border-slate-300 bg-white px-2 text-xs"
+                            className="h-8 rounded-md border border-border bg-surface px-2 text-xs"
                             aria-label="Statut du compte"
                           >
                             {Object.entries(USER_STATUS_LABELS).map(([v, l]) => (
@@ -215,7 +215,7 @@ export default async function AdministrationPage({
       {/* ---------- Rôles & permissions ---------- */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-lg font-semibold text-brand-navy-900">Rôles & permissions</h2>
+          <h2 className="text-lg font-semibold text-ink-900">Rôles & permissions</h2>
           <p className="mt-1 text-sm text-ink-secondary">
             {canManageRoles
               ? "Cochez ou décochez une permission pour l'accorder ou la retirer au rôle. Chaque modification est auditée."
@@ -252,7 +252,7 @@ export default async function AdministrationPage({
                                 className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
                                   isGranted
                                     ? "bg-success/10 text-success hover:bg-danger/10 hover:text-danger"
-                                    : "bg-slate-100 text-ink-secondary hover:bg-success/10 hover:text-success"
+                                    : "bg-surface-muted text-ink-secondary hover:bg-success/10 hover:text-success"
                                 }`}
                                 title={isGranted ? "Cliquer pour retirer" : "Cliquer pour accorder"}
                               >

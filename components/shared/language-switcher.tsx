@@ -23,7 +23,7 @@ export function LanguageSwitcher({
     <div
       className={cn(
         "flex items-center gap-1 rounded-full border p-0.5 text-xs font-semibold",
-        dark ? "border-white/20" : "border-slate-300 bg-white"
+        dark ? "border-white/20" : "border-border bg-surface"
       )}
       role="group"
       aria-label="Choisir la langue / Choose language"
@@ -44,7 +44,7 @@ export function LanguageSwitcher({
                 ? "bg-brand-gold-500 text-brand-navy-900"
                 : dark
                   ? "text-white/70 hover:text-white"
-                  : "text-ink-secondary hover:text-brand-navy-900"
+                  : "text-muted-foreground hover:text-foreground"
             )}
             aria-pressed={l.code === lang}
           >

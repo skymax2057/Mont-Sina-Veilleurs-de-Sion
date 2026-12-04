@@ -49,7 +49,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
                 id="channel"
                 name="channel"
                 required
-                className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
               >
                 <option value="">{labels.choose}</option>
                 <option value="EMAIL">Email</option>

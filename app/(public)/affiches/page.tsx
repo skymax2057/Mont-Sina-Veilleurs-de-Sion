@@ -21,7 +21,7 @@ export default async function AffichesPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold text-brand-navy-900">{t.lists.affiches.title}</h1>
+      <h1 className="font-display text-3xl font-semibold text-ink-900">{t.lists.affiches.title}</h1>
       <p className="mt-2 max-w-2xl text-ink-secondary">{t.lists.affiches.desc}</p>
 
       {affiches.length === 0 ? (

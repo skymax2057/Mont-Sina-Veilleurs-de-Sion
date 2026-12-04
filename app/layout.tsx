@@ -30,6 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [{ url: "/images/hero-accueil.jpg", width: 1200, height: 630, alt: "Église Sion" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Veilleurs de Sion — Église Sion",
+    description:
+      "Accueillir. Informer. Relier. Accompagner. Le portail de la communauté de l'Église Sion (C.I.M.P).",
+    images: ["/images/hero-accueil.jpg"],
+  },
   appleWebApp: {
     capable: true,
     title: "Veilleurs de Sion",
@@ -52,7 +59,15 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const lang = await getLang();
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('vs-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark'){document.documentElement.classList.add('dark')}}catch(e){}",
+          }}
+        />
+      </head>
       <body
         className={`${fraunces.variable} ${manrope.variable} font-sans antialiased`}
       >

@@ -121,7 +121,7 @@ export function FileDropzone({
       }}
       className={cn(
         "relative rounded-2xl border border-dashed p-4 transition-colors",
-        dragging ? "border-brand-gold-500 bg-brand-gold-100/50" : "border-border bg-surface-subtle/70",
+        dragging ? "border-brand-gold-500 bg-brand-gold-100/50 dark:bg-brand-gold-500/20" : "border-border bg-surface-subtle/70",
         disabled && "opacity-60",
         className
       )}
@@ -143,7 +143,7 @@ export function FileDropzone({
               // eslint-disable-next-line @next/next/no-img-element -- aperçu local avant upload
               <img src={previewUrl} alt="" className="h-full w-full object-cover" />
             ) : (
-              <FileImage className="h-8 w-8 text-brand-navy-700" aria-hidden />
+              <FileImage className="h-8 w-8 text-brand-navy-700 dark:text-brand-gold-300" aria-hidden />
             )}
           </div>
           <div className="min-w-0 flex-1">
@@ -173,7 +173,7 @@ export function FileDropzone({
           disabled={disabled}
           className="flex w-full flex-col items-center gap-3 rounded-xl px-4 py-6 text-center transition-colors hover:bg-surface/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gold-100 text-brand-navy-700">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gold-100 dark:bg-brand-gold-500/10 text-brand-navy-700 dark:text-brand-gold-300">
             <Upload className="h-5 w-5" aria-hidden />
           </span>
           <span>

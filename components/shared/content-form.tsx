@@ -114,7 +114,7 @@ export function ContentForm({ mode, action, initial }: Props) {
                 name="type"
                 value={type}
                 onChange={(e) => setType(e.target.value as ContentType)}
-                className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
               >
                 <option value="ANNONCE">Annonce</option>
                 <option value="EVENEMENT">Événement</option>
@@ -145,7 +145,7 @@ export function ContentForm({ mode, action, initial }: Props) {
 
           {type === "EVENEMENT" && (
             <fieldset className="grid gap-4 rounded-lg bg-surface-50 p-4 sm:grid-cols-2">
-              <legend className="px-1 text-sm font-semibold text-brand-navy-900">
+              <legend className="px-1 text-sm font-semibold text-ink-900">
                 Détails de l'événement
               </legend>
               <div className="space-y-1.5">

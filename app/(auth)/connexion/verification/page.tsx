@@ -16,8 +16,8 @@ export default async function VerificationPage({
   const { callbackUrl, erreur } = await searchParams;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-brand-navy-900 px-4 py-12">
-      <Card className="w-full max-w-md">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-surface-subtle px-4 py-12">
+      <Card className="w-full max-w-md shadow-xl">
         <CardHeader className="text-center">
           <CardTitle>Vérification en deux étapes</CardTitle>
           <CardDescription>

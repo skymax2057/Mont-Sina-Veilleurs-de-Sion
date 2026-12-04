@@ -45,55 +45,54 @@ export default async function EvenementDetailPage({ params }: Props) {
   void seatsLeft; // fonction non sérialisable — utilisée côté serveur uniquement
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Link href="/evenements" className="text-sm text-brand-navy-700 hover:underline">
-        ← {t.lists.evenements.title}
-      </Link>
-      <header className="mt-4">
-        <Badge variant="gold">{lang === "en" ? "Event" : "Événement"}</Badge>
-        <h1 className="mt-3 text-3xl font-display font-semibold text-brand-navy-900">{content.title}</h1>
-      </header>
-
-      {content.coverMedia && (
-        <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-50">
+    <article>
+      <section className="relative overflow-hidden bg-navy-gradient grain">
+        {content.coverMedia && (
           <Image
             src={mediaPublicUrl(content.coverMedia.storageKey)}
             alt={content.coverMedia.altText}
             fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover opacity-45"
+            sizes="100vw"
             priority
           />
-        </div>
-      )}
-
-      {ev && (
-        <dl className="mt-6 grid gap-3 rounded-xl bg-surface-50 p-5 text-sm sm:grid-cols-2">
-          <div className="flex items-center gap-2 text-ink-900">
-            <CalendarDays className="h-4 w-4 text-brand-navy-700" aria-hidden />
-            <span>
-              {formatDateTimeFR(ev.startsAt)}
-              {ev.endsAt ? ` → ${formatDateTimeFR(ev.endsAt)}` : ""}
-            </span>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/40 via-brand-navy-900/30 to-brand-navy-900/90" />
+        <div className="relative mx-auto max-w-3xl px-4 pb-16 pt-28 text-white sm:px-6">
+          <Link href="/evenements" className="text-sm text-white/70 transition-colors hover:text-brand-gold-300">
+            ← {t.lists.evenements.title}
+          </Link>
+          <div className="mt-5">
+            <Badge variant="gold">{lang === "en" ? "Event" : "Événement"}</Badge>
           </div>
-          {ev.locationName && (
-            <div className="flex items-center gap-2 text-ink-900">
-              <MapPin className="h-4 w-4 text-brand-navy-700" aria-hidden />
-              <span>
-                {ev.locationName}
-                {ev.locationAddress ? ` — ${ev.locationAddress}` : ""}
+          <h1 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-5xl">
+            {content.title}
+          </h1>
+          {ev && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">
+              <span className="inline-flex items-center gap-2">
+                <CalendarDays className="h-4 w-4 text-brand-gold-300" aria-hidden />
+                {formatDateTimeFR(ev.startsAt)}
+                {ev.endsAt ? ` → ${formatDateTimeFR(ev.endsAt)}` : ""}
               </span>
+              {ev.locationName && (
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-brand-gold-300" aria-hidden />
+                  {ev.locationName}
+                  {ev.locationAddress ? ` — ${ev.locationAddress}` : ""}
+                </span>
+              )}
             </div>
           )}
-          {ev.registrationEnabled && (
-            <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
+          {ev?.registrationEnabled && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Badge variant={registrationOpen ? "success" : "outline"}>
                 {registrationOpen
                   ? t.lists.detail.inscriptionActive
                   : t.lists.detail.inscriptionFermee}
               </Badge>
               {stats && (
-                <span className="text-xs text-ink-secondary">
+                <span className="text-xs text-white/70">
                   {stats.remaining === null
                     ? t.registration.unlimited
                     : stats.remaining === 0
@@ -102,37 +101,49 @@ export default async function EvenementDetailPage({ params }: Props) {
                   {ev.capacity ? ` / ${ev.capacity}` : ""}
                 </span>
               )}
+              {registrationOpen && (
+                <a
+                  href="#inscription"
+                  className="ml-auto inline-flex items-center gap-2 rounded-full bg-gold-gradient px-5 py-2.5 text-sm font-semibold text-brand-navy-900 shadow-lg shadow-brand-gold-500/30 transition-transform hover:-translate-y-0.5"
+                >
+                  {t.registration.title}
+                </a>
+              )}
             </div>
           )}
-        </dl>
-      )}
-
-      {content.summary && (
-        <p className="mt-6 text-lg leading-relaxed text-ink-900">{content.summary}</p>
-      )}
-      {content.body && (
-        <div className="mt-4 space-y-4 whitespace-pre-line leading-relaxed text-ink-900">
-          {content.body}
         </div>
-      )}
+      </section>
 
-      {ev?.registrationEnabled && (
-        <div className="mt-8">
-          {registrationOpen ? (
-            <RegistrationForm slug={content.slug} labels={regLabels} />
-          ) : (
-            <p className="rounded-xl bg-surface-50 p-5 text-center text-sm text-ink-secondary">
-              {t.registration.closed}
-            </p>
-          )}
-        </div>
-      )}
+      <div className="relative z-10 mx-auto -mt-8 max-w-3xl px-4 pb-16 sm:px-6">
+        {content.summary && (
+          <p className="rounded-2xl bg-surface p-6 text-lg font-medium leading-relaxed text-ink-900 shadow-sm">
+            {content.summary}
+          </p>
+        )}
+        {content.body && (
+          <div className="mt-6 space-y-4 whitespace-pre-line rounded-2xl bg-surface p-6 leading-relaxed text-ink-900 shadow-sm">
+            {content.body}
+          </div>
+        )}
 
-      {content.publishedAt && (
-        <p className="mt-8 text-xs text-ink-secondary">
-          {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
-        </p>
-      )}
+        {ev?.registrationEnabled && (
+          <div id="inscription" className="mt-8 scroll-mt-24">
+            {registrationOpen ? (
+              <RegistrationForm slug={content.slug} labels={regLabels} />
+            ) : (
+              <p className="rounded-xl bg-surface-50 p-5 text-center text-sm text-ink-secondary">
+                {t.registration.closed}
+              </p>
+            )}
+          </div>
+        )}
+
+        {content.publishedAt && (
+          <p className="mt-8 text-xs text-ink-secondary">
+            {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
+          </p>
+        )}
+      </div>
 
       {ev && (
         <script
