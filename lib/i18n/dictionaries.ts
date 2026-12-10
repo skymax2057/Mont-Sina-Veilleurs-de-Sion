@@ -13,6 +13,7 @@ export const LANGS: { code: Lang; label: string }[] = [
 const fr = {
     langName: "Français",
     nav: {
+      accueil: "Accueil",
       aPropos: "À propos",
       evenements: "Événements",
       annonces: "Annonces",
@@ -126,6 +127,8 @@ const fr = {
         inscriptionFermee: "Inscription fermée",
         nonTrouve: "Contenu introuvable",
         nonTrouveDesc: "Ce contenu n'existe pas ou n'est plus publié.",
+        related: "À découvrir aussi",
+        categorie: "Catégorie",
       },
     },
     contactForm: {
@@ -244,6 +247,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
   en: {
     langName: "English",
     nav: {
+      accueil: "Home",
       aPropos: "About",
       evenements: "Events",
       annonces: "News",
@@ -357,6 +361,8 @@ export const dictionaries: Record<Lang, Dictionary> = {
         inscriptionFermee: "Registration closed",
         nonTrouve: "Content not found",
         nonTrouveDesc: "This content does not exist or is no longer published.",
+        related: "Discover more",
+        categorie: "Category",
       },
     },
     contactForm: {

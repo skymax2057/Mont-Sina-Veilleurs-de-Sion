@@ -30,6 +30,10 @@
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
+
+  --shadow-premium: 0 24px 60px -24px rgba(7, 27, 74, 0.35), 0 4px 16px -8px rgba(7, 27, 74, 0.12);
+  --shadow-premium-lg: 0 40px 90px -30px rgba(7, 27, 74, 0.45), 0 8px 24px -12px rgba(7, 27, 74, 0.18);
+  --shadow-glow-gold: 0 0 0 1px rgba(217, 165, 20, 0.35), 0 12px 40px -12px rgba(217, 165, 20, 0.45);
 }
 
 :root {
@@ -205,6 +209,26 @@ body {
   background-clip: text;
   color: transparent;
   animation: shimmer 5s linear infinite;
+}
+
+/* Masques de fondu pour les débordements (marquee, scrollers) */
+.mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+
+/* Filet doré décoratif */
+.hairline-gold {
+  background: linear-gradient(90deg, transparent, rgba(217, 165, 20, 0.6), transparent);
+  height: 1px;
+}
+
+/* Sécurité : sans JS, lesReveal restent visibles */
+@media (scripting: none) {
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

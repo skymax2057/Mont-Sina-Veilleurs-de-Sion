@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { PERMISSIONS, ROLE_LABELS, type RoleCode } from "@/lib/permissions";
 import { formatDateFR } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
@@ -188,16 +189,16 @@ export default async function AdministrationPage({
                         </form>
                         <form action={setUserStatusAction} className="flex items-center gap-2">
                           <input type="hidden" name="userId" value={u.id} />
-                          <select
+                          <Select
                             name="status"
                             defaultValue={u.status}
-                            className="h-8 rounded-md border border-border bg-surface px-2 text-xs"
+                            className="h-8 w-auto rounded-md px-2 py-1 text-xs"
                             aria-label="Statut du compte"
                           >
                             {Object.entries(USER_STATUS_LABELS).map(([v, l]) => (
                               <option key={v} value={v}>{l}</option>
                             ))}
-                          </select>
+                          </Select>
                           <Button type="submit" size="sm" variant="outline">
                             Appliquer
                           </Button>

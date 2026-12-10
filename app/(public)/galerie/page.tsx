@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GalleryMosaic } from "@/components/shared/gallery-mosaic";
+import { PageHero } from "@/components/shared/page-hero";
 import { getI18n } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -57,15 +58,20 @@ export default async function GaleriePage() {
 
   return (
     <>
-      <section className="bg-navy-gradient grain relative overflow-hidden py-20 text-center text-white">
-        <div className="mx-auto max-w-3xl px-4">
-          <p className="eyebrow justify-center text-brand-gold-300">{g.eyebrow}</p>
-          <h1 className="mt-5 font-display text-4xl font-semibold sm:text-5xl">
+      <PageHero
+        eyebrow={g.eyebrow}
+        title={
+          <>
             {g.title1} <span className="text-gold-gradient">{g.title2}</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-white/70">{g.desc}</p>
-        </div>
-      </section>
+          </>
+        }
+        description={g.desc}
+        image="/images/equipe-04.jpg"
+        crumbs={[
+          { label: t.nav.accueil, href: "/" },
+          { label: t.nav.galerie },
+        ]}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <GalleryMosaic

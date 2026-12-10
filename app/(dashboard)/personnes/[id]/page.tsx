@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 import {
   addInteractionAction,
   createTaskAction,
@@ -124,15 +125,16 @@ export default async function PersonneDetailPage({
               <CardContent>
                 <form action={updatePastoralStatusAction} className="space-y-2">
                   <input type="hidden" name="personId" value={person.id} />
-                  <select
+                  <Select
                     name="status"
                     defaultValue={person.pastoralStatus}
-                    className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm"
+                   
+
                   >
                     {(Object.keys(PASTORAL_STATUS_LABELS) as PastoralStatus[]).map((s) => (
                       <option key={s} value={s}>{PASTORAL_STATUS_LABELS[s]}</option>
                     ))}
-                  </select>
+                  </Select>
                   <Button type="submit" variant="outline" size="sm" className="w-full">
                     Mettre à jour
                   </Button>
@@ -202,20 +204,22 @@ export default async function PersonneDetailPage({
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="priority">Priorité</Label>
-                    <select id="priority" name="priority" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
+                    <Select id="priority" name="priority" defaultValue="NORMALE"
+>
                       <option value="BASSE">Basse</option>
-                      <option value="NORMALE" selected>Normale</option>
+                      <option value="NORMALE">Normale</option>
                       <option value="HAUTE">Haute</option>
                       <option value="URGENTE">Urgente</option>
-                    </select>
+                    </Select>
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label htmlFor="assignedTo">Assigné à</Label>
-                    <select id="assignedTo" name="assignedToId" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
+                    <Select id="assignedTo" name="assignedToId"
+>
                       {users.map((u) => (
                         <option key={u.id} value={u.id}>{u.displayName}</option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
                   <div className="sm:col-span-2">
                     <Button type="submit" size="sm">Ajouter la tâche</Button>
@@ -234,20 +238,22 @@ export default async function PersonneDetailPage({
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <Label htmlFor="itype">Type</Label>
-                      <select id="itype" name="type" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
+                      <Select id="itype" name="type"
+>
                         <option value="appel">Appel téléphonique</option>
                         <option value="visite">Visite</option>
                         <option value="message">Message</option>
                         <option value="rencontre">Rencontre</option>
                         <option value="autre">Autre</option>
-                      </select>
+                      </Select>
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="ivis">Visibilité</Label>
-                      <select id="ivis" name="visibilityScope" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
+                      <Select id="ivis" name="visibilityScope"
+>
                         <option value="EQUIPE_SUIVI">Équipe de suivi</option>
                         <option value="RESTREINT">Restreint</option>
-                      </select>
+                      </Select>
                     </div>
                   </div>
                   <div className="space-y-1.5">

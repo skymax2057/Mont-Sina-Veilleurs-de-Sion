@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ContentType } from "@prisma/client";
 import type { ContentFormState } from "@/app/(dashboard)/contenus/actions";
@@ -109,17 +110,16 @@ export function ContentForm({ mode, action, initial }: Props) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="type">Type</Label>
-              <select
+              <Select
                 id="type"
                 name="type"
                 value={type}
                 onChange={(e) => setType(e.target.value as ContentType)}
-                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
               >
                 <option value="ANNONCE">Annonce</option>
                 <option value="EVENEMENT">Événement</option>
                 <option value="POSTER">Affiche</option>
-              </select>
+              </Select>
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="category">Catégorie (facultatif)</Label>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getI18n } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import type { ContentType } from "@prisma/client";
 
 export const TYPE_LABELS: Record<ContentType, string> = {
@@ -28,6 +29,10 @@ type ContentCardProps = {
   meta?: string;
   imageUrl?: string | null;
   imageAlt?: string | null;
+  /** Carte horizontale grand format (image à gauche sur desktop) */
+  featured?: boolean;
+  /** Badge supplémentaire affiché sous le type */
+  extraBadge?: string;
 };
 
 export async function ContentCard({
@@ -39,14 +44,26 @@ export async function ContentCard({
   meta,
   imageUrl,
   imageAlt,
+  featured = false,
+  extraBadge,
 }: ContentCardProps) {
   const { lang } = await getI18n();
 
   return (
     <Link href={`${basePath}/${slug}`} className="group block h-full">
-      <Card className="card-premium flex h-full flex-col overflow-hidden">
+      <Card
+        className={cn(
+          "card-premium flex h-full flex-col overflow-hidden",
+          featured && "md:flex-row md:items-stretch"
+        )}
+      >
         {imageUrl ? (
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-muted">
+          <div
+            className={cn(
+              "relative aspect-[16/9] w-full overflow-hidden bg-surface-muted",
+              featured && "md:aspect-auto md:w-[44%] md:min-h-[280px]"
+            )}
+          >
             <Image
               src={imageUrl}
               alt={imageAlt?.trim() || ""}
@@ -56,26 +73,38 @@ export async function ContentCard({
             />
           </div>
         ) : (
-          <div className="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-brand-navy-800 to-brand-navy-900 text-brand-gold-300">
+          <div
+            className={cn(
+              "flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-brand-navy-800 to-brand-navy-900 text-brand-gold-300",
+              featured && "md:aspect-auto md:w-[44%] md:min-h-[280px]"
+            )}
+          >
             <span className="font-display text-sm font-semibold uppercase tracking-[0.2em]">
               Veilleurs de Sion
             </span>
           </div>
         )}
+        <div className={cn("flex flex-1 flex-col", featured && "md:justify-center md:py-10 md:pl-10 md:pr-8")}>
         <CardHeader className="flex-1 pb-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="gold">{TYPE_LABELS_I18N[type][lang === "en" ? 1 : 0]}</Badge>
+            {extraBadge && <Badge variant="outline">{extraBadge}</Badge>}
             {meta && (
               <span className="min-w-0 truncate text-right text-xs text-muted-foreground">{meta}</span>
             )}
           </div>
-          <CardTitle className="mt-3 line-clamp-3 font-display text-lg leading-snug group-hover:text-brand-navy-700 dark:group-hover:text-brand-gold-300">
+          <CardTitle
+            className={cn(
+              "mt-3 line-clamp-3 font-display leading-snug group-hover:text-brand-navy-700 dark:group-hover:text-brand-gold-300",
+              featured ? "text-2xl sm:text-3xl" : "text-lg"
+            )}
+          >
             {title}
           </CardTitle>
         </CardHeader>
         <CardContent className="mt-auto space-y-3 pt-0">
           {summary && (
-            <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+            <p className={cn("text-sm leading-relaxed text-muted-foreground", featured ? "line-clamp-4" : "line-clamp-3")}>
               {summary}
             </p>
           )}
@@ -84,6 +113,7 @@ export async function ContentCard({
             <span aria-hidden>→</span>
           </span>
         </CardContent>
+        </div>
       </Card>
     </Link>
   );

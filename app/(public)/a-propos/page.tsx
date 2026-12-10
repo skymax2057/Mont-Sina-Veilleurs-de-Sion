@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/shared/reveal";
+import { PageHero } from "@/components/shared/page-hero";
 import { Button } from "@/components/ui/button";
 import { getI18n } from "@/lib/i18n";
 
@@ -23,32 +24,25 @@ export default async function AProposPage() {
   return (
     <>
       {/* Héros */}
-      <section className="relative overflow-hidden bg-navy-gradient text-white grain">
-        <Image
-          src="/images/priere-espoir.jpg"
-          alt=""
-          fill
-          className="object-cover opacity-20"
-          sizes="100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/60 to-brand-navy-900/95" />
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="eyebrow text-brand-gold-300">{a.eyebrow}</p>
-            <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              {a.title1}{" "}
-              <span className="text-gold-gradient">{a.titleAccueille}</span>,{" "}
-              <span className="text-gold-gradient">{a.titleEcoute}</span>{" "}
-              {a.titleEt}{" "}
-              <span className="text-gold-gradient">{a.titleAccompagne}</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
-              {a.desc}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={a.eyebrow}
+        title={
+          <>
+            {a.title1}{" "}
+            <span className="text-gold-gradient">{a.titleAccueille}</span>,{" "}
+            <span className="text-gold-gradient">{a.titleEcoute}</span>{" "}
+            {a.titleEt}{" "}
+            <span className="text-gold-gradient">{a.titleAccompagne}</span>
+          </>
+        }
+        description={a.desc}
+        image="/images/priere-espoir.jpg"
+        imageClassName="opacity-30"
+        crumbs={[
+          { label: t.nav.accueil, href: "/" },
+          { label: t.nav.aPropos },
+        ]}
+      />
 
       {/* Mission */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -115,22 +109,25 @@ export default async function AProposPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-ink-secondary">{a.equipeDesc}</p>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-5 auto-rows-[190px] sm:grid-cols-4 sm:auto-rows-[215px]">
           {EQUIPE_IMAGES.map((src, i) => (
-            <Reveal key={src} delay={i * 80}>
-              <figure className="group">
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface-50">
-                  <Image
-                    src={src}
-                    alt={`${a.equipeRoles[i]} — ${a.equipeTag}`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                </div>
-                <figcaption className="mt-3">
-                  <p className="text-sm font-semibold text-ink-900">{a.equipeRoles[i]}</p>
-                  <p className="text-xs text-ink-secondary">{a.equipeTag}</p>
+            <Reveal
+              key={src}
+              delay={i * 80}
+              className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}
+            >
+              <figure className="group relative h-full overflow-hidden rounded-2xl bg-surface-50">
+                <Image
+                  src={src}
+                  alt={`${a.equipeRoles[i]} — ${a.equipeTag}`}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-900/85 via-brand-navy-900/10 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="text-sm font-semibold text-white">{a.equipeRoles[i]}</p>
+                  <p className="text-xs text-white/70">{a.equipeTag}</p>
                 </figcaption>
               </figure>
             </Reveal>

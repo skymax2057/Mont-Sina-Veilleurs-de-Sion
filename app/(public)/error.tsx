@@ -15,7 +15,7 @@ export default function PublicError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-brand-navy-900 px-4 text-center">
+    <div className="relative flex min-h-[70vh] flex-col items-center justify-center bg-brand-navy-900 px-4 text-center">
       <div className="space-y-6">
         <p className="font-display text-7xl font-semibold text-brand-gold-300">Oups</p>
         <h1 className="text-2xl font-semibold text-white">

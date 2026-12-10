@@ -18,7 +18,10 @@ export function Reveal({ children, className, delay = 0, as = "div" }: RevealPro
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       setVisible(true);
       return;
     }
@@ -41,7 +44,7 @@ export function Reveal({ children, className, delay = 0, as = "div" }: RevealPro
     <Tag
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+        "reveal-init transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
         visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
         className
       )}

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-brand-navy-900 px-4 text-center">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-brand-navy-900 px-4 text-center">
       <Image
         src="/images/priere-espoir.jpg"
         alt=""

@@ -1,10 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CalendarDays } from "lucide-react";
 import { getPublishedContents, type PublicContent } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ContentCard } from "@/components/shared/content-card";
 import { Reveal } from "@/components/shared/reveal";
+import { Marquee } from "@/components/shared/marquee";
+import { AnimatedNumber } from "@/components/shared/animated-number";
 import { ContactForm } from "./contact-form";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
@@ -93,6 +96,18 @@ export default async function HomePage() {
                 <Link href="/evenements">{t.home.ctaEvents}</Link>
               </Button>
             </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {t.contact.infos.slice(0, 2).map((info) => (
+                <span
+                  key={info.titre}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs backdrop-blur-sm"
+                >
+                  <CalendarDays className="size-3.5 shrink-0 text-brand-gold-400" aria-hidden />
+                  <span className="font-semibold text-white/90">{info.titre}</span>
+                  <span className="text-white/60">{info.lignes[0]}</span>
+                </span>
+              ))}
+            </div>
           </Reveal>
         </div>
 
@@ -102,7 +117,7 @@ export default async function HomePage() {
             {t.home.stats.map((c) => (
               <div key={c.label} className="px-4 py-6 text-center sm:px-8">
                 <p className="font-display text-2xl font-semibold text-brand-gold-300 sm:text-3xl">
-                  {c.value}
+                  <AnimatedNumber value={c.value} />
                 </p>
                 <p className="mt-1 text-xs uppercase tracking-wider text-white/60 sm:text-sm">
                   {c.label}
@@ -112,6 +127,13 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Marquee */}
+      <Marquee
+        items={promise}
+        tone="light"
+        className="border-y border-white/10 bg-brand-navy-900/80"
+      />
 
       {/* Mission */}
       <section id="mission" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
@@ -135,6 +157,17 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
+            <Reveal className="sm:col-span-2">
+              <div className="relative aspect-[16/7] overflow-hidden rounded-2xl shadow-premium">
+                <Image
+                  src="/images/evenement-communaute.jpg"
+                  alt={t.apropos.imgAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+            </Reveal>
             {t.home.cards.map(([title, text], i) => (
               <Reveal key={title} delay={i * 90} className={i % 2 === 1 ? "sm:mt-8" : ""}>
                 <Card className="card-premium h-full border-0 bg-surface shadow-sm">
@@ -167,30 +200,52 @@ export default async function HomePage() {
               <Link href="/evenements">{t.home.eventsAll}</Link>
             </Button>
           </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {events.length === 0 ? (
-              <Card className="border-dashed bg-surface/5 md:col-span-3 text-white backdrop-blur-sm">
-                <CardContent className="py-10 text-center text-white/70">
-                  {t.home.eventsEmpty}
-                </CardContent>
-              </Card>
-            ) : (
-              events.map((item, i) => (
-                <Reveal key={item.id} delay={i * 110}>
-                  <ContentCard
-                    type={item.type}
-                    title={item.title}
-                    slug={item.slug}
-                    summary={item.summary}
-                    basePath="/evenements"
-                    meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
-                    imageUrl={item.coverMedia ? mediaPublicUrl(item.coverMedia.storageKey) : null}
-                    imageAlt={item.coverMedia?.altText}
-                  />
-                </Reveal>
-              ))
-            )}
-          </div>
+          {events.length === 0 ? (
+            <Card className="mt-10 border-dashed bg-surface/5 text-white backdrop-blur-sm">
+              <CardContent className="py-10 text-center text-white/70">
+                {t.home.eventsEmpty}
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              <Reveal className="mt-10">
+                <ContentCard
+                  featured
+                  type={events[0].type}
+                  title={events[0].title}
+                  slug={events[0].slug}
+                  summary={events[0].summary}
+                  basePath="/evenements"
+                  meta={events[0].event?.startsAt ? formatDateTimeFR(events[0].event.startsAt) : undefined}
+                  imageUrl={events[0].coverMedia ? mediaPublicUrl(events[0].coverMedia.storageKey) : null}
+                  imageAlt={events[0].coverMedia?.altText}
+                  extraBadge={
+                    events[0].event?.registrationEnabled
+                      ? t.lists.detail.inscriptionActive
+                      : undefined
+                  }
+                />
+              </Reveal>
+              {events.length > 1 && (
+                <div className="mt-6 grid gap-6 md:grid-cols-2">
+                  {events.slice(1).map((item, i) => (
+                    <Reveal key={item.id} delay={i * 110} className={events.length === 2 ? "md:col-span-2" : ""}>
+                      <ContentCard
+                        type={item.type}
+                        title={item.title}
+                        slug={item.slug}
+                        summary={item.summary}
+                        basePath="/evenements"
+                        meta={item.event?.startsAt ? formatDateTimeFR(item.event.startsAt) : undefined}
+                        imageUrl={item.coverMedia ? mediaPublicUrl(item.coverMedia.storageKey) : null}
+                        imageAlt={item.coverMedia?.altText}
+                      />
+                    </Reveal>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
 
@@ -203,16 +258,20 @@ export default async function HomePage() {
           </h2>
           <p className="mt-4 text-ink-secondary">{t.home.communauteDesc}</p>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-4 auto-rows-[190px] sm:grid-cols-4 sm:auto-rows-[210px]">
           {COMMUNAUTE_IMAGES.map((src, i) => (
-            <Reveal key={src} delay={(i % 4) * 80}>
-              <div className="group relative aspect-square overflow-hidden rounded-2xl bg-surface-50">
+            <Reveal
+              key={src}
+              delay={(i % 4) * 80}
+              className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}
+            >
+              <div className="group relative h-full overflow-hidden rounded-2xl bg-surface-50">
                 <Image
                   src={src}
                   alt={t.home.altPortrait(i + 1)}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, 33vw"
                 />
               </div>
             </Reveal>
@@ -280,7 +339,7 @@ export default async function HomePage() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="scroll-mt-24 bg-navy-gradient py-20 text-white grain">
+      <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-navy-gradient py-20 text-white grain">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
             <p className="eyebrow text-brand-gold-300">{t.home.contactEyebrow}</p>

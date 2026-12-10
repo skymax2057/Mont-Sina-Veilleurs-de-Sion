@@ -1,0 +1,105 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+type Crumb = { label: string; href?: string };
+
+type PageHeroProps = {
+  eyebrow?: string;
+  title: ReactNode;
+  description?: string;
+  /** Image de fond (chemin public ou URL média) */
+  image?: string | null;
+  imageAlt?: string;
+  /** Fil d'Ariane : dernier élément sans href = page courante */
+  crumbs?: Crumb[];
+  /** Classes additionnelles pour l'image de fond (ex. opacité) */
+  imageClassName?: string;
+  /** Badges, boutons ou encarts sous la description */
+  children?: ReactNode;
+  className?: string;
+  compact?: boolean;
+};
+
+/** Hero de page unifié : navy profond, grain, image de fond optionnelle, eyebrow or. */
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  image,
+  imageAlt = "",
+  crumbs,
+  imageClassName,
+  children,
+  className,
+  compact = false,
+}: PageHeroProps) {
+  return (
+    <section
+      className={cn(
+        "relative overflow-hidden bg-navy-gradient text-white grain",
+        className
+      )}
+    >
+      {image && (
+        <>
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            priority
+            className={cn("object-cover", imageClassName ?? "opacity-25")}
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/60 via-brand-navy-900/70 to-brand-navy-900" />
+        </>
+      )}
+      <div
+        className={cn(
+          "relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8",
+          compact ? "py-14 sm:py-16" : "py-20 sm:py-28"
+        )}
+      >
+        {crumbs && crumbs.length > 0 && (
+          <nav aria-label="Fil d'Ariane" className="mb-6">
+            <ol className="flex flex-wrap items-center gap-2 text-xs text-white/60">
+              {crumbs.map((c, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  {i > 0 && <span aria-hidden className="text-brand-gold-400">/</span>}
+                  {c.href ? (
+                    <Link href={c.href} className="transition-colors hover:text-brand-gold-300">
+                      {c.label}
+                    </Link>
+                  ) : (
+                    <span className="text-white/90" aria-current="page">{c.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && <p className="eyebrow text-brand-gold-300">{eyebrow}</p>}
+        <h1
+          className={cn(
+            "font-display font-semibold leading-[1.1] text-balance",
+            compact ? "mt-3 max-w-3xl text-3xl sm:text-4xl" : "mt-5 max-w-3xl text-4xl sm:text-5xl"
+          )}
+        >
+          {title}
+        </h1>
+        {description && (
+          <p
+            className={cn(
+              "mt-5 max-w-2xl leading-relaxed text-white/75",
+              compact ? "text-base" : "text-lg"
+            )}
+          >
+            {description}
+          </p>
+        )}
+        {children && <div className="mt-8">{children}</div>}
+      </div>
+    </section>
+  );
+}

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getSessionUser, hasPermission } from "@/lib/auth/permissions";
 import { getContentForEdit } from "@/lib/content-admin";
 import { ContentForm } from "@/components/shared/content-form";
+import { PageHeader } from "@/components/shared/page-header";
 import { updateContentAction } from "../../actions";
 import { PERMISSIONS } from "@/lib/permissions";
 
@@ -30,12 +31,10 @@ export default async function EditerContenuPage({
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-ink-900">Modifier « {content.title} »</h1>
-        <p className="mt-1 text-ink-secondary">
-          Statut actuel : {content.status}. Les contenus publiés ne sont pas modifiables ici.
-        </p>
-      </div>
+      <PageHeader
+        title={<>Modifier « {content.title} »</>}
+        description={`Statut actuel : ${content.status}. Les contenus publiés ne sont pas modifiables ici.`}
+      />
       <ContentForm
         mode="edit"
         action={updateContentAction}

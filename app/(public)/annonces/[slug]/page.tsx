@@ -1,9 +1,11 @@
-import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPublishedContentBySlug } from "@/lib/content";
+import { CalendarDays, FolderOpen } from "lucide-react";
+import { getPublishedContentBySlug, getPublishedContents } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
+import { ContentCard } from "@/components/shared/content-card";
+import { PageHero } from "@/components/shared/page-hero";
+import { Reveal } from "@/components/shared/reveal";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR } from "@/lib/utils";
@@ -30,39 +32,76 @@ export default async function AnnonceDetailPage({ params }: Props) {
   ]);
   if (!content || content.type !== "ANNONCE") notFound();
 
+  const related = (await getPublishedContents({ type: "ANNONCE", take: 4 }))
+    .filter((c) => c.slug !== slug)
+    .slice(0, 3);
+
+  const coverUrl = content.coverMedia ? mediaPublicUrl(content.coverMedia.storageKey) : null;
+
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Link href="/annonces" className="text-sm text-brand-navy-700 dark:text-brand-gold-300 hover:underline">
-        ← {t.lists.annonces.title}
-      </Link>
-      <header className="mt-4">
-        <Badge variant="gold">{lang === "en" ? "News" : "Annonce"}</Badge>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-ink-900">{content.title}</h1>
-        {content.publishedAt && (
-          <p className="mt-2 text-sm text-ink-secondary">
-            {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
-          </p>
-        )}
-      </header>
-      {content.coverMedia && (
-        <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-50">
-          <Image
-            src={mediaPublicUrl(content.coverMedia.storageKey)}
-            alt={content.coverMedia.altText}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 768px"
-            priority
-          />
+    <article>
+      <PageHero
+        title={content.title}
+        image={coverUrl ?? "/images/annonce-lumiere.jpg"}
+        imageClassName={coverUrl ? "opacity-45" : undefined}
+        crumbs={[
+          { label: t.nav.accueil, href: "/" },
+          { label: t.lists.annonces.title, href: "/annonces" },
+        ]}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge variant="gold">{lang === "en" ? "News" : "Annonce"}</Badge>
+          {content.category && (
+            <Badge variant="outline" className="border-white/25 bg-white/5 text-white/80">
+              <FolderOpen className="mr-1 size-3" aria-hidden />
+              {content.category}
+            </Badge>
+          )}
+          {content.publishedAt && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-white/70">
+              <CalendarDays className="size-3.5" aria-hidden />
+              {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
+            </span>
+          )}
         </div>
-      )}
-      {content.summary && (
-        <p className="mt-6 text-lg leading-relaxed text-ink-900">{content.summary}</p>
-      )}
-      {content.body && (
-        <div className="mt-6 space-y-4 whitespace-pre-line leading-relaxed text-ink-900">
-          {content.body}
+      </PageHero>
+
+      <div className="relative z-10 mx-auto -mt-10 max-w-3xl px-4 pb-8 sm:px-6">
+        <div className="rounded-2xl bg-surface p-6 shadow-premium sm:p-10">
+          {content.summary && (
+            <p className="text-lg font-medium leading-relaxed text-ink-900">{content.summary}</p>
+          )}
+          {content.body && (
+            <div className="mt-6 space-y-4 whitespace-pre-line border-t border-border pt-6 leading-relaxed text-ink-secondary">
+              {content.body}
+            </div>
+          )}
+          {!content.summary && !content.body && (
+            <p className="text-ink-secondary">{t.lists.detail.nonTrouveDesc}</p>
+          )}
         </div>
+      </div>
+
+      {related.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold text-ink-900">{t.lists.detail.related}</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item, i) => (
+              <Reveal key={item.id} delay={i * 90}>
+                <ContentCard
+                  type={item.type}
+                  title={item.title}
+                  slug={item.slug}
+                  summary={item.summary}
+                  basePath="/annonces"
+                  meta={item.publishedAt ? formatDateFR(item.publishedAt) : undefined}
+                  imageUrl={item.coverMedia ? mediaPublicUrl(item.coverMedia.storageKey) : null}
+                  imageAlt={item.coverMedia?.altText}
+                />
+              </Reveal>
+            ))}
+          </div>
+        </section>
       )}
     </article>
   );

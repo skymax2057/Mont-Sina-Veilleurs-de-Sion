@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -45,17 +46,12 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="channel">{labels.channel}</Label>
-              <select
-                id="channel"
-                name="channel"
-                required
-                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
-              >
+              <Select id="channel" name="channel" required>
                 <option value="">{labels.choose}</option>
                 <option value="EMAIL">Email</option>
                 <option value="TELEPHONE">{labels.phone}</option>
                 <option value="WHATSAPP">WhatsApp</option>
-              </select>
+              </Select>
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="value">{labels.yourContact}</Label>

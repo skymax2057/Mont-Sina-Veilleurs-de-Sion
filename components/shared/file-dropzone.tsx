@@ -120,8 +120,10 @@ export function FileDropzone({
         chooseFile(event.dataTransfer.files?.[0] ?? null);
       }}
       className={cn(
-        "relative rounded-2xl border border-dashed p-4 transition-colors",
-        dragging ? "border-brand-gold-500 bg-brand-gold-100/50 dark:bg-brand-gold-500/20" : "border-border bg-surface-subtle/70",
+        "relative rounded-2xl border border-dashed p-4 transition-all duration-300",
+        dragging
+          ? "scale-[1.01] border-brand-gold-500 bg-brand-gold-100/60 shadow-glow-gold dark:bg-brand-gold-500/20"
+          : "border-border bg-surface-subtle/70",
         disabled && "opacity-60",
         className
       )}
@@ -173,7 +175,12 @@ export function FileDropzone({
           disabled={disabled}
           className="flex w-full flex-col items-center gap-3 rounded-xl px-4 py-6 text-center transition-colors hover:bg-surface/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gold-100 dark:bg-brand-gold-500/10 text-brand-navy-700 dark:text-brand-gold-300">
+          <span
+            className={cn(
+              "flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gold-100 text-brand-navy-700 transition-transform duration-300 dark:bg-brand-gold-500/10 dark:text-brand-gold-300",
+              dragging && "scale-110 -translate-y-0.5"
+            )}
+          >
             <Upload className="h-5 w-5" aria-hidden />
           </span>
           <span>

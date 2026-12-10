@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
 
 const initialState: MessageFormState = { status: "idle" };
 
@@ -27,12 +28,11 @@ export function MessageForm({
     <form action={formAction} className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor="recipientId">Destinataire</Label>
-        <select
+        <Select
           id="recipientId"
           name="recipientId"
           required
           defaultValue={defaultRecipientId ?? ""}
-          className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
         >
           <option value="">Choisir un membre de l'équipe…</option>
           {recipients.map((r) => (
@@ -40,7 +40,7 @@ export function MessageForm({
               {r.displayName} — {r.email}
             </option>
           ))}
-        </select>
+        </Select>
         {err("recipientId") && <p className="text-xs text-danger">{err("recipientId")}</p>}
       </div>
 

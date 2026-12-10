@@ -174,7 +174,13 @@ export default async function TableauDeBordPage({
           </CardHeader>
           <CardContent className="space-y-3">
             {actionTasks.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-border bg-surface-subtle px-4 py-8 text-center">
+              <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-surface-subtle px-4 py-10 text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element -- illustration décorative */}
+                <img
+                  src="/images/empty-state-dove.png"
+                  alt=""
+                  className="mb-3 h-20 w-20 object-contain opacity-70"
+                />
                 <p className="text-sm font-medium text-foreground">Aucune action urgente</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {canTasks

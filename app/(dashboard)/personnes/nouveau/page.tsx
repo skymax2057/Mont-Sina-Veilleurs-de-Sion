@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { PageHeader } from "@/components/shared/page-header";
 import { createPersonAction } from "../actions";
 import { PERMISSIONS } from "@/lib/permissions";
 
@@ -26,13 +28,10 @@ export default async function NouvellePersonnePage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-ink-900">Nouvelle fiche personne</h1>
-        <p className="mt-1 text-ink-secondary">
-          Ne collectez que le nécessaire. Le consentement est obligatoire et
-          tracé avec sa version.
-        </p>
-      </div>
+      <PageHeader
+        title="Nouvelle fiche personne"
+        description="Ne collectez que le nécessaire. Le consentement est obligatoire et tracé avec sa version."
+      />
 
       {erreur && ERREURS[erreur] && (
         <p className="rounded-lg bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
@@ -61,13 +60,14 @@ export default async function NouvellePersonnePage({
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="contactChannel">Moyen de contact</Label>
-                <select id="contactChannel" name="contactChannel" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
+                <Select id="contactChannel" name="contactChannel"
+>
                   <option value="">—</option>
                   <option value="EMAIL">Email</option>
                   <option value="TELEPHONE">Téléphone</option>
                   <option value="WHATSAPP">WhatsApp</option>
                   <option value="AUTRE">Autre</option>
-                </select>
+                </Select>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="contactValue">Coordonnée</Label>
@@ -86,12 +86,13 @@ export default async function NouvellePersonnePage({
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="assignedToId">Responsable du suivi</Label>
-              <select id="assignedToId" name="assignedToId" className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm">
+              <Select id="assignedToId" name="assignedToId"
+>
                 <option value="">— Non assigné —</option>
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>{u.displayName}</option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <fieldset className="space-y-3 rounded-lg bg-surface-50 p-4">
