@@ -105,9 +105,10 @@ export function IntroLoader() {
       <button
         type="button"
         onClick={finish}
-        className="absolute bottom-6 right-6 rounded-full border border-white/25 bg-white/5 px-5 py-2 text-xs font-medium uppercase tracking-widest text-white/80 backdrop-blur transition-colors hover:bg-white/15 hover:text-white"
+        aria-label="Passer l'introduction et aller au site"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-white/30 bg-white/10 px-7 py-3 text-sm font-semibold tracking-wide text-white backdrop-blur transition-all duration-300 hover:bg-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-400"
       >
-        Passer
+        Passer →
       </button>
     </div>
   );

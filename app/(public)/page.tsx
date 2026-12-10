@@ -104,7 +104,7 @@ export default async function HomePage() {
                 >
                   <CalendarDays className="size-3.5 shrink-0 text-brand-gold-400" aria-hidden />
                   <span className="font-semibold text-white/90">{info.titre}</span>
-                  <span className="text-white/60">{info.lignes[0]}</span>
+                  <span className="text-white/75">{info.lignes[0]}</span>
                 </span>
               ))}
             </div>
@@ -119,7 +119,7 @@ export default async function HomePage() {
                 <p className="font-display text-2xl font-semibold text-brand-gold-300 sm:text-3xl">
                   <AnimatedNumber value={c.value} />
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-white/60 sm:text-sm">
+                <p className="mt-1 text-xs uppercase tracking-wider text-white/75 sm:text-sm">
                   {c.label}
                 </p>
               </div>

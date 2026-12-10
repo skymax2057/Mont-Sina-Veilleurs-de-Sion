@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Church, HeartHandshake, MessagesSquare } from "lucide-react";
+import { Church, HeartHandshake, MessagesSquare, Phone, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/shared/reveal";
 import { PageHero } from "@/components/shared/page-hero";
 import { ContactForm } from "../contact-form";
 import { Card, CardContent } from "@/components/ui/card";
+import { getContactLinks } from "@/lib/contact-links";
 import { getI18n } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,8 @@ const INFO_ICONS = [Church, HeartHandshake, MessagesSquare];
 
 export default async function ContactPage() {
   const { t } = await getI18n();
+  const links = getContactLinks();
+  const hasDirect = Boolean(links.telHref || links.whatsappHref);
 
   return (
     <>
@@ -64,6 +67,39 @@ export default async function ContactPage() {
                 );
               })}
             </div>
+
+            {hasDirect && (
+              <Card className="card-premium border-brand-gold-500/30 bg-brand-gold-100/40 dark:bg-brand-gold-500/10">
+                <CardContent className="p-5">
+                  <h2 className="font-display text-base font-semibold text-ink-900">
+                    {t.contact.directTitle}
+                  </h2>
+                  <p className="mt-1 text-sm text-ink-secondary">{t.contact.directDesc}</p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {links.telHref && links.phone && (
+                      <a
+                        href={links.telHref}
+                        className="inline-flex items-center gap-2 rounded-xl bg-brand-navy-900 px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-navy-700"
+                      >
+                        <Phone className="size-4" aria-hidden />
+                        {t.contact.call} · {links.phone}
+                      </a>
+                    )}
+                    {links.whatsappHref && (
+                      <a
+                        href={links.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+                      >
+                        <MessageCircle className="size-4" aria-hidden />
+                        {t.contact.whatsapp}
+                      </a>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
             <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-surface-100 shadow-premium">
               <Image

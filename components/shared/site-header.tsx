@@ -5,6 +5,7 @@ import { getI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { MobileNav } from "@/components/shared/mobile-nav";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { FacileToggle } from "@/components/shared/facile-toggle";
 
 export async function SiteHeader() {
   const { lang, t } = await getI18n();
@@ -58,6 +59,7 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <FacileToggle className="hidden sm:inline-flex" />
           <ThemeToggle dark />
           <LanguageSwitcher lang={lang} dark />
           <Button asChild variant="ghost" size="sm" className="hidden text-white/80 hover:bg-white/10 hover:text-white md:inline-flex">
@@ -71,7 +73,8 @@ export async function SiteHeader() {
             dark
             label="Ouvrir la navigation"
             footer={
-              <div className="flex justify-center py-1">
+              <div className="flex justify-center gap-2 py-1">
+                <FacileToggle />
                 <ThemeToggle dark />
               </div>
             }

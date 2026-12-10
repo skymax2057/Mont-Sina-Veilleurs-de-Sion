@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "@/components/shared/mobile-nav";
+import { SkipLink } from "@/components/shared/skip-link";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { signOutAction } from "@/app/(dashboard)/actions";
 
@@ -289,7 +290,8 @@ export function DashboardShell({
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <SkipLink label="Aller au contenu" />
+        <main id="contenu" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );

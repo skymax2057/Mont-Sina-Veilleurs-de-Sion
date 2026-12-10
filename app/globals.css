@@ -67,6 +67,13 @@ body {
   overflow-x: clip;
 }
 
+/* Mode Facile : zoom doux de tout le site (~15 %) pour les membres
+   peu à l'aise avec le numérique. Activé via le toggle header,
+   persisté dans localStorage (vs-facile). */
+html.facile {
+  font-size: 115%;
+}
+
 /* ---------- Utilitaires premium ---------- */
 
 .font-display {

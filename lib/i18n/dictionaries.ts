@@ -12,6 +12,9 @@ export const LANGS: { code: Lang; label: string }[] = [
 
 const fr = {
     langName: "Français",
+    a11y: {
+      skipToContent: "Aller au contenu",
+    },
     nav: {
       accueil: "Accueil",
       aPropos: "À propos",
@@ -202,6 +205,10 @@ const fr = {
       imgAlt: "Lumière et accueil dans la communauté Sion",
       citation: "« Venez comme vous êtes — nous ferons le reste ensemble. »",
       note: "En envoyant ce formulaire, vous acceptez d'être recontacté(e). Vous pouvez retirer votre accord à tout moment.",
+      directTitle: "Contact direct",
+      directDesc: "Une question urgente ? Appelez-nous ou écrivez-nous sur WhatsApp — c'est souvent plus simple.",
+      call: "Nous appeler",
+      whatsapp: "WhatsApp",
     },
     faq: {
       eyebrow: "Infos pratiques",
@@ -246,6 +253,9 @@ export const dictionaries: Record<Lang, Dictionary> = {
   fr,
   en: {
     langName: "English",
+    a11y: {
+      skipToContent: "Skip to content",
+    },
     nav: {
       accueil: "Home",
       aPropos: "About",
@@ -436,6 +446,10 @@ export const dictionaries: Record<Lang, Dictionary> = {
       imgAlt: "Light and welcome in the Sion community",
       citation: "\u201CCome as you are — we will do the rest together.\u201D",
       note: "By sending this form, you agree to be contacted. You can withdraw your consent at any time.",
+      directTitle: "Direct contact",
+      directDesc: "Urgent question? Call us or message us on WhatsApp — it's often simpler.",
+      call: "Call us",
+      whatsapp: "WhatsApp",
     },
     faq: {
       eyebrow: "Practical info",
