@@ -61,7 +61,7 @@ export async function PageHero({
             alt={imageAlt}
             fill
             priority
-            className={cn("object-cover", imageClassName ?? "opacity-25")}
+            className={cn("animate-ken-burns object-cover", imageClassName ?? "opacity-25")}
             sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/60 via-brand-navy-900/70 to-brand-navy-900" />

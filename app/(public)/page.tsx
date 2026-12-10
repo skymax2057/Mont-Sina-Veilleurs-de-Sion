@@ -10,6 +10,8 @@ import { Marquee } from "@/components/shared/marquee";
 import { AnimatedNumber } from "@/components/shared/animated-number";
 import { ListenButton } from "@/components/shared/listen-button";
 import { ServiceCountdown } from "@/components/shared/service-countdown";
+import { HeroBackdrop } from "@/components/shared/hero-backdrop";
+import { Ornament } from "@/components/shared/ornament";
 import { ContactForm } from "./contact-form";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
@@ -58,14 +60,7 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-gradient text-white grain">
-        <Image
-          src="/images/hero-accueil.jpg"
-          alt=""
-          fill
-          priority
-          className="animate-ken-burns object-cover opacity-30"
-          sizes="100vw"
-        />
+        <HeroBackdrop />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/50 via-brand-navy-900/60 to-brand-navy-900" />
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
           <Reveal>
@@ -203,6 +198,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <Ornament className="-my-8 py-6" />
+
       {/* Événements */}
       <section id="evenements" className="relative overflow-hidden bg-navy-gradient py-20 text-white grain">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -337,6 +334,8 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+
+      <Ornament className="-my-8 py-6" />
 
       {/* FAQ teaser */}
       <section className="bg-surface-50 py-16">

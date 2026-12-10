@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default:
           "bg-brand-gold-500 text-brand-navy-900 hover:bg-brand-gold-300",
         navy: "bg-brand-navy-900 text-white hover:bg-brand-navy-700",
-        gold: "bg-gold-gradient text-brand-navy-900 font-semibold hover:brightness-110 hover:shadow-lg hover:shadow-brand-gold-500/30",
+        gold: "btn-sheen bg-gold-gradient text-brand-navy-900 font-semibold hover:brightness-110 hover:shadow-lg hover:shadow-brand-gold-500/30",
         outline:
           "border border-border bg-surface text-ink-900 hover:border-brand-navy-700/30 hover:bg-surface-muted",
         ghost: "text-muted-foreground hover:bg-surface-muted hover:text-brand-navy-700 dark:hover:text-brand-gold-300",

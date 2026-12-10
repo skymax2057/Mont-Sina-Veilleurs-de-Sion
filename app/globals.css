@@ -67,6 +67,11 @@ body {
   overflow-x: clip;
 }
 
+::selection {
+  background: rgba(217, 165, 20, 0.85);
+  color: #071b4a;
+}
+
 /* Mode Facile : zoom doux de tout le site (~15 %) pour les membres
    peu à l'aise avec le numérique. Activé via le toggle header,
    persisté dans localStorage (vs-facile). */
@@ -114,15 +119,57 @@ html.facile {
 }
 
 .card-premium {
+  position: relative;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Filet doré qui balaie le haut de la carte au survol */
+.card-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8a6410, #d9a514, #f5d67a);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+.card-premium:hover::before {
+  transform: scaleX(1);
 }
 .card-premium:hover {
   transform: translateY(-4px);
   box-shadow:
     0 20px 45px -18px rgba(7, 27, 74, 0.28),
     0 4px 12px -6px rgba(7, 27, 74, 0.12);
+}
+
+/* Reflet qui balaie les boutons dorés au survol */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%);
 }
 
 /* Grain subtil sur les sections sombres */
@@ -150,6 +197,11 @@ html.facile {
 @keyframes ken-burns {
   from { transform: scale(1.02) translate(0, 0); }
   to { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+
+@keyframes kenburns-slow {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.14) translate(-1%, -0.5%); }
 }
 
 @keyframes shimmer {
