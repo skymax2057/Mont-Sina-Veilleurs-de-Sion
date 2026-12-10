@@ -36,6 +36,7 @@ export default async function AProposPage() {
           </>
         }
         description={a.desc}
+        listen
         image="/images/priere-espoir.jpg"
         imageClassName="opacity-30"
         crumbs={[

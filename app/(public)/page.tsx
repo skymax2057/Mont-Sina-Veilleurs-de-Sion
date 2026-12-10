@@ -8,6 +8,8 @@ import { ContentCard } from "@/components/shared/content-card";
 import { Reveal } from "@/components/shared/reveal";
 import { Marquee } from "@/components/shared/marquee";
 import { AnimatedNumber } from "@/components/shared/animated-number";
+import { ListenButton } from "@/components/shared/listen-button";
+import { ServiceCountdown } from "@/components/shared/service-countdown";
 import { ContactForm } from "./contact-form";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
@@ -96,6 +98,14 @@ export default async function HomePage() {
                 <Link href="/evenements">{t.home.ctaEvents}</Link>
               </Button>
             </div>
+            <div className="mt-6">
+              <ListenButton
+                text={`${t.home.eyebrow}. ${t.home.hero}`}
+                locale={lang === "en" ? "en-US" : "fr-FR"}
+                label={t.a11y.listen}
+                stopLabel={t.a11y.stop}
+              />
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               {t.contact.infos.slice(0, 2).map((info) => (
                 <span
@@ -127,6 +137,13 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Compte à rebours du prochain culte */}
+      <div className="border-b border-white/10 bg-brand-navy-900/70">
+        <div className="mx-auto flex max-w-7xl justify-center px-4 py-3 sm:px-6 lg:px-8">
+          <ServiceCountdown label={t.home.nextService} locale={lang === "en" ? "en" : "fr"} />
+        </div>
+      </div>
 
       {/* Marquee */}
       <Marquee

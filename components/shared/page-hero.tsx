@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ListenButton } from "@/components/shared/listen-button";
+import { getI18n } from "@/lib/i18n";
 
 type Crumb = { label: string; href?: string };
 
@@ -20,10 +22,14 @@ type PageHeroProps = {
   children?: ReactNode;
   className?: string;
   compact?: boolean;
+  /** Affiche un bouton « Écouter » qui lit le texte à voix haute */
+  listen?: boolean;
+  /** Texte lu par « Écouter » (défaut : eyebrow + description) */
+  listenText?: string;
 };
 
 /** Hero de page unifié : navy profond, grain, image de fond optionnelle, eyebrow or. */
-export function PageHero({
+export async function PageHero({
   eyebrow,
   title,
   description,
@@ -34,7 +40,13 @@ export function PageHero({
   children,
   className,
   compact = false,
+  listen = false,
+  listenText,
 }: PageHeroProps) {
+  const { lang, t } = listen ? await getI18n() : { lang: "fr" as const, t: null };
+  const spoken =
+    listenText ?? [eyebrow, description].filter(Boolean).join(". ");
+
   return (
     <section
       className={cn(
@@ -97,6 +109,16 @@ export function PageHero({
           >
             {description}
           </p>
+        )}
+        {listen && spoken && t && (
+          <div className="mt-6">
+            <ListenButton
+              text={spoken}
+              locale={lang === "en" ? "en-US" : "fr-FR"}
+              label={t.a11y.listen}
+              stopLabel={t.a11y.stop}
+            />
+          </div>
         )}
         {children && <div className="mt-8">{children}</div>}
       </div>

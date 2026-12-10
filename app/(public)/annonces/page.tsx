@@ -27,6 +27,7 @@ export default async function AnnoncesPage() {
       <PageHero
         title={t.lists.annonces.title}
         description={t.lists.annonces.desc}
+        listen
         image="/images/annonce-lumiere.jpg"
         crumbs={[
           { label: t.nav.accueil, href: "/" },

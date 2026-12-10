@@ -34,6 +34,7 @@ export default async function ContactPage() {
           </>
         }
         description={t.contact.desc}
+        listen
         image="/images/priere-espoir.jpg"
         imageClassName="opacity-30"
         crumbs={[

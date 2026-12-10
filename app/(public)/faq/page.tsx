@@ -28,6 +28,7 @@ export default async function FaqPage() {
           </>
         }
         description={f.desc}
+        listen
         crumbs={[
           { label: t.nav.accueil, href: "/" },
           { label: t.nav.faq },

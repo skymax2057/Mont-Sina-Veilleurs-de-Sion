@@ -29,6 +29,7 @@ export default async function EvenementsPage() {
       <PageHero
         title={e.title}
         description={e.desc}
+        listen
         image="/images/evenement-communaute.jpg"
         crumbs={[
           { label: t.nav.accueil, href: "/" },

@@ -26,6 +26,7 @@ export default async function AffichesPage() {
       <PageHero
         title={t.lists.affiches.title}
         description={t.lists.affiches.desc}
+        listen
         image="/images/hero-accueil.jpg"
         crumbs={[
           { label: t.nav.accueil, href: "/" },

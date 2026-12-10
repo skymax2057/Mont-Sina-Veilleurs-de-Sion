@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { CalendarDays, FolderOpen } from "lucide-react";
+import { CalendarDays, FolderOpen, QrCode } from "lucide-react";
+import QRCode from "qrcode";
 import { getPublishedContentBySlug, getPublishedContents } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { ContentCard } from "@/components/shared/content-card";
@@ -36,10 +37,24 @@ export default async function AfficheDetailPage({ params }: Props) {
 
   const coverUrl = content.coverMedia ? mediaPublicUrl(content.coverMedia.storageKey) : null;
 
+  // QR code pointant vers la page publique de l'affiche (partage papier → site).
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.AUTH_URL ??
+    "http://localhost:3000"
+  ).replace(/\/$/, "");
+  const qrUrl = await QRCode.toDataURL(`${siteUrl}/affiches/${slug}`, {
+    margin: 1,
+    width: 180,
+    color: { dark: "#0b1f3a", light: "#ffffff" },
+  });
+
   return (
     <article>
       <PageHero
         title={content.title}
+        listen
+        listenText={[content.title, content.summary].filter(Boolean).join(". ")}
         image="/images/hero-accueil.jpg"
         crumbs={[
           { label: t.nav.accueil, href: "/" },
@@ -86,6 +101,27 @@ export default async function AfficheDetailPage({ params }: Props) {
                 {content.body}
               </div>
             )}
+            <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface-50 p-6 text-center sm:flex-row sm:text-left">
+              {/* eslint-disable-next-line @next/next/no-img-element -- data URL générée */}
+              <img
+                src={qrUrl}
+                alt={lang === "en" ? "QR code to this poster" : "QR code vers cette affiche"}
+                width={120}
+                height={120}
+                className="size-28 shrink-0 rounded-xl bg-white p-1.5"
+              />
+              <div>
+                <p className="flex items-center justify-center gap-2 font-display text-base font-semibold text-ink-900 sm:justify-start">
+                  <QrCode className="size-4 text-brand-gold-600" aria-hidden />
+                  {lang === "en" ? "Share this poster" : "Partagez cette affiche"}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                  {lang === "en"
+                    ? "Scan this QR code with a phone camera to open this poster online — perfect for printing it out."
+                    : "Scannez ce QR code avec l'appareil photo d'un téléphone pour ouvrir cette affiche en ligne — idéal pour l'imprimer."}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

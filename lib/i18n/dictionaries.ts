@@ -14,6 +14,14 @@ const fr = {
     langName: "Français",
     a11y: {
       skipToContent: "Aller au contenu",
+      listen: "Écouter",
+      stop: "Arrêter",
+    },
+    pwa: {
+      install: "Installer l'application",
+      installDesc: "Accédez au site comme une application, même sans connexion.",
+      installAction: "Installer",
+      installDismiss: "Fermer",
     },
     nav: {
       accueil: "Accueil",
@@ -55,6 +63,7 @@ const fr = {
       hero: "Bienvenue sur Veilleurs de Sion, le portail de notre communauté. Retrouvez nos rendez-vous, nos annonces et un moyen simple de nous contacter — avec le respect et la confidentialité que chacun mérite.",
       ctaContact: "Être recontacté",
       ctaEvents: "Voir les événements",
+      nextService: "Prochain culte",
       stats: [
         { value: "1", label: "communauté unie" },
         { value: "7j/7", label: "une équipe à l'écoute" },
@@ -270,6 +279,14 @@ export const dictionaries: Record<Lang, Dictionary> = {
     langName: "English",
     a11y: {
       skipToContent: "Skip to content",
+      listen: "Listen",
+      stop: "Stop",
+    },
+    pwa: {
+      install: "Install the app",
+      installDesc: "Access the site like an app, even offline.",
+      installAction: "Install",
+      installDismiss: "Close",
     },
     nav: {
       accueil: "Home",
@@ -311,6 +328,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       hero: "Welcome to Veilleurs de Sion, the gateway to our community. Find our gatherings, news and a simple way to reach us — with the respect and confidentiality everyone deserves.",
       ctaContact: "Get in touch",
       ctaEvents: "See events",
+      nextService: "Next service",
       stats: [
         { value: "1", label: "united community" },
         { value: "7/7", label: "a team always listening" },

@@ -49,6 +49,8 @@ export default async function EvenementDetailPage({ params }: Props) {
     <article>
       <PageHero
         title={content.title}
+        listen
+        listenText={[content.title, content.summary].filter(Boolean).join(". ")}
         image={coverUrl ?? "/images/evenement-communaute.jpg"}
         imageClassName={coverUrl ? "opacity-45" : undefined}
         crumbs={[

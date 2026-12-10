@@ -66,6 +66,7 @@ export default async function GaleriePage() {
           </>
         }
         description={g.desc}
+        listen
         image="/images/equipe-04.jpg"
         crumbs={[
           { label: t.nav.accueil, href: "/" },
