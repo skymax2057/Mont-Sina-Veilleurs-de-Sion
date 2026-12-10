@@ -18,13 +18,15 @@ export async function uploadMediaWithProgress(
   file: File,
   altText: string,
   copyrightNote: string,
-  onProgress?: (progress: MediaUploadProgress) => void
+  onProgress?: (progress: MediaUploadProgress) => void,
+  galleryCategory?: string
 ): Promise<{ status: "success" | "error"; message?: string; mediaId?: string }> {
   return new Promise((resolve) => {
     const body = new FormData();
     body.set("file", file);
     body.set("altText", altText);
     body.set("copyrightNote", copyrightNote);
+    if (galleryCategory) body.set("galleryCategory", galleryCategory);
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/media/upload");

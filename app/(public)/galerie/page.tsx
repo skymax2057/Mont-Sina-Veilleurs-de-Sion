@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { GalleryMosaic } from "@/components/shared/gallery-mosaic";
+import { GalleryMosaic, type GalleryPhoto } from "@/components/shared/gallery-mosaic";
 import { PageHero } from "@/components/shared/page-hero";
 import { getI18n } from "@/lib/i18n";
+import { prisma } from "@/lib/prisma";
+import { mediaPublicUrl } from "@/lib/storage";
+import { isGalleryCategory } from "@/lib/media-constants";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -52,9 +55,56 @@ const ALTS: Record<string, [string, string]> = {
   portrait7: ["Portrait de la communauté — membre 7", "Community portrait — member 7"],
 };
 
+/** Motifs d'emprise de la mosaïque, répartis de façon déterministe. */
+const SPAN_PATTERNS = [
+  "md:col-span-2 md:row-span-2",
+  "",
+  "",
+  "md:col-span-2",
+  "",
+  "",
+  "",
+  "",
+];
+
+/** Photos issues de la médiathèque (album renseigné, non archivées). */
+async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
+  try {
+    const assets = await prisma.mediaAsset.findMany({
+      where: { archivedAt: null, galleryCategory: { not: null } },
+      orderBy: { createdAt: "desc" },
+      take: 60,
+      select: { storageKey: true, altText: true, galleryCategory: true },
+    });
+    return assets.map((a, i) => {
+      const cat = a.galleryCategory;
+      return {
+        src: mediaPublicUrl(a.storageKey),
+        alt: a.altText,
+        span: SPAN_PATTERNS[i % SPAN_PATTERNS.length],
+        category:
+          cat && isGalleryCategory(cat) ? cat : ("communaute" as const),
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
 export default async function GaleriePage() {
   const { lang, t } = await getI18n();
   const g = t.galerie;
+
+  // Photos de la médiathèque en premier, puis les visuels intégrés
+  // (placeholders) pour que la galerie reste riche pendant la transition.
+  const dbPhotos = await getGalleryPhotos();
+  const fallbackPhotos: GalleryPhoto[] = PHOTOS.map((p) => ({
+    src: p.src,
+    alt: ALTS[p.altKey][lang === "en" ? 1 : 0],
+    span: p.span,
+    category: p.category,
+  }));
+  const photos: GalleryPhoto[] = [...dbPhotos, ...fallbackPhotos];
 
   return (
     <>
@@ -75,15 +125,7 @@ export default async function GaleriePage() {
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <GalleryMosaic
-          photos={PHOTOS.map((p) => ({
-            src: p.src,
-            alt: ALTS[p.altKey][lang === "en" ? 1 : 0],
-            span: p.span,
-            category: p.category,
-          }))}
-          labels={g}
-        />
+        <GalleryMosaic photos={photos} labels={g} />
       </section>
     </>
   );

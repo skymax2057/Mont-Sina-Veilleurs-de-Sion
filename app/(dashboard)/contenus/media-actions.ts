@@ -6,6 +6,7 @@ import { writeAuditLog } from "@/lib/audit";
 import { requirePermission } from "@/lib/auth/permissions";
 import { PERMISSIONS } from "@/lib/permissions";
 import { saveMediaUpload, type MediaUploadResult } from "@/lib/media-upload";
+import { isGalleryCategory } from "@/lib/media-constants";
 
 export type MediaFormState = MediaUploadResult;
 
@@ -42,4 +43,35 @@ export async function updateMediaAltTextAction(
     entityId: mediaId,
   });
   revalidatePath("/contenus");
+}
+
+/**
+ * Assigne (ou retire, avec null) l'album de galerie d'un média.
+ * Un média sans album n'apparaît pas sur la page publique /galerie.
+ */
+export async function setMediaGalleryCategoryAction(
+  mediaId: string,
+  category: string | null
+): Promise<{ status: "success" | "error"; message?: string }> {
+  const user = await requirePermission(PERMISSIONS.MEDIA_WRITE);
+  const value =
+    category && isGalleryCategory(category) ? category : null;
+
+  const existing = await prisma.mediaAsset.findUnique({ where: { id: mediaId } });
+  if (!existing) return { status: "error", message: "Média introuvable." };
+
+  await prisma.mediaAsset.update({
+    where: { id: mediaId },
+    data: { galleryCategory: value },
+  });
+  await writeAuditLog({
+    actorId: user.id,
+    action: "media.gallery_category_updated",
+    entityType: "MediaAsset",
+    entityId: mediaId,
+    metadata: { galleryCategory: value },
+  });
+  revalidatePath("/medias");
+  revalidatePath("/galerie");
+  return { status: "success" };
 }

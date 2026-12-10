@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Bell,
   FileText,
+  Images,
   LayoutDashboard,
   LogOut,
   MessageSquare,
@@ -26,6 +27,7 @@ const ICONS = {
   dashboard: LayoutDashboard,
   people: Users,
   content: FileText,
+  media: Images,
   messages: MessagesSquare,
   notifications: Bell,
   security: ShieldCheck,

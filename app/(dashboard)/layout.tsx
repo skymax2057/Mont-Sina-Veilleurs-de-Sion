@@ -15,6 +15,7 @@ export default async function DashboardLayout({
   const canTasks = hasPermission(user, PERMISSIONS.TASKS_READ);
   const canPeople = hasPermission(user, PERMISSIONS.PEOPLE_READ);
   const canContent = hasPermission(user, PERMISSIONS.CONTENT_READ);
+  const canMedia = hasPermission(user, PERMISSIONS.MEDIA_WRITE);
   const canAdmin = hasPermission(user, PERMISSIONS.USERS_MANAGE);
   const canNotify = hasPermission(user, PERMISSIONS.NOTIFICATIONS_READ);
   const unreadCount = canNotify && user
@@ -39,9 +40,14 @@ export default async function DashboardLayout({
     },
     {
       label: "Édition",
-      items: canContent
-        ? [{ href: "/contenus", label: "Contenus", icon: "content" as const }]
-        : [],
+      items: [
+        ...(canContent
+          ? [{ href: "/contenus", label: "Contenus", icon: "content" as const }]
+          : []),
+        ...(canMedia
+          ? [{ href: "/medias", label: "Médiathèque", icon: "media" as const }]
+          : []),
+      ],
     },
     {
       label: "Administration",

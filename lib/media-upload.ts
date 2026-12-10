@@ -8,6 +8,7 @@ import {
   ALLOWED_MEDIA_EXTENSIONS,
   ALLOWED_MEDIA_MIME_TYPES,
   MAX_MEDIA_SIZE_BYTES,
+  isGalleryCategory,
 } from "@/lib/media-constants";
 
 export type MediaUploadResult = {
@@ -24,6 +25,8 @@ export async function saveMediaUpload(
   const file = formData.get("file");
   const altText = String(formData.get("altText") ?? "").trim();
   const copyrightNote = String(formData.get("copyrightNote") ?? "").trim();
+  const rawCategory = String(formData.get("galleryCategory") ?? "").trim();
+  const galleryCategory = isGalleryCategory(rawCategory) ? rawCategory : null;
 
   if (!(file instanceof File) || file.size === 0) {
     return { status: "error", message: "Merci de sélectionner un fichier image." };
@@ -50,6 +53,7 @@ export async function saveMediaUpload(
       sizeBytes: file.size,
       altText,
       copyrightNote: copyrightNote || null,
+      galleryCategory,
       uploadedById: user.id,
     },
   });
@@ -63,5 +67,6 @@ export async function saveMediaUpload(
   });
 
   revalidatePath("/contenus");
+  revalidatePath("/medias");
   return { status: "success", message: "Visuel ajouté.", mediaId: media.id };
 }

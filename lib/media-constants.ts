@@ -5,3 +5,16 @@ export const ALLOWED_MEDIA_EXTENSIONS: Record<string, string> = {
   "image/png": "png",
   "image/webp": "webp",
 };
+
+/** Albums de la galerie publique (valeurs de MediaAsset.galleryCategory). */
+export const GALLERY_CATEGORIES = [
+  "equipe",
+  "evenements",
+  "priere",
+  "communaute",
+] as const;
+export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
+
+export function isGalleryCategory(value: string): value is GalleryCategory {
+  return (GALLERY_CATEGORIES as readonly string[]).includes(value);
+}
