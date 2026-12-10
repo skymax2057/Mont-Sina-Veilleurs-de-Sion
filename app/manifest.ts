@@ -4,6 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Veilleurs de Sion — Église Sion",
     short_name: "Veilleurs de Sion",
+    id: "/",
+    scope: "/",
     description:
       "Accueillir. Informer. Relier. Accompagner. Le portail de la communauté Sion.",
     start_url: "/",

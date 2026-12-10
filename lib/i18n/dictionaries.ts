@@ -22,6 +22,7 @@ const fr = {
       installDesc: "Accédez au site comme une application, même sans connexion.",
       installAction: "Installer",
       installDismiss: "Fermer",
+      offline: "Vous êtes hors ligne — les contenus déjà consultés restent accessibles.",
     },
     nav: {
       accueil: "Accueil",
@@ -287,6 +288,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       installDesc: "Access the site like an app, even offline.",
       installAction: "Install",
       installDismiss: "Close",
+      offline: "You are offline — previously visited content remains available.",
     },
     nav: {
       accueil: "Home",
