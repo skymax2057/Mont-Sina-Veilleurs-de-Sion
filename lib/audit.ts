@@ -10,7 +10,7 @@ export type AuditEntry = {
   ip?: string | null;
 };
 
-function hashIp(ip?: string | null): string | null {
+export function hashIp(ip?: string | null): string | null {
   if (!ip) return null;
   // Jamais d'IP en clair : hash salé par jour pour limiter la corrélation.
   const salt = new Date().toISOString().slice(0, 10);

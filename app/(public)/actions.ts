@@ -7,6 +7,7 @@ import { writeAuditLog } from "@/lib/audit";
 import { prisma } from "@/lib/prisma";
 import { ROLES } from "@/lib/permissions";
 import { sendNotificationEmail, getSiteUrl } from "@/lib/email";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -48,6 +49,21 @@ export async function submitContactRequest(
   const data = parsed.data;
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip");
+
+  // Anti-spam : 5 demandes par IP et par heure maximum.
+  if (
+    await isRateLimited({
+      actions: ["contact_request.received", "contact_request.no_assignee"],
+      ip,
+      limit: 5,
+      windowMinutes: 60,
+    })
+  ) {
+    return {
+      status: "error",
+      message: "Trop de demandes envoyées. Merci de réessayer plus tard.",
+    };
+  }
 
   // Cherche le premier ACCUEILLANT actif pour la tâche de qualification.
   const acc = await prisma.userRole.findFirst({

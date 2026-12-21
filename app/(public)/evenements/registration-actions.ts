@@ -8,6 +8,7 @@ import { ROLES } from "@/lib/permissions";
 import { registrationSchema } from "@/lib/validations/registration";
 import { getEventRegistrationStats } from "@/lib/event-registrations";
 import { sendNotificationEmail, getSiteUrl } from "@/lib/email";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export type RegistrationState = {
   status: "idle" | "success" | "error";
@@ -96,6 +97,21 @@ export async function registerForEvent(
 
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip");
+
+  // Anti-spam : 10 inscriptions par IP et par heure maximum.
+  if (
+    await isRateLimited({
+      actions: ["event.registered"],
+      ip,
+      limit: 10,
+      windowMinutes: 60,
+    })
+  ) {
+    return {
+      status: "error",
+      message: "Trop d'inscriptions envoyées. Merci de réessayer plus tard.",
+    };
+  }
 
   await prisma.eventRegistration.upsert({
     where: { eventId_email: { eventId: event.id, email } },
