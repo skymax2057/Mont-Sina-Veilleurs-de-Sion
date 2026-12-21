@@ -1,5 +1,11 @@
-import { auth } from "@/auth";
+import NextAuth from "next-auth";
 import { NextResponse } from "next/server";
+import { authConfig } from "./auth.config";
+
+// Instance allégée pour l'Edge : pas de Prisma/bcrypt dans le bundle
+// (limite Vercel Edge Functions = 1 MB). La session JWT est décodée
+// avec AUTH_SECRET ; les permissions sont revérifiées côté serveur.
+const { auth } = NextAuth(authConfig);
 
 // Routes back-office protégées — la vérification fine des permissions
 // est refaite dans chaque page/composant serveur (jamais côté UI seul).

@@ -3,6 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { verifyTicket } from "@/lib/mfa-ticket";
+import { authConfig } from "./auth.config";
 
 // Le mot de passe est vérifié en amont (server action /connexion) puis un
 // ticket MFA signé est exigé ici — jamais de mot de passe dans ce flux.
@@ -12,8 +13,7 @@ const credentialsSchema = z.object({
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  session: { strategy: "jwt" },
-  pages: { signIn: "/connexion" },
+  ...authConfig,
   providers: [
     Credentials({
       credentials: {
