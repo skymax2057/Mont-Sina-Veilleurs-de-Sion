@@ -59,7 +59,7 @@ async function getSessionCookie() {
   const setCookies = res.headers.getSetCookie?.() ?? [];
   const session = setCookies
     .map((c) => c.split(";")[0])
-    .find((c) => c.startsWith("authjs.session-token="));
+    .find((c) => c.includes("authjs.session-token="));
   if (!session) throw new Error(`Pas de cookie de session (status ${res.status})`);
   const [name, ...rest] = session.split("=");
   return { name, value: rest.join("=") };
@@ -80,6 +80,9 @@ const context = await browser.newContext();
 const page = await context.newPage();
 page.setDefaultTimeout(60000);
 
+const SKIP_PUBLIC = process.env.SKIP_PUBLIC === "1";
+
+if (!SKIP_PUBLIC) {
 await step("1. Formulaire contact public", async () => {
   await page.goto(`${BASE}/contact`, { waitUntil: "networkidle" });
   await page.fill("#name", "Test Email Playwright");
@@ -104,6 +107,7 @@ await step("2. Inscription événement (nuit-de-priere-2026)", async () => {
   await page.locator("form:has(#firstName)").evaluate((f) => f.requestSubmit());
   await page.waitForSelector("text=Inscription confirmée", { timeout: 30000 });
 });
+}
 
 const session = await getSessionCookie().catch((e) => ({ error: e.message }));
 if (session.error) {
@@ -111,7 +115,14 @@ if (session.error) {
 } else {
   results.push("OK   0. Session Auth.js (cookie injecté)");
   await context.addCookies([
-    { name: session.name, value: session.value, domain: "localhost", path: "/" },
+    {
+      name: session.name,
+      value: session.value,
+      domain: new URL(BASE).hostname,
+      path: "/",
+      secure: session.name.startsWith("__Secure-"),
+      sameSite: "Lax",
+    },
   ]);
 
   await step("3. Message interne → Marie Accueil", async () => {
