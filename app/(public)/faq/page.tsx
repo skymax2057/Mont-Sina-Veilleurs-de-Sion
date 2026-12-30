@@ -35,7 +35,7 @@ export default async function FaqPage() {
         ]}
       />
 
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
         <div className="space-y-3">
           {f.items.map((item, i) => (
             <Reveal key={item.q} delay={i * 40}>

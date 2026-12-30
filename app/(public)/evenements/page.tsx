@@ -46,7 +46,7 @@ export default async function EvenementsPage() {
             description={e.empty}
           />
         ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {aVenir.map((item, i) => (
               <Reveal key={item.id} delay={(i % 3) * 90}>
                 <ContentCard
@@ -70,7 +70,7 @@ export default async function EvenementsPage() {
         {passes.length > 0 && (
           <>
             <h2 className="mt-14 font-display text-2xl font-semibold text-ink-secondary">{e.passes}</h2>
-            <div className="mt-6 grid gap-6 opacity-70 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-8 opacity-70 sm:grid-cols-2 lg:grid-cols-3">
               {passes.map((item) => (
                 <ContentCard
                   key={item.id}

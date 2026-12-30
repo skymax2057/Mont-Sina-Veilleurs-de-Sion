@@ -43,7 +43,7 @@ export default async function ContactPage() {
         ]}
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <Reveal className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-3">

@@ -129,7 +129,7 @@ export default async function GaleriePage() {
         ]}
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <GalleryMosaic photos={photos} labels={g} />
       </section>
     </>
