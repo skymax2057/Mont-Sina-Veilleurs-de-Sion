@@ -43,7 +43,7 @@ const fr = {
       horaires: "Cultes & rencontres",
       dim: "Dimanche · 8h30 — Culte principal",
       mer: "Mercredi · 18h30 — Réunion de prière",
-      lieu: "Temple Sion, Cotonou",
+      lieu: "Église Sion, MINDOUBE 2 — Libreville",
       confidentialite:
         "Vos données restent confidentielles : minimum nécessaire, consentement explicite, jamais de partage sans accord.",
       droits: "Tous droits réservés.",
@@ -223,8 +223,8 @@ const fr = {
       title2: "votre écoute",
       desc: "Une question, une demande de prière, un projet de visite ? Notre équipe d'accueil vous répond avec attention et discrétion.",
       infos: [
-        { titre: "Culte du dimanche", lignes: ["Dimanche · 8h30", "Temple Sion", "Cotonou, Bénin"] },
-        { titre: "Réunion de prière", lignes: ["Mercredi · 18h30", "Temple Sion", "Ouvert à tous"] },
+        { titre: "Culte du dimanche", lignes: ["Dimanche · 8h30", "Église Sion", "MINDOUBE 2, Libreville, Gabon"] },
+        { titre: "Réunion de prière", lignes: ["Mercredi · 18h30", "Église Sion", "MINDOUBE 2, Libreville"] },
         { titre: "Accueil & accompagnement", lignes: ["Une équipe à votre écoute", "Échanges confidentiels", "Réponse sous 48 h ouvrées"] },
       ],
       imgAlt: "Lumière et accueil dans la communauté Sion",
@@ -309,7 +309,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       horaires: "Services & gatherings",
       dim: "Sunday · 8:30 AM — Main service",
       mer: "Wednesday · 6:30 PM — Prayer meeting",
-      lieu: "Sion Temple, Cotonou",
+      lieu: "Sion Church, Mindoubé 2 — Libreville",
       confidentialite:
         "Your data stays confidential: minimum necessary, explicit consent, never shared without agreement.",
       droits: "All rights reserved.",
@@ -489,8 +489,8 @@ export const dictionaries: Record<Lang, Dictionary> = {
       title2: "here to listen",
       desc: "A question, a prayer request, a visit in mind? Our welcome team will reply with care and discretion.",
       infos: [
-        { titre: "Sunday service", lignes: ["Sunday · 8:30 AM", "Sion Temple", "Cotonou, Benin"] },
-        { titre: "Prayer meeting", lignes: ["Wednesday · 6:30 PM", "Sion Temple", "Open to all"] },
+        { titre: "Sunday service", lignes: ["Sunday · 8:30 AM", "Sion Church", "Mindoubé 2, Libreville, Gabon"] },
+        { titre: "Prayer meeting", lignes: ["Wednesday · 6:30 PM", "Sion Church", "Mindoubé 2, Libreville"] },
         { titre: "Welcome & accompaniment", lignes: ["A team ready to listen", "Confidential conversations", "Reply within 48 business hours"] },
       ],
       imgAlt: "Light and welcome in the Sion community",

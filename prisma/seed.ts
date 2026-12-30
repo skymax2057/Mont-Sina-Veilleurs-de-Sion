@@ -177,8 +177,8 @@ async function main() {
       event: {
         startsAt: nextSunday(now),
         endsAt: null,
-        locationName: "Temple Sion",
-        locationAddress: "Cotonou, Bénin",
+        locationName: "Église Sion — MINDOUBE 2",
+        locationAddress: "MINDOUBE 2, Libreville, Gabon",
         registrationEnabled: false,
         status: "PLANIFIE" as const,
       },
@@ -197,8 +197,8 @@ async function main() {
       event: {
         startsAt: inDays(12),
         endsAt: null,
-        locationName: "Temple Sion",
-        locationAddress: "Cotonou, Bénin",
+        locationName: "Église Sion — MINDOUBE 2",
+        locationAddress: "MINDOUBE 2, Libreville, Gabon",
         registrationEnabled: true,
         capacity: 300,
         status: "PLANIFIE" as const,

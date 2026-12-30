@@ -5,10 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// Fuseau d'affichage du site : les événements ont lieu au Bénin (UTC+1,
+// Fuseau d'affichage du site : les événements ont lieu au Gabon (UTC+1,
 // pas d'heure d'été). Épinglé explicitement pour que le rendu serveur et
 // client soient strictement identiques (hydratation).
-const SITE_TIMEZONE = "Africa/Porto-Novo";
+const SITE_TIMEZONE = "Africa/Libreville";
 
 const MOIS_FR = [
   "janvier", "février", "mars", "avril", "mai", "juin",
