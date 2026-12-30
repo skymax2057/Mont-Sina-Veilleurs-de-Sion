@@ -79,7 +79,7 @@ export default async function AfficheDetailPage({ params }: Props) {
       </PageHero>
 
       <div className="relative z-10 mx-auto -mt-10 max-w-3xl px-4 pb-8 sm:px-6">
-        <div className="overflow-hidden rounded-2xl bg-surface shadow-premium">
+        <div className="overflow-hidden rounded-[1.75rem] bg-surface shadow-premium">
           {coverUrl && (
             <div className="relative aspect-[4/3] w-full bg-surface-50 sm:aspect-[16/9]">
               <Image
@@ -101,7 +101,7 @@ export default async function AfficheDetailPage({ params }: Props) {
                 {content.body}
               </div>
             )}
-            <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface-50 p-6 text-center sm:flex-row sm:text-left">
+            <div className="mt-8 flex flex-col items-center gap-4 rounded-[1.75rem] border border-border bg-surface-50 p-6 text-center sm:flex-row sm:text-left">
               {/* eslint-disable-next-line @next/next/no-img-element -- data URL générée */}
               <img
                 src={qrUrl}

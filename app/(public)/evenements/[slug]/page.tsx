@@ -115,7 +115,7 @@ export default async function EvenementDetailPage({ params }: Props) {
       </PageHero>
 
       <div className="relative z-10 mx-auto -mt-10 max-w-3xl px-4 pb-8 sm:px-6">
-        <div className="rounded-2xl bg-surface p-6 shadow-premium sm:p-10">
+        <div className="rounded-[1.75rem] border border-border bg-surface p-6 shadow-premium sm:p-10">
           {content.summary && (
             <p className="text-lg font-medium leading-relaxed text-ink-900">{content.summary}</p>
           )}

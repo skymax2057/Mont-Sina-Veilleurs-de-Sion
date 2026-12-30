@@ -102,7 +102,7 @@ export default async function ContactPage() {
               </Card>
             )}
 
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-surface-100 shadow-premium">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface-100 shadow-premium">
               <Image
                 src="/images/annonce-lumiere.jpg"
                 alt={t.contact.imgAlt}

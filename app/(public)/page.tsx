@@ -184,7 +184,7 @@ export default async function HomePage() {
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             <Reveal className="sm:col-span-2">
-              <div className="relative aspect-[16/7] overflow-hidden rounded-2xl shadow-premium">
+              <div className="relative aspect-[16/7] overflow-hidden rounded-[1.75rem] shadow-premium">
                 <Image
                   src="/images/evenement-communaute.jpg"
                   alt={t.apropos.imgAlt}

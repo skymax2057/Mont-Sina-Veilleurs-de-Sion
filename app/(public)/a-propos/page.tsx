@@ -59,7 +59,7 @@ export default async function AProposPage() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl shadow-brand-navy-900/20">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-2xl shadow-brand-navy-900/20">
               <Image
                 src="/images/evenement-communaute.jpg"
                 alt={a.imgAlt}
@@ -84,7 +84,7 @@ export default async function AProposPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {a.valeurs.map(([titre, texte], i) => (
               <Reveal key={titre} delay={i * 100}>
-                <div className="card-premium h-full rounded-2xl border border-border bg-surface p-6 shadow-sm">
+                <div className="card-premium h-full rounded-[1.75rem] border border-border bg-surface p-6 shadow-sm">
                   <span className="font-display text-3xl text-brand-gold-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -117,7 +117,7 @@ export default async function AProposPage() {
               delay={i * 80}
               className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}
             >
-              <figure className="group relative h-full overflow-hidden rounded-2xl bg-surface-50">
+              <figure className="group relative h-full overflow-hidden rounded-[1.75rem] bg-surface-50">
                 <Image
                   src={src}
                   alt={`${a.equipeRoles[i]} — ${a.equipeTag}`}
