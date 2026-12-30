@@ -58,6 +58,7 @@ const fr = {
         contact: "Nous contacter",
         connexion: "Espace équipe",
       },
+      hautDePage: "Haut de page",
     },
     home: {
       eyebrow: "Église Sion · C.I.M.P",
@@ -324,6 +325,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
         contact: "Contact us",
         connexion: "Team area",
       },
+      hautDePage: "Back to top",
     },
     home: {
       eyebrow: "Sion Church · C.I.M.P",
