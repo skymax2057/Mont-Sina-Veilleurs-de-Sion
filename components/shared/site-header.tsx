@@ -19,8 +19,8 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-navy-900/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-3 z-40 px-3 sm:top-4 sm:px-5">
+      <div className="glass-dark mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-brand-navy-900/70 px-4 shadow-premium backdrop-blur-xl sm:px-6">
         <Link href="/" className="group flex items-center gap-3">
           <span className="relative">
             <Image

@@ -15,7 +15,7 @@ import { Ornament } from "@/components/shared/ornament";
 import { ContactForm } from "./contact-form";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
-import { formatDateTimeFR } from "@/lib/utils";
+import { formatDateTimeFR, cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +26,14 @@ const COMMUNAUTE_IMAGES = Array.from(
   { length: 7 },
   (_, i) => `/images/equipe-0${i + 1}.jpg`
 );
+
+// Teintes pastel en rotation pour les cartes « promesse » (bento doux).
+const CARD_TINTS = [
+  "tint-gold",
+  "tint-sky",
+  "tint-olive",
+  "tint-violet",
+];
 
 async function getUpcomingEvents(): Promise<PublicContent[]> {
   try {
@@ -61,6 +69,9 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy-gradient text-white grain">
         <HeroBackdrop />
+        {/* Halos colorés (verre & profondeur) */}
+        <div className="halo left-[-10%] top-[-20%] h-96 w-96 bg-brand-gold-500/25" aria-hidden />
+        <div className="halo right-[-8%] top-[10%] h-80 w-80 bg-brand-navy-500/40" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/50 via-brand-navy-900/60 to-brand-navy-900" />
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
           <Reveal>
@@ -116,15 +127,18 @@ export default async function HomePage() {
           </Reveal>
         </div>
 
-        {/* Chiffres */}
-        <div className="relative border-t border-white/10 bg-brand-navy-900/40 backdrop-blur-sm">
-          <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-white/10 px-4 sm:px-6 lg:px-8">
+        {/* Chiffres — widget sombre en verre */}
+        <div className="relative border-t border-white/10 bg-brand-navy-900/40 py-8 backdrop-blur-sm">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
             {t.home.stats.map((c) => (
-              <div key={c.label} className="px-4 py-6 text-center sm:px-8">
-                <p className="font-display text-2xl font-semibold text-brand-gold-300 sm:text-3xl">
+              <div
+                key={c.label}
+                className="glass-dark rounded-3xl px-6 py-5 text-center"
+              >
+                <p className="font-display text-3xl font-semibold text-brand-gold-300 sm:text-4xl">
                   <AnimatedNumber value={c.value} />
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-white/75 sm:text-sm">
+                <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/70 sm:text-sm">
                   {c.label}
                 </p>
               </div>
@@ -182,7 +196,12 @@ export default async function HomePage() {
             </Reveal>
             {t.home.cards.map(([title, text], i) => (
               <Reveal key={title} delay={i * 90} className={i % 2 === 1 ? "sm:mt-8" : ""}>
-                <Card className="card-premium h-full border-0 bg-surface shadow-sm">
+                <Card
+                  className={cn(
+                    "card-premium h-full border-0",
+                    CARD_TINTS[i % CARD_TINTS.length]
+                  )}
+                >
                   <CardHeader className="pb-2">
                     <CardTitle className="font-display text-base text-ink-900">
                       {title}
@@ -279,7 +298,7 @@ export default async function HomePage() {
               delay={(i % 4) * 80}
               className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}
             >
-              <div className="group relative h-full overflow-hidden rounded-2xl bg-surface-50">
+              <div className="group relative h-full overflow-hidden rounded-[1.75rem] bg-surface-50">
                 <Image
                   src={src}
                   alt={t.home.altPortrait(i + 1)}

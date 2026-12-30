@@ -37,7 +37,7 @@
 }
 
 :root {
-  --background: #f7f9fc;
+  --background: #faf8f4;
   --foreground: #172033;
   color-scheme: light;
 }
@@ -274,6 +274,68 @@ html.facile {
 .mask-fade-x {
   mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+
+/* ---------- Surfaces verre & teintes (design A+B+C) ---------- */
+
+/* Verre dépoli sur fond clair */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 1px 2px rgba(7, 27, 74, 0.05),
+    0 16px 40px -20px rgba(7, 27, 74, 0.18);
+}
+.dark .glass {
+  background: rgba(13, 24, 48, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Verre sombre (sur sections navy) */
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Halo coloré flou (décor de section) */
+.halo {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+/* Teintes pastel pour cartes bento (une teinte par carte) */
+.tint-olive {
+  background: linear-gradient(135deg, #eef0d8 0%, #e2e7c4 100%);
+}
+.tint-gold {
+  background: linear-gradient(135deg, #fdf3d7 0%, #f9e7b8 100%);
+}
+.tint-sky {
+  background: linear-gradient(135deg, #e3eefb 0%, #cfe0f7 100%);
+}
+.tint-violet {
+  background: linear-gradient(135deg, #efe9fb 0%, #ddd0f5 100%);
+}
+.tint-mint {
+  background: linear-gradient(135deg, #e2f4ec 0%, #cdeadb 100%);
+}
+.tint-rose {
+  background: linear-gradient(135deg, #fbe9ec 0%, #f5d3da 100%);
+}
+.dark .tint-olive,
+.dark .tint-gold,
+.dark .tint-sky,
+.dark .tint-violet,
+.dark .tint-mint,
+.dark .tint-rose {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Filet doré décoratif */

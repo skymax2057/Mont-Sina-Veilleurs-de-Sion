@@ -54,6 +54,9 @@ export async function PageHero({
         className
       )}
     >
+      {!image && (
+        <div className="halo -top-32 right-[10%] h-80 w-80 bg-brand-gold-500/15" aria-hidden />
+      )}
       {image && (
         <>
           <Image
@@ -95,7 +98,7 @@ export async function PageHero({
         <h1
           className={cn(
             "font-display font-semibold leading-[1.1] text-balance",
-            compact ? "mt-3 max-w-3xl text-3xl sm:text-4xl" : "mt-5 max-w-3xl text-4xl sm:text-5xl"
+            compact ? "mt-3 max-w-3xl text-3xl sm:text-4xl" : "mt-5 max-w-4xl text-4xl sm:text-5xl lg:text-6xl"
           )}
         >
           {title}

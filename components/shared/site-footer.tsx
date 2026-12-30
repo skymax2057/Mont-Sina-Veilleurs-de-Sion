@@ -27,9 +27,12 @@ export async function SiteFooter() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-navy-gradient text-white">
+    <footer className="relative mx-3 mb-3 overflow-hidden rounded-[2rem] bg-navy-gradient text-white shadow-[0_-12px_48px_-24px_rgba(7,27,74,0.45)] sm:mx-6 lg:mx-8">
       <div className="grain absolute inset-0" />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* Halos dorés discrets */}
+      <div className="halo -top-24 left-1/4 h-72 w-72 bg-brand-gold-500/15" aria-hidden />
+      <div className="halo -bottom-32 right-0 h-80 w-80 bg-brand-navy-500/30" aria-hidden />
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:px-10">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
