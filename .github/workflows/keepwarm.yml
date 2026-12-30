@@ -1,0 +1,19 @@
+name: keepwarm
+
+# Sonde légère toutes les 5 min pour empêcher Neon (scale-to-zero) de se
+# mettre en veille : /api/health exécute un SELECT 1 sur la base.
+# Ne fait JAMAIS échouer le workflow — c'est un, pas une alerte
+# (l'alerte horaire reste dans healthcheck.yml).
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /api/health (base Neon)
+        run: |
+          curl -sS --max-time 30 \
+            "https://veilleurs-de-sion.vercel.app/api/health" || true

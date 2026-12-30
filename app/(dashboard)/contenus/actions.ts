@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -8,6 +8,7 @@ import { writeAuditLog } from "@/lib/audit";
 import { requirePermission, hasPermission } from "@/lib/auth/permissions";
 import { uniqueSlug } from "@/lib/slug";
 import { PERMISSIONS } from "@/lib/permissions";
+import { PUBLIC_CONTENTS_TAG } from "@/lib/content";
 import type { ContentStatus, ContentType, Prisma } from "@prisma/client";
 
 // ---------- Schémas de validation ----------
@@ -153,6 +154,7 @@ export async function createContentAction(
     metadata: { type: data.type },
   });
 
+  revalidateTag(PUBLIC_CONTENTS_TAG);
   revalidatePath("/contenus");
   return { status: "success", message: "Brouillon créé.", contentId: content.id };
 }
@@ -194,6 +196,7 @@ export async function updateContentAction(
     entityId: content.id,
   });
 
+  revalidateTag(PUBLIC_CONTENTS_TAG);
   revalidatePath("/contenus");
   revalidatePath(`/contenus/${content.id}`);
   return { status: "success", message: "Contenu mis à jour.", contentId: content.id };
@@ -217,6 +220,7 @@ export async function submitForReviewAction(contentId: string) {
     entityType: "Content",
     entityId: contentId,
   });
+  revalidateTag(PUBLIC_CONTENTS_TAG);
   revalidatePath("/contenus");
 }
 
@@ -253,6 +257,7 @@ export async function publishContentAction(contentId: string) {
     entityType: "Content",
     entityId: contentId,
   });
+  revalidateTag(PUBLIC_CONTENTS_TAG);
   revalidatePath("/contenus");
   revalidatePath(`/contenus/${contentId}`);
   redirect(`/contenus/${contentId}`);
@@ -281,6 +286,7 @@ export async function rejectContentAction(contentId: string, formData: FormData)
     entityId: contentId,
     metadata: { hasReason: true }, // le motif reste sur le contenu, pas dupliqué dans l'audit
   });
+  revalidateTag(PUBLIC_CONTENTS_TAG);
   revalidatePath("/contenus");
   revalidatePath(`/contenus/${contentId}`);
   redirect(`/contenus/${contentId}`);
@@ -302,6 +308,7 @@ export async function archiveContentAction(contentId: string) {
     entityType: "Content",
     entityId: contentId,
   });
+  revalidateTag(PUBLIC_CONTENTS_TAG);
   revalidatePath("/contenus");
   revalidatePath(`/contenus/${contentId}`);
   redirect(`/contenus/${contentId}`);

@@ -5,15 +5,13 @@ import Image from "next/image";
 
 const STORAGE_KEY = "vs-intro-seen";
 const SLIDE_MS = 2200;
+// ~9 s au total (4 images × 2,2 s) — assez pour l'effet de marque
+// sans bloquer la navigation, surtout sur mobile.
 const IMAGES = [
   "/images/intro/intro-01.jpeg",
-  "/images/intro/intro-02.jpeg",
   "/images/intro/intro-03.jpeg",
-  "/images/intro/intro-04.jpeg",
   "/images/intro/intro-05.jpeg",
-  "/images/intro/intro-06.jpeg",
   "/images/intro/intro-07.jpeg",
-  "/logo-sion.jpg",
 ];
 const PROMISE = ["Accueillir.", "Informer.", "Relier.", "Accompagner."];
 

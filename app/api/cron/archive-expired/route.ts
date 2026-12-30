@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
+import { PUBLIC_CONTENTS_TAG } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +50,7 @@ export async function GET(req: NextRequest) {
   }
 
   if (archived > 0) {
+    revalidateTag(PUBLIC_CONTENTS_TAG);
     await writeAuditLog({
       actorId: null,
       action: "cron.contents_archived",
