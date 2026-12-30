@@ -26,8 +26,9 @@ const BASE_WHERE = {
   archivedAt: null,
 };
 
-// Le cache de données sérialise les Date en chaînes ISO : on les réhydrate
-// pour que les pages continuent de recevoir de vrais objets Date.
+// Le cache de données ne gère pas les objets Date (ils ressortent en `{}`).
+// On les convertit donc en chaînes ISO avant mise en cache, puis on les
+// réhydrate en vrais Date à chaque lecture pour les pages.
 const DATE_KEYS = new Set([
   "publishedAt",
   "expiresAt",
@@ -54,6 +55,11 @@ function reviveDates<T>(value: T): T {
   return value;
 }
 
+/** Date → ISO string de façon récursive (sûr pour le cache de données). */
+function serializeDates<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 const cachedPublishedContents = unstable_cache(
   async (
     type: ContentType | undefined,
@@ -78,7 +84,8 @@ const cachedPublishedContents = unstable_cache(
           : { publishedAt: "desc" },
       take,
     });
-    return reviveDates(rows);
+    // Dates → ISO strings : le cache de données ne sait pas sérialiser Date.
+    return serializeDates(rows);
   },
   ["published-contents"],
   { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [PUBLIC_CONTENTS_TAG] }
@@ -95,7 +102,7 @@ const cachedContentBySlug = unstable_cache(
       },
       include: { event: true, coverMedia: true },
     });
-    return row ? reviveDates(row) : null;
+    return row ? serializeDates(row) : null;
   },
   ["published-content-by-slug"],
   { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [PUBLIC_CONTENTS_TAG] }
@@ -112,11 +119,13 @@ export async function getPublishedContents({
   take = 20,
   upcoming,
 }: PublishedFilter = {}): Promise<PublicContent[]> {
-  return cachedPublishedContents(type, take, upcoming);
+  const rows = await cachedPublishedContents(type, take, upcoming);
+  return reviveDates(rows);
 }
 
 export async function getPublishedContentBySlug(
   slug: string
 ): Promise<PublicContent | null> {
-  return cachedContentBySlug(slug);
+  const row = await cachedContentBySlug(slug);
+  return row ? reviveDates(row) : null;
 }
