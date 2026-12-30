@@ -381,6 +381,17 @@ model ConsentRecord {
   @@map("consent_records")
 }
 
+// Abonnés à la newsletter publique (formulaire du footer).
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  lang      String   @default("fr")
+  source    String   @default("footer")
+  createdAt DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
 // Journal d'audit append-only : ne jamais UPDATE/DELETE (voir lib/audit.ts).
 model AuditLog {
   id           String   @id @default(cuid())

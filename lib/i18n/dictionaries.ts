@@ -59,6 +59,14 @@ const fr = {
         connexion: "Espace équipe",
       },
       hautDePage: "Haut de page",
+      newsletterTitle: "Restez informés",
+      newsletterDesc:
+        "Événements, annonces et coulisses de la communauté — une fois par mois, jamais de spam.",
+      newsletterPlaceholder: "Votre adresse email",
+      newsletterButton: "S'inscrire",
+      acces: "Plan d'accès",
+      itineraire: "Itinéraire",
+      followUs: "Suivez-nous",
     },
     home: {
       eyebrow: "Église Sion · C.I.M.P",
@@ -326,6 +334,14 @@ export const dictionaries: Record<Lang, Dictionary> = {
         connexion: "Team area",
       },
       hautDePage: "Back to top",
+      newsletterTitle: "Stay informed",
+      newsletterDesc:
+        "Events, news and community life — once a month, never spam.",
+      newsletterPlaceholder: "Your email address",
+      newsletterButton: "Subscribe",
+      acces: "Getting here",
+      itineraire: "Directions",
+      followUs: "Follow us",
     },
     home: {
       eyebrow: "Sion Church · C.I.M.P",

@@ -1,10 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp, Clock, MapPin, Mail } from "lucide-react";
+import { ArrowUp, ArrowRight, Clock, Mail, MapPin, Navigation } from "lucide-react";
 import { getI18n } from "@/lib/i18n";
+import { getSocialLinks } from "@/lib/social-links";
+import { NewsletterForm } from "@/components/shared/newsletter-form";
+
+// Recherche Google Maps publique (aucune clé API requise).
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Église Sion, Mindoubé 2, Libreville, Gabon");
 
 export async function SiteFooter() {
-  const { t } = await getI18n();
+  const { lang, t } = await getI18n();
+  const socials = getSocialLinks();
 
   const COLUMNS = [
     {
@@ -91,34 +99,83 @@ export async function SiteFooter() {
             </nav>
           ))}
 
-          {/* Infos pratiques — carte verre */}
+          {/* Plan d'accès — carte verre */}
           <div className="glass-dark rounded-3xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold-300">
-              <Clock className="size-4" aria-hidden />
-              {t.footer.horaires}
+              <Navigation className="size-4" aria-hidden />
+              {t.footer.acces}
             </h2>
-            <ul className="mt-5 space-y-3 text-sm text-white/70">
-              <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 size-3.5 shrink-0 text-brand-gold-400/70" aria-hidden />
-                {t.footer.dim}
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 size-3.5 shrink-0 text-brand-gold-400/70" aria-hidden />
-                {t.footer.mer}
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-3.5 shrink-0 text-brand-gold-400/70" aria-hidden />
-                {t.footer.lieu}
-              </li>
-            </ul>
-            <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/45">
+            <div className="mt-5 space-y-3 text-sm text-white/70">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold-400/80" aria-hidden />
+                <span>
+                  Église Sion
+                  <br />
+                  Mindoubé 2 — Libreville, Gabon
+                </span>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 size-4 shrink-0 text-brand-gold-400/80" aria-hidden />
+                <span>
+                  {t.footer.dim}
+                  <br />
+                  {t.footer.mer}
+                </span>
+              </p>
+            </div>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold-gradient px-5 py-2.5 text-sm font-semibold text-brand-navy-900 shadow-lg shadow-brand-gold-500/25 transition-all hover:-translate-y-0.5 hover:brightness-110"
+            >
+              {t.footer.itineraire}
+              <ArrowRight className="size-4" aria-hidden />
+            </a>
+            <p className="mt-4 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/45">
               {t.footer.confidentialite}
             </p>
           </div>
         </div>
 
+        {/* Bandeau newsletter + réseaux */}
+        <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <div>
+            <h2 className="font-display text-2xl font-semibold">{t.footer.newsletterTitle}</h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/60">
+              {t.footer.newsletterDesc}
+            </p>
+            {socials.length > 0 && (
+              <div className="mt-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
+                  {t.footer.followUs}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {socials.map(({ label, href, external }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 transition-all hover:-translate-y-0.5 hover:border-brand-gold-400/60 hover:text-brand-gold-300"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+          <NewsletterForm
+            lang={lang}
+            labels={{
+              placeholder: t.footer.newsletterPlaceholder,
+              button: t.footer.newsletterButton,
+            }}
+          />
+        </div>
+
         {/* Barre basse */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
           <p className="text-xs text-white/45">
             © {new Date().getFullYear()} Veilleurs de Sion — Église Sion. {t.footer.droits}
           </p>
