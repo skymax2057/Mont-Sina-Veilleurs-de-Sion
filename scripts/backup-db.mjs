@@ -62,23 +62,22 @@ try {
       }
     );
   } else {
-    dump = execFileSync(
-      "pg_dump",
-      [
-        "-h", host,
-        ...(port ? ["-p", port] : []),
-        "-U", user,
-        "-d", db,
-        "--no-owner", "--clean", "--if-exists",
-      ],
-      {
-        env: { ...process.env, PGPASSWORD: password },
-        maxBuffer: 512 * 1024 * 1024,
-      }
-    );
+    // Base distante : on passe l'URL complète (sslmode/channel_binding inclus).
+    // pg_dump local d'abord, sinon l'image Docker postgres:18 (pg_dump >= serveur).
+    const args = [databaseUrl, "--no-owner", "--clean", "--if-exists"];
+    const env = { ...process.env, PGPASSWORD: password };
+    try {
+      dump = execFileSync("pg_dump", args, { env, maxBuffer: 512 * 1024 * 1024 });
+    } catch {
+      dump = execFileSync(
+        "docker",
+        ["run", "--rm", "postgres:18-alpine", "pg_dump", ...args],
+        { env, maxBuffer: 512 * 1024 * 1024 }
+      );
+    }
   }
 } catch {
-  console.error("pg_dump a échoué — conteneur 'db' joignable ou pg_dump installé ?");
+  console.error("pg_dump a échoué — pg_dump installé ou Docker disponible ?");
   process.exit(1);
 }
 
