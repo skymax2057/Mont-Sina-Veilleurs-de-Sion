@@ -18,9 +18,10 @@ export default async function SecuritePage() {
   if (!dbUser) redirect("/connexion");
 
   // Si le secret existe mais le MFA n'est pas confirmé, on affiche le QR pour re-scanner.
+  const isEmailMethod = dbUser.mfaMethod === "EMAIL";
   let qr: string | null = null;
   let manualSecret: string | null = null;
-  if (dbUser.mfaSecret && !dbUser.mfaEnabled) {
+  if (dbUser.mfaSecret && !dbUser.mfaEnabled && !isEmailMethod) {
     try {
       const plain = decryptSecret(dbUser.mfaSecret);
       qr = await buildQrDataUrl(plain, dbUser.email);
@@ -34,7 +35,7 @@ export default async function SecuritePage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader
         title="Sécurité du compte"
-        description="Double authentification (TOTP) — obligatoire sur Veilleurs de Sion."
+        description="Double authentification — obligatoire sur Veilleurs de Sion."
       />
 
       <Card>
@@ -42,16 +43,26 @@ export default async function SecuritePage() {
           <CardTitle className="text-base">Statut MFA</CardTitle>
           <CardDescription>
             {dbUser.mfaEnabled
-              ? "Activée — votre compte est protégé par un second facteur."
-              : "En attente d'activation — scannez le QR code ci-dessous."}
+              ? isEmailMethod
+                ? "Activée — un code à 6 chiffres vous est envoyé par email à chaque connexion."
+                : "Activée — votre compte est protégé par un second facteur."
+              : "En attente d'activation — configurez votre second facteur à la prochaine connexion."}
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-3">
           <p className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
             dbUser.mfaEnabled ? "bg-success/10 text-success" : "bg-brand-gold-500/15 text-brand-navy-900 dark:text-brand-gold-300"
           }`}>
             {dbUser.mfaEnabled ? "MFA activée" : "MFA non confirmée"}
           </p>
+          {dbUser.mfaEnabled && (
+            <p className="text-xs text-ink-secondary">
+              Méthode :{" "}
+              {isEmailMethod
+                ? "code de vérification par email"
+                : "application d'authentification (TOTP)"}
+            </p>
+          )}
         </CardContent>
       </Card>
 
@@ -83,12 +94,30 @@ export default async function SecuritePage() {
         </Card>
       )}
 
+      {isEmailMethod && dbUser.mfaEnabled && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Votre second facteur</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-ink-secondary">
+              Vous recevez un code à 6 chiffres par email à chaque connexion.
+              Aucune application n'est nécessaire. Si vous n'avez plus accès à
+              cette boîte mail, contactez un administrateur pour réinitialiser
+              votre second facteur.
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {!isEmailMethod && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Régénérer le secret</CardTitle>
           <CardDescription>
             Si vous changez de téléphone ou perdez l'accès à votre application, régénérez le
-            secret. Le MFA sera désactivé jusqu'à re-scan du nouveau QR code. Votre mot de passe
+            secret. Le MFA sera désactivé jusqu'à re-scan du nouveau QR code — ou vous pourrez
+            choisir le code par email à la prochaine connexion. Votre mot de passe
             est requis.
           </CardDescription>
         </CardHeader>
@@ -96,6 +125,7 @@ export default async function SecuritePage() {
           <RegenerateForm />
         </CardContent>
       </Card>
+      )}
     </div>
   );
 }

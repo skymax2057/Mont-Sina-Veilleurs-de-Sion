@@ -60,46 +60,48 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
-export type NotificationEmail = {
+export type EmailMessage = {
+  to: string;
   subject: string;
   /** Titre affiché en haut du corps HTML. */
   heading: string;
   /** Lignes « Libellé : valeur » affichées dans le corps. */
-  fields: { label: string; value: string }[];
-  /** Corps libre optionnel (ex. message), inséré après les champs. */
+  fields?: { label: string; value: string }[];
+  /** Corps libre optionnel (ex. message ou code), inséré après les champs. */
   body?: string;
-  /** Lien absolu ou relatif vers la fiche concernée dans le dashboard. */
+  /** Lien absolu ou relatif. */
   link?: { href: string; label?: string };
 };
 
 /**
- * Envoie une notification email au destinataire configuré.
+ * Envoie un email à un destinataire arbitraire (ex. codes MFA).
  * Retourne true si le message est parti, false sinon (jamais d'exception).
  */
-export async function sendNotificationEmail(
-  email: NotificationEmail
-): Promise<boolean> {
+export async function sendEmail(email: EmailMessage): Promise<boolean> {
   const transporter = getTransporter();
   if (!transporter) {
     console.warn(
-      `[email] SMTP non configuré — notification non envoyée : ${email.subject}`
+      `[email] SMTP non configuré — email non envoyé : ${email.subject}`
     );
     return false;
   }
 
-  const to = getNotifyEmail();
+  const to = email.to.trim();
+  if (!to) return false;
+
   const siteName = "Veilleurs de Sion";
   const subject = `[${siteName}] ${email.subject}`;
+  const fields = email.fields ?? [];
 
   const textLines = [
     email.heading,
     "",
-    ...email.fields.map((f) => `${f.label} : ${f.value}`),
+    ...fields.map((f) => `${f.label} : ${f.value}`),
     ...(email.body ? ["", email.body] : []),
     ...(email.link ? ["", `${email.link.label ?? "Ouvrir"} : ${email.link.href}`] : []),
   ];
 
-  const htmlFields = email.fields
+  const htmlFields = fields
     .map(
       (f) =>
         `<tr><td style="padding:4px 12px 4px 0;color:#5D687A;vertical-align:top;white-space:nowrap">${escapeHtml(f.label)}</td><td style="padding:4px 0">${escapeHtml(f.value)}</td></tr>`
@@ -141,4 +143,33 @@ export async function sendNotificationEmail(
     console.error(`[email] Échec d'envoi « ${email.subject} » :`, error);
     return false;
   }
+}
+
+export type NotificationEmail = {
+  subject: string;
+  /** Titre affiché en haut du corps HTML. */
+  heading: string;
+  /** Lignes « Libellé : valeur » affichées dans le corps. */
+  fields: { label: string; value: string }[];
+  /** Corps libre optionnel (ex. message), inséré après les champs. */
+  body?: string;
+  /** Lien absolu ou relatif vers la fiche concernée dans le dashboard. */
+  link?: { href: string; label?: string };
+};
+
+/**
+ * Envoie une notification email au destinataire configuré.
+ * Retourne true si le message est parti, false sinon (jamais d'exception).
+ */
+export async function sendNotificationEmail(
+  email: NotificationEmail
+): Promise<boolean> {
+  return sendEmail({
+    to: getNotifyEmail(),
+    subject: email.subject,
+    heading: email.heading,
+    fields: email.fields,
+    body: email.body,
+    link: email.link,
+  });
 }

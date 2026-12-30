@@ -22,6 +22,14 @@ enum UserStatus {
   SUSPENDU
 }
 
+// Second facteur MFA choisi par l'utilisateur.
+// TOTP = application d'authentification, EMAIL = code à 6 chiffres par email.
+// SMS/WHATSAPP pourront être ajoutés ici quand un fournisseur sera branché.
+enum MfaMethod {
+  TOTP
+  EMAIL
+}
+
 model User {
   id            String     @id @default(cuid())
   email         String     @unique
@@ -30,9 +38,11 @@ model User {
   phone         String?
   status        UserStatus @default(ACTIF)
   lastLoginAt   DateTime?
-  // MFA TOTP (obligatoire) — secret chiffré AES-256-GCM, jamais en clair.
+  // MFA (obligatoire) — secret TOTP chiffré AES-256-GCM, jamais en clair.
   mfaSecret     String?
   mfaEnabled    Boolean    @default(false)
+  // Méthode de second facteur choisie à l'enrôlement. NULL = TOTP (comptes existants).
+  mfaMethod     MfaMethod?
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
@@ -51,9 +61,25 @@ model User {
   cancelledRegistrations EventRegistration[] @relation("RegistrationCanceller")
   sentMessages     Message[] @relation("MessageSender")
   receivedMessages Message[] @relation("MessageRecipient")
+  mfaEmailCodes    MfaEmailCode[]
 
   @@index([status])
   @@map("users")
+}
+
+// Codes MFA à usage unique envoyés par email — hash SHA-256, jamais en clair.
+model MfaEmailCode {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@map("mfa_email_codes")
 }
 
 model Role {

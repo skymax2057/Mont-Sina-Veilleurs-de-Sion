@@ -14,14 +14,25 @@ vos identifiants, même entre vous.
 2. Saisissez votre **email** et votre **mot de passe** (attention à la
    saisie : utilisez le copier-coller si possible, certains caractères
    spéciaux dépendent du clavier).
-3. L'écran « Configurer la double authentification » affiche un
-   **QR code** :
+3. L'écran « Activez la double authentification » vous propose
+   **deux méthodes — choisissez celle qui vous convient** :
+
+   **Option A — Code par email** (recommandé, sans application)
+   - Touchez **« Code par email »**, puis **« Recevoir mon code par
+     email »**
+   - Un **code à 6 chiffres** arrive dans votre boîte mail (valable
+     10 minutes — vérifiez les spams)
+   - Saisissez-le sur le site → **vous êtes connecté**
+
+   **Option B — Application d'authentification**
+   - Touchez **« Application d'authentification »** : un **QR code**
+     s'affiche
    - Sur votre téléphone, ouvrez **Google Authenticator** (ou
      Microsoft Authenticator, Authy…)
    - Scannez le QR code affiché à l'écran
    - L'application affiche un **code à 6 chiffres** qui change toutes
      les 30 secondes
-4. Saisissez ce code sur le site → **vous êtes connecté**.
+   - Saisissez ce code sur le site → **vous êtes connecté**
 
 > ⚠️ **Important** : si vous possédez déjà une ancienne entrée
 > « Veilleurs de Sion » dans votre application d'authentification,
@@ -31,8 +42,11 @@ vos identifiants, même entre vous.
 ## 2. Connexions suivantes
 
 - Allez sur `/connexion`, saisissez email + mot de passe, puis le
-  **code à 6 chiffres** de votre application (qui change toutes les
-  30 s — utilisez toujours le plus récent).
+  **code à 6 chiffres** selon votre méthode :
+  - **Email** : touchez « Recevoir mon code par email » puis saisissez
+    le code reçu (valable 10 minutes)
+  - **Application** : saisissez le code affiché (qui change toutes les
+    30 s — utilisez toujours le plus récent)
 - **5 échecs = blocage 15 minutes.** En cas de blocage, attendez ou
   demandez à l'administrateur de réinitialiser.
 - Pour changer votre mot de passe ou régénérer la double
