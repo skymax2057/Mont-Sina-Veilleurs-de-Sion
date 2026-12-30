@@ -94,6 +94,7 @@ export default async function ContenusPage({
                   <th className="px-4 py-3">Statut</th>
                   <th className="px-4 py-3">Auteur</th>
                   <th className="px-4 py-3">Mis à jour</th>
+                  <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -111,6 +112,15 @@ export default async function ContenusPage({
                     <td className="px-4 py-3"><StatusBadge status={content.status} /></td>
                     <td className="px-4 py-3 text-muted-foreground">{content.author.displayName}</td>
                     <td className="px-4 py-3 text-muted-foreground">{formatDateFR(content.updatedAt)}</td>
+                    <td className="px-4 py-3 text-right">
+                      <Link
+                        href={`/contenus/${content.id}`}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-brand-navy-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 dark:text-brand-gold-300"
+                      >
+                        Ouvrir
+                        <span aria-hidden>→</span>
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -132,10 +142,19 @@ export default async function ContenusPage({
                     </div>
                     <StatusBadge status={content.status} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
-                    <Badge variant="outline">{TYPE_LABELS[content.type]}</Badge>
-                    <span>{content.author.displayName}</span>
-                    <span>· {formatDateFR(content.updatedAt)}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline">{TYPE_LABELS[content.type]}</Badge>
+                      <span>{content.author.displayName}</span>
+                      <span>· {formatDateFR(content.updatedAt)}</span>
+                    </div>
+                    <Link
+                      href={`/contenus/${content.id}`}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-brand-navy-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 dark:text-brand-gold-300"
+                    >
+                      Ouvrir
+                      <span aria-hidden>→</span>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>
