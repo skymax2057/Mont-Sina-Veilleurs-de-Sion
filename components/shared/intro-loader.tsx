@@ -40,6 +40,16 @@ export function IntroLoader() {
     setPhase("playing");
   }, [finish]);
 
+  // Échap pour passer l'intro (accessibilité clavier).
+  useEffect(() => {
+    if (phase !== "playing") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") finish();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, finish]);
+
   // Défilement des images : une image toutes les SLIDE_MS, puis sortie.
   useEffect(() => {
     if (phase !== "playing") return;
@@ -100,11 +110,20 @@ export function IntroLoader() {
         </h1>
       </div>
 
+      {/* Zone cliquable plein écran : un clic n'importe où passe l'intro.
+          Placée sous le bouton visible « Passer » (ordre du DOM). */}
+      <button
+        type="button"
+        aria-label="Passer l'introduction et aller au site"
+        onClick={finish}
+        className="absolute inset-0 cursor-pointer"
+        tabIndex={-1}
+      />
       <button
         type="button"
         onClick={finish}
         aria-label="Passer l'introduction et aller au site"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-white/30 bg-white/10 px-7 py-3 text-sm font-semibold tracking-wide text-white backdrop-blur transition-all duration-300 hover:bg-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-400"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/30 bg-white/10 px-7 py-3 text-sm font-semibold tracking-wide text-white backdrop-blur transition-all duration-300 hover:bg-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-400"
       >
         Passer →
       </button>
