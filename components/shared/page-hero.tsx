@@ -50,7 +50,8 @@ export async function PageHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden bg-navy-gradient text-white grain",
+        // -mt : le hero navy remonte sous la pilule de header flottante
+        "relative -mt-[4.25rem] overflow-hidden bg-navy-gradient text-white grain",
         className
       )}
     >

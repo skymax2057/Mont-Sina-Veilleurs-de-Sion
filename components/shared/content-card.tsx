@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getI18n } from "@/lib/i18n";
+import { Tilt } from "@/components/shared/tilt";
 import { cn } from "@/lib/utils";
 import type { ContentType } from "@prisma/client";
 
@@ -51,6 +52,7 @@ export async function ContentCard({
 
   return (
     <Link href={`${basePath}/${slug}`} className="group block h-full">
+      <Tilt className="h-full">
       <Card
         className={cn(
           "card-premium flex h-full flex-col overflow-hidden",
@@ -115,6 +117,7 @@ export async function ContentCard({
         </CardContent>
         </div>
       </Card>
+      </Tilt>
     </Link>
   );
 }

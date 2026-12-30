@@ -11,6 +11,8 @@ import { AnimatedNumber } from "@/components/shared/animated-number";
 import { ListenButton } from "@/components/shared/listen-button";
 import { ServiceCountdown } from "@/components/shared/service-countdown";
 import { HeroBackdrop } from "@/components/shared/hero-backdrop";
+import { Parallax } from "@/components/shared/parallax";
+import { Tilt } from "@/components/shared/tilt";
 import { Ornament } from "@/components/shared/ornament";
 import { ContactForm } from "./contact-form";
 import { getI18n } from "@/lib/i18n";
@@ -66,12 +68,19 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-navy-gradient text-white grain">
+      {/* Hero — remonte sous la pilule de header (plus de bande vide) */}
+      <section className="relative -mt-[4.25rem] overflow-hidden bg-navy-gradient text-white grain">
         <HeroBackdrop />
-        {/* Halos colorés (verre & profondeur) */}
-        <div className="halo left-[-10%] top-[-20%] h-96 w-96 bg-brand-gold-500/25" aria-hidden />
-        <div className="halo right-[-8%] top-[10%] h-80 w-80 bg-brand-navy-500/40" aria-hidden />
+        {/* Halos colorés en parallaxe (profondeur au scroll) */}
+        <Parallax speed={0.18} className="absolute left-[-10%] top-[-20%] h-96 w-96">
+          <div className="halo h-full w-full bg-brand-gold-500/25" aria-hidden />
+        </Parallax>
+        <Parallax speed={-0.12} className="absolute right-[-8%] top-[10%] h-80 w-80">
+          <div className="halo h-full w-full bg-brand-navy-500/40" aria-hidden />
+        </Parallax>
+        <Parallax speed={0.08} className="absolute bottom-[-30%] left-[30%] h-72 w-72">
+          <div className="halo h-full w-full bg-brand-gold-400/15" aria-hidden />
+        </Parallax>
         <div className="absolute inset-0 bg-gradient-to-b from-brand-navy-900/50 via-brand-navy-900/60 to-brand-navy-900" />
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
           <Reveal>
@@ -185,17 +194,20 @@ export default async function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Reveal className="sm:col-span-2">
               <div className="relative aspect-[16/7] overflow-hidden rounded-[1.75rem] shadow-premium">
-                <Image
-                  src="/images/evenement-communaute.jpg"
-                  alt={t.apropos.imgAlt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
+                <Parallax speed={0.1} className="absolute -inset-y-[12%] inset-x-0">
+                  <Image
+                    src="/images/evenement-communaute.jpg"
+                    alt={t.apropos.imgAlt}
+                    fill
+                    className="scale-110 object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </Parallax>
               </div>
             </Reveal>
             {t.home.cards.map(([title, text], i) => (
               <Reveal key={title} delay={i * 90} className={i % 2 === 1 ? "sm:mt-8" : ""}>
+                <Tilt className="h-full" max={4}>
                 <Card
                   className={cn(
                     "card-premium h-full border-0",
@@ -211,6 +223,7 @@ export default async function HomePage() {
                     {text}
                   </CardContent>
                 </Card>
+                </Tilt>
               </Reveal>
             ))}
           </div>
@@ -221,7 +234,14 @@ export default async function HomePage() {
 
       {/* Événements */}
       <section id="evenements" className="relative overflow-hidden bg-navy-gradient py-20 text-white grain">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Halos de profondeur */}
+        <Parallax speed={0.15} className="absolute -left-24 top-10 h-80 w-80">
+          <div className="halo h-full w-full bg-brand-gold-500/15" aria-hidden />
+        </Parallax>
+        <Parallax speed={-0.1} className="absolute -right-20 bottom-0 h-96 w-96">
+          <div className="halo h-full w-full bg-brand-navy-500/40" aria-hidden />
+        </Parallax>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-brand-gold-300">{t.home.eventsEyebrow}</p>
@@ -299,13 +319,18 @@ export default async function HomePage() {
               className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}
             >
               <div className="group relative h-full overflow-hidden rounded-[1.75rem] bg-surface-50">
-                <Image
-                  src={src}
-                  alt={t.home.altPortrait(i + 1)}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 50vw, 33vw"
-                />
+                <Parallax
+                  speed={i % 2 === 0 ? 0.08 : -0.08}
+                  className="absolute -inset-y-[10%] inset-x-0"
+                >
+                  <Image
+                    src={src}
+                    alt={t.home.altPortrait(i + 1)}
+                    fill
+                    className="scale-110 object-cover transition-transform duration-500 group-hover:scale-[1.18]"
+                    sizes="(max-width: 640px) 50vw, 33vw"
+                  />
+                </Parallax>
               </div>
             </Reveal>
           ))}
@@ -375,7 +400,13 @@ export default async function HomePage() {
 
       {/* Contact */}
       <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-navy-gradient py-20 text-white grain">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <Parallax speed={0.14} className="absolute -left-20 bottom-0 h-80 w-80">
+          <div className="halo h-full w-full bg-brand-gold-500/15" aria-hidden />
+        </Parallax>
+        <Parallax speed={-0.12} className="absolute -right-16 top-0 h-72 w-72">
+          <div className="halo h-full w-full bg-brand-navy-500/40" aria-hidden />
+        </Parallax>
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
             <p className="eyebrow text-brand-gold-300">{t.home.contactEyebrow}</p>
             <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
