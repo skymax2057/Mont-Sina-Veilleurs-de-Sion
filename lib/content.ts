@@ -12,7 +12,11 @@ export type PublicContent = Content & {
  * quand un contenu change de statut (publication, archivage…).
  */
 export const PUBLIC_CONTENTS_TAG = "public-contents";
-const PUBLIC_REVALIDATE_SECONDS = 60;
+// TTL de secours : les mutations publiques invalident déjà le tag
+// (revalidateTag), donc une fenêtre longue ne retarde jamais une
+// publication — elle ne sert que pour les bascules temporelles
+// (expiresAt, passage d'un événement dans le passé).
+const PUBLIC_REVALIDATE_SECONDS = 300;
 
 type PublishedFilter = {
   type?: ContentType;
@@ -111,7 +115,7 @@ const cachedContentBySlug = unstable_cache(
 /**
  * Contenus strictement publics : publiés, non archivés, non expirés.
  * Ne jamais exposer BROUILLON / A_VALIDER / ARCHIVE côté public.
- * Résultat mis en cache 60 s (tag PUBLIC_CONTENTS_TAG) pour éviter
+ * Résultat mis en cache 5 min (tag PUBLIC_CONTENTS_TAG) pour éviter
  * une requête Neon à chaque affichage de page publique.
  */
 export async function getPublishedContents({
