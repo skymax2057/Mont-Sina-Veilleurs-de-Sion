@@ -19,6 +19,8 @@ const PROTECTED_PREFIXES = [
   "/messages",
 ];
 
+const SESSION_COOKIES = ["authjs.session-token", "__Secure-authjs.session-token"];
+
 export default auth((req) => {
   const { pathname } = req.nextUrl;
   const needsAuth = PROTECTED_PREFIXES.some((p) => pathname.startsWith(p));
@@ -27,6 +29,14 @@ export default auth((req) => {
     const url = new URL("/connexion", req.nextUrl.origin);
     url.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(url);
+  }
+
+  // Session révoquée côté serveur (compte désactivé, MFA retiré…) : on
+  // efface le cookie JWT pour éviter une boucle /connexion ⇄ /tableau-de-bord.
+  if (pathname === "/connexion" && req.nextUrl.searchParams.get("erreur") === "session") {
+    const res = NextResponse.next();
+    for (const name of SESSION_COOKIES) res.cookies.delete(name);
+    return res;
   }
 
   // Un visiteur déjà connecté qui va sur /connexion est renvoyé au tableau de bord.

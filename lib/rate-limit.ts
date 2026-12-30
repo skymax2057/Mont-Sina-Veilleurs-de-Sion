@@ -30,3 +30,26 @@ export async function isRateLimited(opts: {
   });
   return count >= opts.limit;
 }
+
+/**
+ * Même principe, mais par compte ciblé (entityId de l'audit) quelle que
+ * soit l'IP : bloque une attaque distribuée sur un compte précis.
+ */
+export async function isEntityRateLimited(opts: {
+  actions: string[];
+  entityType: string;
+  entityId: string;
+  limit: number;
+  windowMinutes: number;
+}): Promise<boolean> {
+  const since = new Date(Date.now() - opts.windowMinutes * 60 * 1000);
+  const count = await prisma.auditLog.count({
+    where: {
+      action: { in: opts.actions },
+      entityType: opts.entityType,
+      entityId: opts.entityId,
+      occurredAt: { gt: since },
+    },
+  });
+  return count >= opts.limit;
+}

@@ -2,9 +2,13 @@ import type { NextConfig } from "next";
 
 // Hôte public S3/CDN éventuel pour les médias distants (next/image).
 const s3PublicUrl = process.env.S3_PUBLIC_URL;
-const remotePatterns = s3PublicUrl
-  ? [{ protocol: "https" as const, hostname: new URL(s3PublicUrl).hostname }]
-  : [];
+const remotePatterns = [
+  // Stores publics Vercel Blob (driver par défaut sur Vercel).
+  { protocol: "https" as const, hostname: "*.public.blob.vercel-storage.com" },
+  ...(s3PublicUrl
+    ? [{ protocol: "https" as const, hostname: new URL(s3PublicUrl).hostname }]
+    : []),
+];
 
 // CSP volontairement pragmatique : Next.js App Router et le script thème
 // inline exigent 'unsafe-inline' pour les scripts. Elle bloque tout de
