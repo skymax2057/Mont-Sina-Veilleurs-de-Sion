@@ -27,6 +27,11 @@ export function EmailCodeForm({ callbackUrl }: { callbackUrl: string }) {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
+        <p className="text-sm text-ink-secondary">
+          {sendState.sent
+            ? `Un code à 6 chiffres a été envoyé à ${sendState.email}. Il est valable 10 minutes.`
+            : "Recevez un code à 6 chiffres par email — aucune application à installer."}
+        </p>
         {sendState.error && (
           <p className="text-sm text-danger" role="alert">{sendState.error}</p>
         )}
