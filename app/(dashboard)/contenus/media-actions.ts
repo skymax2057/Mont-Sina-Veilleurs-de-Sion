@@ -1,12 +1,12 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
 import { requirePermission } from "@/lib/auth/permissions";
 import { PERMISSIONS } from "@/lib/permissions";
 import { saveMediaUpload, type MediaUploadResult } from "@/lib/media-upload";
-import { isGalleryCategory } from "@/lib/media-constants";
+import { isGalleryCategory, PUBLIC_GALLERY_TAG } from "@/lib/media-constants";
 
 export type MediaFormState = MediaUploadResult;
 
@@ -42,6 +42,7 @@ export async function updateMediaAltTextAction(
     entityType: "MediaAsset",
     entityId: mediaId,
   });
+  revalidateTag(PUBLIC_GALLERY_TAG);
   revalidatePath("/contenus");
 }
 
@@ -71,6 +72,7 @@ export async function setMediaGalleryCategoryAction(
     entityId: mediaId,
     metadata: { galleryCategory: value },
   });
+  revalidateTag(PUBLIC_GALLERY_TAG);
   revalidatePath("/medias");
   revalidatePath("/galerie");
   return { status: "success" };

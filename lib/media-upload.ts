@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { putObject } from "@/lib/storage";
 import { prisma } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit";
@@ -9,6 +9,7 @@ import {
   ALLOWED_MEDIA_MIME_TYPES,
   MAX_MEDIA_SIZE_BYTES,
   isGalleryCategory,
+  PUBLIC_GALLERY_TAG,
 } from "@/lib/media-constants";
 
 export type MediaUploadResult = {
@@ -66,6 +67,7 @@ export async function saveMediaUpload(
     metadata: { mimeType: file.type, sizeBytes: file.size },
   });
 
+  revalidateTag(PUBLIC_GALLERY_TAG);
   revalidatePath("/contenus");
   revalidatePath("/medias");
   return { status: "success", message: "Visuel ajouté.", mediaId: media.id };

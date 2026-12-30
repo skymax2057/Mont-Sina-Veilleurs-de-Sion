@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getMfaTicket } from "@/lib/mfa-ticket";
 import { TotpForm } from "./totp-form";
 import { EmailCodeForm } from "./email-code-form";
+import { EmailFallback } from "./email-fallback";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 export const metadata = { title: "Vérification" };
@@ -44,7 +45,10 @@ export default async function VerificationPage({
           {isEmail ? (
             <EmailCodeForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
           ) : (
-            <TotpForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
+            <div className="space-y-4">
+              <TotpForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
+              <EmailFallback callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
+            </div>
           )}
         </CardContent>
       </Card>

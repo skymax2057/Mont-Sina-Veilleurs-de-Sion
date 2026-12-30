@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { GalleryMosaic, type GalleryPhoto } from "@/components/shared/gallery-mosaic";
 import { PageHero } from "@/components/shared/page-hero";
 import { getI18n } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { mediaPublicUrl } from "@/lib/storage";
-import { isGalleryCategory } from "@/lib/media-constants";
+import { isGalleryCategory, PUBLIC_GALLERY_TAG } from "@/lib/media-constants";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -68,28 +69,32 @@ const SPAN_PATTERNS = [
 ];
 
 /** Photos issues de la médiathèque (album renseigné, non archivées). */
-async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
-  try {
-    const assets = await prisma.mediaAsset.findMany({
-      where: { archivedAt: null, galleryCategory: { not: null } },
-      orderBy: { createdAt: "desc" },
-      take: 60,
-      select: { storageKey: true, altText: true, galleryCategory: true },
-    });
-    return assets.map((a, i) => {
-      const cat = a.galleryCategory;
-      return {
-        src: mediaPublicUrl(a.storageKey),
-        alt: a.altText,
-        span: SPAN_PATTERNS[i % SPAN_PATTERNS.length],
-        category:
-          cat && isGalleryCategory(cat) ? cat : ("communaute" as const),
-      };
-    });
-  } catch {
-    return [];
-  }
-}
+const getGalleryPhotos = unstable_cache(
+  async (): Promise<GalleryPhoto[]> => {
+    try {
+      const assets = await prisma.mediaAsset.findMany({
+        where: { archivedAt: null, galleryCategory: { not: null } },
+        orderBy: { createdAt: "desc" },
+        take: 60,
+        select: { storageKey: true, altText: true, galleryCategory: true },
+      });
+      return assets.map((a, i) => {
+        const cat = a.galleryCategory;
+        return {
+          src: mediaPublicUrl(a.storageKey),
+          alt: a.altText,
+          span: SPAN_PATTERNS[i % SPAN_PATTERNS.length],
+          category:
+            cat && isGalleryCategory(cat) ? cat : ("communaute" as const),
+        };
+      });
+    } catch {
+      return [];
+    }
+  },
+  ["public-gallery-photos"],
+  { revalidate: 300, tags: [PUBLIC_GALLERY_TAG] }
+);
 
 export default async function GaleriePage() {
   const { lang, t } = await getI18n();

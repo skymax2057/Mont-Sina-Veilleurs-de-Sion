@@ -18,3 +18,9 @@ export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 export function isGalleryCategory(value: string): value is GalleryCategory {
   return (GALLERY_CATEGORIES as readonly string[]).includes(value);
 }
+
+/**
+ * Tag de cache des photos publiques de la galerie — à invalider via
+ * revalidateTag() quand un média est uploadé, classé ou archivé.
+ */
+export const PUBLIC_GALLERY_TAG = "public-gallery";

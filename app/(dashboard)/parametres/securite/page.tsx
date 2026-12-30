@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth/permissions";
 import { buildQrDataUrl } from "@/lib/mfa";
 import { decryptSecret } from "@/lib/crypto";
 import { RegenerateForm } from "./regenerate-form";
+import { SwitchEmailForm } from "./switch-email-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PageHeader } from "@/components/shared/page-header";
 
@@ -90,6 +91,22 @@ export default async function SecuritePage() {
             <p className="text-xs text-ink-secondary">
               Vous serez invité à saisir le code à votre prochaine connexion pour activer le MFA.
             </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {dbUser.mfaEnabled && !isEmailMethod && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Recevoir les codes par email</CardTitle>
+            <CardDescription>
+              Vous n'avez plus besoin d'application d'authentification : un code à
+              6 chiffres vous sera envoyé par email à chaque connexion. Votre
+              mot de passe et un code de confirmation sont requis.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <SwitchEmailForm />
           </CardContent>
         </Card>
       )}
