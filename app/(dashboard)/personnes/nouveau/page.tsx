@@ -34,7 +34,7 @@ export default async function NouvellePersonnePage({
       />
 
       {erreur && ERREURS[erreur] && (
-        <p className="rounded-lg bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
+        <p className="rounded-xl bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
           {ERREURS[erreur]}
         </p>
       )}
@@ -95,7 +95,7 @@ export default async function NouvellePersonnePage({
               </Select>
             </div>
 
-            <fieldset className="space-y-3 rounded-lg bg-surface-50 p-4">
+            <fieldset className="space-y-3 rounded-xl bg-surface-50 p-4">
               <legend className="px-1 text-sm font-semibold text-ink-900">
                 Consentement
               </legend>

@@ -174,7 +174,7 @@ export default async function TableauDeBordPage({
           </CardHeader>
           <CardContent className="space-y-3">
             {actionTasks.length === 0 ? (
-              <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-surface-subtle px-4 py-10 text-center">
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-surface-subtle px-4 py-10 text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element -- illustration décorative */}
                 <img
                   src="/images/empty-state-dove.png"
@@ -198,7 +198,7 @@ export default async function TableauDeBordPage({
                   <Link
                     key={task.id}
                     href={`/personnes/${task.person.id}`}
-                    className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-brand-gold-500/50 hover:bg-brand-gold-100/40 dark:bg-brand-gold-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+                    className="group flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 transition-colors hover:border-brand-gold-500/50 hover:bg-brand-gold-100/40 dark:bg-brand-gold-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-foreground">{task.title}</p>
@@ -229,7 +229,7 @@ export default async function TableauDeBordPage({
           {canNotify && unreadNotifs.length === 0 && (
             <Card className="border-border bg-surface">
               <CardContent className="flex items-center gap-3 py-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-success/10 text-success">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-success/10 text-success">
                   <Bell className="h-5 w-5" aria-hidden />
                 </div>
                 <div>
@@ -255,7 +255,7 @@ export default async function TableauDeBordPage({
               <Link
                 key={notification.id}
                 href="/notifications"
-                className="flex items-center justify-between gap-3 rounded-xl border border-border px-4 py-3 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-border px-4 py-3 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
               >
                 <span className="min-w-0 truncate font-medium text-foreground">
                   {notification.type.replace(/[._]/g, " ")}

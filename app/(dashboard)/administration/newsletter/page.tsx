@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/shared/page-header";
+import { TableCard } from "@/components/dashboard/table-card";
 import { formatDateFR } from "@/lib/utils";
 
 export const metadata = { title: "Newsletter" };
@@ -79,7 +80,7 @@ export default async function NewsletterAdminPage() {
             </CardContent>
           </Card>
         ) : (
-          <div className="overflow-x-auto rounded-[1.75rem] border border-border bg-surface">
+          <TableCard>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-ink-secondary">
@@ -104,7 +105,7 @@ export default async function NewsletterAdminPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableCard>
         )}
         <p className="text-xs text-ink-secondary">
           Besoin d&apos;une liste pour un envoi ? Exportez le CSV — la désinscription se fera

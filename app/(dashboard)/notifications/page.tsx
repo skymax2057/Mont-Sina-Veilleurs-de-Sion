@@ -114,7 +114,7 @@ export default async function NotificationsPage() {
               >
                 <CardContent className="py-3">
                   {href && allowed ? (
-                    <Link href={href} className="block rounded-lg hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
+                    <Link href={href} className="block rounded-xl hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
                       {inner}
                     </Link>
                   ) : (

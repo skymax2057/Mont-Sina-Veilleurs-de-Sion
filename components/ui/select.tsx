@@ -6,7 +6,7 @@ const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HT
     <select
       ref={ref}
       className={cn(
-        "flex h-10 w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-sm text-foreground shadow-[0_1px_2px_rgba(7,27,74,0.04)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 focus-visible:border-brand-navy-700 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full rounded-2xl border border-border bg-surface px-3.5 py-2 text-sm text-foreground shadow-[0_1px_2px_rgba(7,27,74,0.04)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 focus-visible:border-brand-navy-700 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}

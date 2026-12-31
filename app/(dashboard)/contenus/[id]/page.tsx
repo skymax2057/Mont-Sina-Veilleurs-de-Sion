@@ -88,7 +88,7 @@ export default async function ContenuDetailPage({
       </div>
 
       {erreur && erreurMessages[erreur] && (
-        <p className="rounded-lg bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
+        <p className="rounded-xl bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
           {erreurMessages[erreur]}
         </p>
       )}
@@ -233,7 +233,7 @@ export default async function ContenuDetailPage({
                   required
                   minLength={5}
                   placeholder="Expliquez pourquoi ce contenu est rejeté…"
-                  className="flex h-10 flex-1 rounded-lg border border-border px-3 text-sm"
+                  className="flex h-10 flex-1 rounded-xl border border-border px-3 text-sm"
                 />
                 <Button type="submit" variant="danger" size="sm">Rejeter</Button>
               </div>

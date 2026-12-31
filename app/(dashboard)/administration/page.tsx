@@ -11,6 +11,7 @@ import { PERMISSIONS, ROLE_LABELS, type RoleCode } from "@/lib/permissions";
 import { formatDateFR } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusMessage } from "@/components/shared/status-message";
+import { TableCard, TableHeadRow, TableBodyRow } from "@/components/dashboard/table-card";
 import {
   createUserAction,
   updateUserRolesAction,
@@ -120,20 +121,20 @@ export default async function AdministrationPage({
           </CardContent>
         </Card>
 
-        <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
+        <TableCard>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-ink-secondary">
+              <TableHeadRow>
                 <th className="px-4 py-3">Utilisateur</th>
                 <th className="px-4 py-3">Rôles</th>
                 <th className="px-4 py-3">Statut</th>
                 <th className="px-4 py-3">Dernière connexion</th>
                 <th className="px-4 py-3">Actions</th>
-              </tr>
+              </TableHeadRow>
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-b border-border align-top last:border-0">
+                <TableBodyRow key={u.id} className="align-top">
                   <td className="px-4 py-3">
                     <p className="font-medium text-ink-900">{u.displayName}</p>
                     <p className="text-xs text-ink-secondary">{u.email}</p>
@@ -206,11 +207,11 @@ export default async function AdministrationPage({
                       </div>
                     </details>
                   </td>
-                </tr>
+                </TableBodyRow>
               ))}
             </tbody>
           </table>
-        </div>
+        </TableCard>
       </section>
 
       {/* ---------- Rôles & permissions ---------- */}

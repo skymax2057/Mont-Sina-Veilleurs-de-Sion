@@ -168,12 +168,12 @@ export function MediaLibrary({ assets }: { assets: MediaLibraryAsset[] }) {
             </div>
           )}
           {error && (
-            <p className="rounded-lg bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
+            <p className="rounded-xl bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">
               {error}
             </p>
           )}
           {notice && (
-            <p className="rounded-lg bg-success/10 px-4 py-2 text-sm text-success" role="status">
+            <p className="rounded-xl bg-success/10 px-4 py-2 text-sm text-success" role="status">
               {notice}
             </p>
           )}

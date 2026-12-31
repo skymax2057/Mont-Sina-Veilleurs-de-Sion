@@ -158,7 +158,7 @@ export default async function PersonneDetailPage({
               {openTasks.map((t) => {
                 const isLate = t.dueAt < now;
                 return (
-                  <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 text-sm">
+                  <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3 text-sm">
                     <div>
                       <p className="font-medium text-ink-900">{t.title}</p>
                       <p className="text-xs text-ink-secondary">
@@ -233,7 +233,7 @@ export default async function PersonneDetailPage({
             <CardHeader><CardTitle className="text-base">Interactions ({person.interactions.length})</CardTitle></CardHeader>
             <CardContent className="space-y-4">
               {canInteractions && (
-                <form action={addInteractionAction} className="space-y-3 rounded-lg bg-surface-50 p-4">
+                <form action={addInteractionAction} className="space-y-3 rounded-xl bg-surface-50 p-4">
                   <input type="hidden" name="personId" value={person.id} />
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5">
@@ -266,7 +266,7 @@ export default async function PersonneDetailPage({
 
               <ol className="space-y-3">
                 {person.interactions.map((i) => (
-                  <li key={i.id} className="rounded-lg border border-border p-3 text-sm">
+                  <li key={i.id} className="rounded-xl border border-border p-3 text-sm">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-medium capitalize text-ink-900">{i.type}</span>
                       <span className="text-xs text-ink-secondary">

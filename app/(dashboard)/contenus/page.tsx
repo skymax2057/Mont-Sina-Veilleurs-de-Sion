@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { TYPE_LABELS } from "@/components/shared/content-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
+import { TableCard, TableHeadRow, TableBodyRow } from "@/components/dashboard/table-card";
 import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateFR } from "@/lib/utils";
 import type { ContentStatus, ContentType } from "@prisma/client";
@@ -85,21 +86,21 @@ export default async function ContenusPage({
         />
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-2xl border border-border bg-surface md:block">
+          <TableCard className="hidden md:block">
             <table className="w-full min-w-[820px] text-sm">
               <thead>
-                <tr className="border-b border-border bg-surface-subtle/70 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <TableHeadRow>
                   <th className="px-4 py-3">Titre</th>
                   <th className="px-4 py-3">Type</th>
                   <th className="px-4 py-3">Statut</th>
                   <th className="px-4 py-3">Auteur</th>
                   <th className="px-4 py-3">Mis à jour</th>
                   <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
-                </tr>
+                </TableHeadRow>
               </thead>
               <tbody>
                 {contents.map((content) => (
-                  <tr key={content.id} className="border-b border-border/70 last:border-0 hover:bg-surface-muted/50">
+                  <TableBodyRow key={content.id}>
                     <td className="px-4 py-3">
                       <Link href={`/contenus/${content.id}`} className="font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
                         {content.title}
@@ -121,11 +122,11 @@ export default async function ContenusPage({
                         <span aria-hidden>→</span>
                       </Link>
                     </td>
-                  </tr>
+                  </TableBodyRow>
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableCard>
 
           <div className="space-y-3 md:hidden">
             {contents.map((content) => (

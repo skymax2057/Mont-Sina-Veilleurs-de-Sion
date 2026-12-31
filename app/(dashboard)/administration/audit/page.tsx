@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { PageHeader } from "@/components/shared/page-header";
+import { TableCard, TableHeadRow, TableBodyRow } from "@/components/dashboard/table-card";
 import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateTimeFR } from "@/lib/utils";
 
@@ -87,16 +88,16 @@ export default async function AuditPage({
         {total} entrée{total > 1 ? "s" : ""} — page {page} / {totalPages}
       </p>
 
-      <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border bg-surface-subtle/70 text-left text-xs uppercase tracking-wide text-muted-foreground">
+            <TableHeadRow>
               <th className="px-4 py-3">Date</th>
               <th className="px-4 py-3">Acteur</th>
               <th className="px-4 py-3">Action</th>
               <th className="px-4 py-3">Entité</th>
               <th className="px-4 py-3">Détails</th>
-            </tr>
+            </TableHeadRow>
           </thead>
           <tbody>
             {logs.length === 0 ? (
@@ -107,7 +108,7 @@ export default async function AuditPage({
               </tr>
             ) : (
               logs.map((log) => (
-                <tr key={log.id} className="border-b border-border/70 last:border-0 hover:bg-surface-muted/50">
+                <TableBodyRow key={log.id}>
                   <td className="whitespace-nowrap px-4 py-3 text-ink-secondary">
                     {formatDateTimeFR(log.occurredAt)}
                   </td>
@@ -148,12 +149,12 @@ export default async function AuditPage({
                       </span>
                     )}
                   </td>
-                </tr>
+                </TableBodyRow>
               ))
             )}
           </tbody>
         </table>
-      </div>
+      </TableCard>
 
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-2">

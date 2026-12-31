@@ -50,7 +50,7 @@ export default async function MessagesPage({
       />
 
       {envoye === "1" && (
-        <p className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success" role="status">
+        <p className="rounded-2xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success" role="status">
           Message envoyé.
         </p>
       )}
@@ -91,7 +91,7 @@ export default async function MessagesPage({
               <Link
                 href={`/messages/${message.id}`}
                 className={cn(
-                  "block rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
+                  "block rounded-[1.5rem] border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
                   message.readAt
                     ? "border-border bg-surface"
                     : "border-brand-gold-500/50 bg-brand-gold-100/40 dark:bg-brand-gold-500/15"

@@ -76,12 +76,12 @@ export default async function SecuritePage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex justify-center rounded-xl border border-slate-200 bg-white p-4">
+            <div className="flex justify-center rounded-2xl border border-slate-200 bg-white p-4">
               {/* eslint-disable-next-line @next/next/no-img-element -- data URL QR */}
               <img src={qr} alt="QR code MFA" width={220} height={220} />
             </div>
             {manualSecret && (
-              <div className="rounded-lg bg-surface-50 p-3 text-center">
+              <div className="rounded-xl bg-surface-50 p-3 text-center">
                 <p className="text-xs text-ink-secondary">Clé manuelle :</p>
                 <code className="mt-1 block break-all text-xs font-semibold text-brand-navy-900 dark:text-brand-gold-300">
                   {manualSecret}

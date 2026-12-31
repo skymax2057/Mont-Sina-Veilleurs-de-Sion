@@ -10,6 +10,7 @@ import { PERMISSIONS } from "@/lib/permissions";
 import { formatDateFR } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
+import { TableCard, TableHeadRow, TableBodyRow } from "@/components/dashboard/table-card";
 import { Users } from "lucide-react";
 import type { PastoralStatus } from "@prisma/client";
 
@@ -92,16 +93,16 @@ export default async function PersonnesPage({
         />
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-2xl border border-border bg-surface md:block">
+          <TableCard className="hidden md:block">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
-                <tr className="border-b border-border bg-surface-subtle/70 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <TableHeadRow>
                   <th className="px-4 py-3">Nom</th>
                   <th className="px-4 py-3">Contact</th>
                   <th className="px-4 py-3">Statut</th>
                   <th className="px-4 py-3">Responsable</th>
                   <th className="px-4 py-3">Depuis</th>
-                </tr>
+                </TableHeadRow>
               </thead>
               <tbody>
                 {persons.map((person) => {
@@ -110,7 +111,7 @@ export default async function PersonnesPage({
                     person.preferredName ||
                     "—";
                   return (
-                    <tr key={person.id} className="border-b border-border/70 last:border-0 hover:bg-surface-muted/50">
+                    <TableBodyRow key={person.id}>
                       <td className="px-4 py-3">
                         <Link href={`/personnes/${person.id}`} className="font-semibold text-brand-navy-700 dark:text-brand-gold-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500">
                           {name}
@@ -128,12 +129,12 @@ export default async function PersonnesPage({
                         {person.assignedTo?.displayName ?? "Non assigné"}
                       </td>
                       <td className="px-4 py-3 text-muted-foreground">{formatDateFR(person.createdAt)}</td>
-                    </tr>
+                    </TableBodyRow>
                   );
                 })}
               </tbody>
             </table>
-          </div>
+          </TableCard>
 
           <div className="space-y-3 md:hidden">
             {persons.map((person) => {

@@ -71,7 +71,7 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       title={collapsed ? item.label : undefined}
       className={cn(
-        "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
+        "group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
         active
           ? "bg-brand-navy-900 text-white shadow-md shadow-brand-navy-900/25 dark:bg-brand-gold-500/15 dark:text-brand-gold-300"
           : "text-muted-foreground hover:bg-surface-muted hover:text-foreground"
@@ -148,7 +148,7 @@ function SidebarContent({
 
       <div className={cn("border-t border-border p-3", collapsed && "px-2")}>
         {!collapsed && (
-          <div className="mb-3 rounded-xl bg-surface-muted/70 p-3">
+          <div className="mb-3 rounded-2xl bg-surface-muted/70 p-3">
             <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
             <p className="mt-0.5 truncate text-xs text-muted-foreground">{user.roles}</p>
           </div>
@@ -171,7 +171,7 @@ function SidebarContent({
               type="submit"
               title={collapsed ? "Déconnexion" : undefined}
               className={cn(
-                "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
+                "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
                 collapsed && "justify-center px-2"
               )}
             >
@@ -227,7 +227,7 @@ export function DashboardShell({
       <form action={signOutAction}>
         <button
           type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
         >
           <LogOut className="h-4 w-4" aria-hidden />
           Déconnexion
@@ -285,7 +285,7 @@ export function DashboardShell({
                 setCollapsed(next);
                 window.localStorage.setItem("veilleurs-sidebar-collapsed", next ? "1" : "0");
               }}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
               aria-expanded={!collapsed}
             >
               {collapsed ? <PanelLeftOpen className="h-4 w-4" aria-hidden /> : <PanelLeftClose className="h-4 w-4" aria-hidden />}
