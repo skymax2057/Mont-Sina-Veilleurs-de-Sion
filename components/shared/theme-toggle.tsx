@@ -12,7 +12,7 @@ export function ThemeToggle({ dark = false, className }: { dark?: boolean; class
       aria-label="Basculer entre le thème clair et le thème sombre"
       title="Thème clair / sombre"
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 active:scale-90",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 active:scale-90",
         dark
           ? "border-white/20 text-white/80 hover:bg-white/10 hover:text-white"
           : "border-border bg-surface text-ink-secondary hover:bg-surface-muted hover:text-foreground",

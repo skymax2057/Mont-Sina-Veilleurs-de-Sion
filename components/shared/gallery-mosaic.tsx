@@ -127,7 +127,7 @@ export function GalleryMosaic({
             onClick={() => selectFilter(cat)}
             aria-pressed={filter === cat}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300",
+              "rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-300",
               filter === cat
                 ? "border-brand-gold-500 bg-brand-gold-500 text-brand-navy-900 shadow-glow-gold"
                 : "border-border bg-surface text-ink-secondary hover:border-brand-gold-500/50 hover:text-ink-900"

@@ -83,12 +83,12 @@ export async function SiteFooter() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold-300">
                 {col.title}
               </h2>
-              <ul className="mt-5 space-y-3 text-sm">
+              <ul className="mt-5 space-y-1.5 text-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="group inline-flex items-center gap-2 text-white/65 transition-colors hover:text-brand-gold-300"
+                      className="group -mx-2 inline-flex items-center gap-2 rounded-lg px-2 py-2 text-white/65 transition-colors hover:bg-white/5 hover:text-brand-gold-300"
                     >
                       <span className="h-px w-0 bg-brand-gold-400 transition-all duration-300 group-hover:w-3" aria-hidden />
                       {l.label}
@@ -156,7 +156,7 @@ export async function SiteFooter() {
                       key={label}
                       href={href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 transition-all hover:-translate-y-0.5 hover:border-brand-gold-400/60 hover:text-brand-gold-300"
+                      className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/70 transition-all hover:-translate-y-0.5 hover:border-brand-gold-400/60 hover:text-brand-gold-300"
                     >
                       {label}
                     </a>
@@ -183,7 +183,7 @@ export async function SiteFooter() {
             <p className="font-display text-sm italic text-white/40">{t.footer.citation}</p>
             <a
               href="#contenu"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-white/60 transition-all hover:border-brand-gold-400/50 hover:text-brand-gold-300"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/60 transition-all hover:border-brand-gold-400/50 hover:text-brand-gold-300"
             >
               {t.footer.hautDePage}
               <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" aria-hidden />

@@ -91,7 +91,7 @@ export default async function HomePage() {
               {promise.map((word, i) => (
                 <span
                   key={word}
-                  className={`mr-4 inline-block sm:mr-6 ${i % 2 === 0 ? "text-white" : "text-gold-gradient"}`}
+                  className={`mr-3 inline-block sm:mr-6 ${i % 2 === 0 ? "text-white" : "text-gold-gradient"}`}
                 >
                   {word}
                 </span>

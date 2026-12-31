@@ -22,7 +22,7 @@ export function LanguageSwitcher({
   return (
     <div
       className={cn(
-        "flex items-center gap-1 rounded-full border p-0.5 text-xs font-semibold",
+        "flex items-center gap-1 rounded-full border p-1 text-xs font-semibold",
         dark ? "border-white/20" : "border-border bg-surface"
       )}
       role="group"
@@ -39,7 +39,7 @@ export function LanguageSwitcher({
             type="submit"
             disabled={pending || l.code === lang}
             className={cn(
-              "rounded-full px-2.5 py-1 transition-colors",
+              "rounded-full px-3 py-1.5 transition-colors",
               l.code === lang
                 ? "bg-brand-gold-500 text-brand-navy-900"
                 : dark

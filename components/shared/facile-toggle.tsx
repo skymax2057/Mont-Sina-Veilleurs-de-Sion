@@ -31,7 +31,7 @@ export function FacileToggle({ className }: { className?: string }) {
       aria-label="Mode Facile — texte plus grand"
       title="Mode Facile : texte plus grand"
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 active:scale-90",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500 active:scale-90",
         "border-white/20 text-white/80 hover:bg-white/10 hover:text-white",
         on && "bg-brand-gold-500/20 text-brand-gold-300 ring-1 ring-brand-gold-400/60",
         className

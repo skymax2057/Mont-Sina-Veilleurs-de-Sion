@@ -74,7 +74,7 @@ export async function PageHero({
       <div
         className={cn(
           "relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8",
-          compact ? "py-14 sm:py-16" : "py-20 sm:py-28"
+          compact ? "py-12 sm:py-16" : "py-16 sm:py-28"
         )}
       >
         {crumbs && crumbs.length > 0 && (
