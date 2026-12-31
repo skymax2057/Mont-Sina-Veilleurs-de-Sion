@@ -97,7 +97,7 @@ export function IntroLoader() {
         <p className="intro-word text-xs font-semibold uppercase tracking-[0.3em] text-brand-gold-300" style={{ animationDelay: "0.2s" }}>
           Église Sion · C.I.M.P
         </p>
-        <h1 className="mt-6 font-display text-4xl font-semibold text-white sm:text-6xl">
+        <p className="mt-6 font-display text-4xl font-semibold text-white sm:text-6xl">
           {PROMISE.map((word, i) => (
             <span
               key={word}
@@ -107,7 +107,7 @@ export function IntroLoader() {
               {word}
             </span>
           ))}
-        </h1>
+        </p>
       </div>
 
       {/* Zone cliquable plein écran : un clic n'importe où passe l'intro.

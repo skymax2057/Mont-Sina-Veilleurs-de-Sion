@@ -7,6 +7,7 @@ import { RegistrationForm } from "../registration-form";
 import { Badge } from "@/components/ui/badge";
 import { PageHero } from "@/components/shared/page-hero";
 import { ShareButtons } from "@/components/shared/share-buttons";
+import { JsonLd } from "@/components/shared/json-ld";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
@@ -62,6 +63,45 @@ export default async function EvenementDetailPage({ params }: Props) {
 
   return (
     <article>
+      {ev && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Event",
+            name: content.title,
+            description: content.summary ?? undefined,
+            startDate: ev.startsAt.toISOString(),
+            ...(ev.endsAt ? { endDate: ev.endsAt.toISOString() } : {}),
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: ev.locationName
+              ? "https://schema.org/OfflineEventAttendanceMode"
+              : "https://schema.org/OnlineEventAttendanceMode",
+            location: ev.locationName
+              ? {
+                  "@type": "Place",
+                  name: ev.locationName,
+                  ...(ev.locationAddress
+                    ? {
+                        address: {
+                          "@type": "PostalAddress",
+                          streetAddress: ev.locationAddress,
+                          addressLocality: "Libreville",
+                          addressCountry: "GA",
+                        },
+                      }
+                    : {}),
+                }
+              : undefined,
+            image: coverUrl ? [coverUrl] : undefined,
+            url: pageUrl,
+            organizer: {
+              "@type": "Church",
+              name: "Église Sion — C.I.M.P",
+              url: siteUrl,
+            },
+          }}
+        />
+      )}
       <PageHero
         title={content.title}
         listen
