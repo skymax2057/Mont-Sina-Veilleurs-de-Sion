@@ -71,14 +71,14 @@ function NavLink({
       className={cn(
         "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500",
         active
-          ? "bg-brand-gold-100/80 text-brand-navy-900 dark:bg-brand-gold-500/15 dark:text-brand-gold-300"
+          ? "bg-brand-navy-900 text-white shadow-md shadow-brand-navy-900/25 dark:bg-brand-gold-500/15 dark:text-brand-gold-300"
           : "text-muted-foreground hover:bg-surface-muted hover:text-foreground"
       )}
     >
       {active && (
         <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold-gradient" />
       )}
-      <Icon className={cn("h-5 w-5 shrink-0", active ? "text-brand-navy-700 dark:text-brand-gold-300" : "text-muted-foreground")} aria-hidden />
+      <Icon className={cn("h-5 w-5 shrink-0", active ? "text-brand-gold-300" : "text-muted-foreground")} aria-hidden />
       {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
       {!collapsed && item.badge != null && item.badge > 0 && (
         <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-gold-500 px-1.5 text-[10px] font-bold text-brand-navy-900">
@@ -236,8 +236,8 @@ export function DashboardShell({
 
   return (
     <div className="min-h-screen bg-surface-subtle text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur-xl lg:hidden">
-        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-2">
+      <header className="sticky top-3 z-40 px-3 lg:hidden">
+        <div className="glass mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-3 rounded-full border-border/60 px-4 py-2 shadow-premium">
           <Link href="/tableau-de-bord" className="flex min-w-0 items-center gap-3">
             <Image
               src="/logo-sion.jpg"
@@ -259,10 +259,11 @@ export function DashboardShell({
         </div>
       </header>
 
-      <div className="lg:flex">
+      <div className="lg:flex lg:gap-3">
         <aside
           className={cn(
-            "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-300 lg:flex",
+            // Sidebar flottante en verre (signature du design system)
+            "sticky top-3 hidden h-[calc(100vh-1.5rem)] shrink-0 flex-col rounded-[1.5rem] border border-border/70 bg-surface/80 shadow-[0_8px_32px_-16px_rgba(7,27,74,0.18)] backdrop-blur-xl transition-[width] duration-300 lg:ml-3 lg:flex",
             collapsed ? "w-[5.25rem]" : "w-72"
           )}
         >
