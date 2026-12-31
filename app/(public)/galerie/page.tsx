@@ -20,17 +20,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const PHOTOS = [
-  { src: "/images/hero-accueil.jpg", altKey: "hero", span: "md:col-span-2 md:row-span-2", category: "communaute" },
+  { src: "/images/hero-accueil.jpg", altKey: "hero", span: "col-span-2 row-span-2 md:col-span-2 md:row-span-2", category: "communaute" },
   { src: "/images/evenement-communaute.jpg", altKey: "communaute", span: "", category: "evenements" },
   { src: "/images/priere-espoir.jpg", altKey: "priere", span: "", category: "priere" },
-  { src: "/images/annonce-lumiere.jpg", altKey: "lumiere", span: "md:col-span-2", category: "priere" },
+  { src: "/images/annonce-lumiere.jpg", altKey: "lumiere", span: "col-span-2 md:col-span-2", category: "priere" },
   { src: "/images/equipe-01.jpg", altKey: "portrait1", span: "", category: "equipe" },
   { src: "/images/equipe-02.jpg", altKey: "portrait2", span: "", category: "equipe" },
   { src: "/images/equipe-03.jpg", altKey: "portrait3", span: "", category: "equipe" },
   { src: "/images/equipe-04.jpg", altKey: "portrait4", span: "", category: "equipe" },
   { src: "/images/equipe-05.jpg", altKey: "portrait5", span: "", category: "equipe" },
   { src: "/images/equipe-06.jpg", altKey: "portrait6", span: "", category: "equipe" },
-  { src: "/images/equipe-07.jpg", altKey: "portrait7", span: "md:col-span-2", category: "equipe" },
+  { src: "/images/equipe-07.jpg", altKey: "portrait7", span: "col-span-2 md:col-span-2", category: "equipe" },
 ];
 
 const ALTS: Record<string, [string, string]> = {
@@ -61,10 +61,10 @@ const ALTS: Record<string, [string, string]> = {
 
 /** Motifs d'emprise de la mosaïque, répartis de façon déterministe. */
 const SPAN_PATTERNS = [
-  "md:col-span-2 md:row-span-2",
+  "col-span-2 row-span-2 md:col-span-2 md:row-span-2",
   "",
   "",
-  "md:col-span-2",
+  "col-span-2 md:col-span-2",
   "",
   "",
   "",

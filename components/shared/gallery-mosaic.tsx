@@ -28,7 +28,7 @@ export type GalleryLabels = {
   zoomOut: string;
 };
 
-const SLIDESHOW_MS = 4000;
+const SLIDESHOW_MS = 6500;
 
 export function GalleryMosaic({
   photos,
@@ -107,7 +107,7 @@ export function GalleryMosaic({
   function selectFilter(cat: string) {
     setFilter(cat);
     setIndex(null);
-    setPlaying(true);
+    setPlaying(false);
   }
 
   const current = index !== null ? filtered[index] : null;
@@ -148,7 +148,7 @@ export function GalleryMosaic({
               type="button"
               onClick={() => {
                 setIndex(i);
-                setPlaying(true);
+                setPlaying(false);
               }}
               aria-label={`${labels.view} : ${p.alt}`}
               className="group relative h-full w-full overflow-hidden rounded-[1.25rem] bg-surface-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
@@ -255,16 +255,18 @@ export function GalleryMosaic({
             </div>
           </div>
 
-          {/* Progression du diaporama */}
-          <div className="px-4 sm:px-6" onClick={(e) => e.stopPropagation()}>
-            <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
-              <div
-                key={index}
-                className="animate-slide-progress h-full w-full origin-left bg-brand-gold-400"
-                style={{ animationPlayState: playing ? "running" : "paused" }}
-              />
+          {/* Progression du diaporama (visible uniquement en lecture) */}
+          {playing && (
+            <div className="px-4 sm:px-6" onClick={(e) => e.stopPropagation()}>
+              <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  key={index}
+                  className="animate-slide-progress h-full w-full origin-left bg-brand-gold-400"
+                  style={{ animationDuration: `${SLIDESHOW_MS}ms` }}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Scène : image + flèches + légende incrustée */}
           <div
@@ -357,7 +359,6 @@ export function GalleryMosaic({
                   aria-label={p.alt}
                   onClick={() => {
                     setIndex(i);
-                    setPlaying(true);
                   }}
                   className={cn(
                     "relative h-14 w-20 shrink-0 overflow-hidden rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-400",
