@@ -36,7 +36,7 @@ export default async function EvenementsPage() {
           { label: e.title },
         ]}
       />
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <h2 className="font-display text-2xl font-semibold text-ink-900">{e.aVenir}</h2>
         {aVenir.length === 0 ? (
           <EmptyState

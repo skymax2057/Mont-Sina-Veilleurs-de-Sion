@@ -52,7 +52,11 @@ export default async function DashboardLayout({
     {
       label: "Administration",
       items: canAdmin
-        ? [{ href: "/administration", label: "Administration", icon: "security" as const }]
+        ? [
+            { href: "/administration", label: "Administration", icon: "security" as const },
+            { href: "/administration/newsletter", label: "Newsletter", icon: "newsletter" as const },
+            { href: "/administration/audit", label: "Journal d'audit", icon: "security" as const },
+          ]
         : [],
     },
   ].filter((group) => group.items.length > 0);

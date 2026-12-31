@@ -33,7 +33,7 @@ export default async function AffichesPage() {
           { label: t.lists.affiches.title },
         ]}
       />
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         {affiches.length === 0 ? (
           <EmptyState
             icon={<FileImage className="h-5 w-5" aria-hidden />}

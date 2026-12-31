@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/shared/reveal";
+import { Parallax } from "@/components/shared/parallax";
 import { PageHero } from "@/components/shared/page-hero";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { getI18n } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,6 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const EQUIPE_IMAGES = Array.from({ length: 7 }, (_, i) => `/images/equipe-0${i + 1}.jpg`);
+
+// Teintes pastel en rotation — même langage que les cartes « promesse » d'accueil.
+const CARD_TINTS = ["tint-gold", "tint-sky", "tint-olive", "tint-violet"];
 
 export default async function AProposPage() {
   const { t } = await getI18n();
@@ -60,13 +65,15 @@ export default async function AProposPage() {
           </Reveal>
           <Reveal delay={150}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-2xl shadow-brand-navy-900/20">
-              <Image
-                src="/images/evenement-communaute.jpg"
-                alt={a.imgAlt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+              <Parallax speed={0.12} className="absolute -inset-y-[12%] inset-x-0">
+                <Image
+                  src="/images/evenement-communaute.jpg"
+                  alt={a.imgAlt}
+                  fill
+                  className="scale-110 object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </Parallax>
             </div>
           </Reveal>
         </div>
@@ -84,7 +91,12 @@ export default async function AProposPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {a.valeurs.map(([titre, texte], i) => (
               <Reveal key={titre} delay={i * 100}>
-                <div className="card-premium h-full rounded-[1.75rem] border border-border bg-surface p-6 shadow-sm">
+                <div
+                  className={cn(
+                    "card-premium h-full rounded-[1.75rem] border border-border p-6 shadow-sm",
+                    CARD_TINTS[i % CARD_TINTS.length]
+                  )}
+                >
                   <span className="font-display text-3xl text-brand-gold-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -118,13 +130,18 @@ export default async function AProposPage() {
               className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}
             >
               <figure className="group relative h-full overflow-hidden rounded-[1.75rem] bg-surface-50">
-                <Image
-                  src={src}
-                  alt={`${a.equipeRoles[i]} — ${a.equipeTag}`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 50vw, 33vw"
-                />
+                <Parallax
+                  speed={i % 2 === 0 ? 0.08 : -0.08}
+                  className="absolute -inset-y-[10%] inset-x-0"
+                >
+                  <Image
+                    src={src}
+                    alt={`${a.equipeRoles[i]} — ${a.equipeTag}`}
+                    fill
+                    className="scale-110 object-cover transition-transform duration-500 group-hover:scale-[1.18]"
+                    sizes="(max-width: 640px) 50vw, 33vw"
+                  />
+                </Parallax>
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-900/85 via-brand-navy-900/10 to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-4">
                   <p className="text-sm font-semibold text-white">{a.equipeRoles[i]}</p>
@@ -139,7 +156,9 @@ export default async function AProposPage() {
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-navy-gradient px-8 py-14 text-center text-white grain sm:px-16">
+          <div className="relative overflow-hidden rounded-[2rem] bg-navy-gradient px-8 py-14 text-center text-white grain sm:px-16">
+            <div className="halo -left-16 -top-16 h-56 w-56 bg-brand-gold-500/20" aria-hidden />
+            <div className="halo -bottom-20 -right-10 h-64 w-64 bg-brand-navy-500/40" aria-hidden />
             <h2 className="font-display text-3xl font-semibold sm:text-4xl">
               {a.ctaTitle}
             </h2>

@@ -34,7 +34,7 @@ export default async function AnnoncesPage() {
           { label: t.lists.annonces.title },
         ]}
       />
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         {annonces.length === 0 ? (
           <EmptyState
             icon={<Megaphone className="h-5 w-5" aria-hidden />}

@@ -87,7 +87,7 @@ export default async function AnnonceDetailPage({ params }: Props) {
       {related.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <h2 className="font-display text-2xl font-semibold text-ink-900">{t.lists.detail.related}</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item, i) => (
               <Reveal key={item.id} delay={i * 90}>
                 <ContentCard

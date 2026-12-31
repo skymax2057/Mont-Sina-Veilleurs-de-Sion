@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Church, HeartHandshake, MessagesSquare, Phone, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/shared/reveal";
+import { Parallax } from "@/components/shared/parallax";
 import { PageHero } from "@/components/shared/page-hero";
 import { ContactForm } from "../contact-form";
 import { Card, CardContent } from "@/components/ui/card";
@@ -52,7 +53,7 @@ export default async function ContactPage() {
                 return (
                   <Card key={info.titre} className="card-premium border-0 bg-surface shadow-sm">
                     <CardContent className="p-5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-navy-900/5 text-brand-navy-700 dark:bg-brand-gold-300/10 dark:text-brand-gold-300">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-brand-navy-900/5 text-brand-navy-700 dark:bg-brand-gold-300/10 dark:text-brand-gold-300">
                         <Icon className="size-4" aria-hidden />
                       </span>
                       <h2 className="mt-3 font-display text-base font-semibold text-ink-900">
@@ -80,7 +81,7 @@ export default async function ContactPage() {
                     {links.telHref && links.phone && (
                       <a
                         href={links.telHref}
-                        className="inline-flex items-center gap-2 rounded-xl bg-brand-navy-900 px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-navy-700"
+                        className="inline-flex items-center gap-2 rounded-full bg-brand-navy-900 px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-navy-700"
                       >
                         <Phone className="size-4" aria-hidden />
                         {t.contact.call} · {links.phone}
@@ -91,7 +92,7 @@ export default async function ContactPage() {
                         href={links.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
                       >
                         <MessageCircle className="size-4" aria-hidden />
                         {t.contact.whatsapp}
@@ -103,13 +104,15 @@ export default async function ContactPage() {
             )}
 
             <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-surface-100 shadow-premium">
-              <Image
-                src="/images/annonce-lumiere.jpg"
-                alt={t.contact.imgAlt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+              <Parallax speed={0.1} className="absolute -inset-y-[10%] inset-x-0">
+                <Image
+                  src="/images/annonce-lumiere.jpg"
+                  alt={t.contact.imgAlt}
+                  fill
+                  className="scale-110 object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </Parallax>
               <div className="absolute inset-0 flex items-end bg-gradient-to-t from-brand-navy-900/80 to-transparent p-6">
                 <p className="font-display text-lg text-white">{t.contact.citation}</p>
               </div>

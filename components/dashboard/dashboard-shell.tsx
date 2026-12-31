@@ -10,6 +10,7 @@ import {
   Images,
   LayoutDashboard,
   LogOut,
+  Mail,
   MessageSquare,
   MessagesSquare,
   PanelLeftClose,
@@ -31,6 +32,7 @@ const ICONS = {
   messages: MessagesSquare,
   notifications: Bell,
   security: ShieldCheck,
+  newsletter: Mail,
   message: MessageSquare,
 } as const;
 
