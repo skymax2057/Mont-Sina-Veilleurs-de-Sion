@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, Pause, Play, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/reveal";
@@ -173,7 +174,11 @@ export function GalleryMosaic({
         ))}
       </div>
 
-      {current && index !== null && (
+      {/* Lightbox en portal : un ancêtre transformé (animation de page)
+          casse position:fixed — le portal garantit le viewport. */}
+      {current &&
+        index !== null &&
+        createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -373,8 +378,9 @@ export function GalleryMosaic({
               ))}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body
+        )}
     </>
   );
 }
