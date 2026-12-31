@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ContentCard } from "@/components/shared/content-card";
 import { PageHero } from "@/components/shared/page-hero";
 import { Reveal } from "@/components/shared/reveal";
+import { ShareButtons } from "@/components/shared/share-buttons";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR } from "@/lib/utils";
@@ -37,6 +38,13 @@ export default async function AnnonceDetailPage({ params }: Props) {
     .slice(0, 3);
 
   const coverUrl = content.coverMedia ? mediaPublicUrl(content.coverMedia.storageKey) : null;
+
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.AUTH_URL ??
+    "http://localhost:3000"
+  ).replace(/\/$/, "");
+  const pageUrl = `${siteUrl}/annonces/${slug}`;
 
   return (
     <article>
@@ -81,6 +89,19 @@ export default async function AnnonceDetailPage({ params }: Props) {
           {!content.summary && !content.body && (
             <p className="text-ink-secondary">{t.lists.detail.nonTrouveDesc}</p>
           )}
+          <div className="mt-8 border-t border-border pt-6">
+            <ShareButtons
+              url={pageUrl}
+              title={content.title}
+              text={content.summary ?? undefined}
+              labels={{
+                share: lang === "en" ? "Share" : "Partager",
+                copy: lang === "en" ? "Copy link" : "Copier le lien",
+                copied: lang === "en" ? "Copied!" : "Copié !",
+                whatsapp: "WhatsApp",
+              }}
+            />
+          </div>
         </div>
       </div>
 

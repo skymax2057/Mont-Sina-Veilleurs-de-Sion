@@ -6,6 +6,7 @@ import { getEventRegistrationStats } from "@/lib/event-registrations";
 import { RegistrationForm } from "../registration-form";
 import { Badge } from "@/components/ui/badge";
 import { PageHero } from "@/components/shared/page-hero";
+import { ShareButtons } from "@/components/shared/share-buttons";
 import { getI18n } from "@/lib/i18n";
 import { mediaPublicUrl } from "@/lib/storage";
 import { formatDateFR, formatDateTimeFR } from "@/lib/utils";
@@ -44,6 +45,20 @@ export default async function EvenementDetailPage({ params }: Props) {
   void seatsLeft; // fonction non sérialisable — utilisée côté serveur uniquement
 
   const coverUrl = content.coverMedia ? mediaPublicUrl(content.coverMedia.storageKey) : null;
+
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.AUTH_URL ??
+    "http://localhost:3000"
+  ).replace(/\/$/, "");
+  const pageUrl = `${siteUrl}/evenements/${slug}`;
+
+  // Lien « Ajouter à Google Agenda » (format dates YYYYMMDDTHHMMSSZ).
+  const gcalDate = (d: Date) =>
+    d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const googleCalUrl = ev
+    ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(content.title)}&dates=${gcalDate(ev.startsAt)}/${gcalDate(ev.endsAt ?? new Date(ev.startsAt.getTime() + 3600_000))}&location=${encodeURIComponent([ev.locationName, ev.locationAddress].filter(Boolean).join(", "))}&details=${encodeURIComponent(pageUrl)}`
+    : null;
 
   return (
     <article>
@@ -111,6 +126,17 @@ export default async function EvenementDetailPage({ params }: Props) {
               )}
             </div>
           )}
+          {googleCalUrl && (
+            <a
+              href={googleCalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80 backdrop-blur-sm transition-all hover:border-brand-gold-400/60 hover:text-brand-gold-300"
+            >
+              <CalendarDays className="size-3.5" aria-hidden />
+              {lang === "en" ? "Add to Google Calendar" : "Ajouter à Google Agenda"}
+            </a>
+          )}
         </div>
       </PageHero>
 
@@ -143,6 +169,19 @@ export default async function EvenementDetailPage({ params }: Props) {
             {t.lists.detail.publieLe} {formatDateFR(content.publishedAt)}
           </p>
         )}
+        <div className="mt-6">
+          <ShareButtons
+            url={pageUrl}
+            title={content.title}
+            text={content.summary ?? undefined}
+            labels={{
+              share: lang === "en" ? "Share" : "Partager",
+              copy: lang === "en" ? "Copy link" : "Copier le lien",
+              copied: lang === "en" ? "Copied!" : "Copié !",
+              whatsapp: "WhatsApp",
+            }}
+          />
+        </div>
       </div>
 
       {ev && (

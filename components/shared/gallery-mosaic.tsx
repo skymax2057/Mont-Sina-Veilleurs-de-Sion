@@ -138,7 +138,7 @@ export function GalleryMosaic({
                 setPlaying(true);
               }}
               aria-label={`${labels.view} : ${p.alt}`}
-              className="group relative h-full w-full overflow-hidden rounded-2xl bg-surface-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
+              className="group relative h-full w-full overflow-hidden rounded-[1.25rem] bg-surface-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-500"
             >
               <Image
                 src={p.src}
