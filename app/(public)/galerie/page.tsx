@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
+import { Images, Layers, Play } from "lucide-react";
 import { GalleryMosaic, type GalleryPhoto } from "@/components/shared/gallery-mosaic";
 import { PageHero } from "@/components/shared/page-hero";
+import { Parallax } from "@/components/shared/parallax";
+import { AnimatedNumber } from "@/components/shared/animated-number";
 import { getI18n } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { mediaPublicUrl } from "@/lib/storage";
@@ -110,6 +113,28 @@ export default async function GaleriePage() {
     category: p.category,
   }));
   const photos: GalleryPhoto[] = [...dbPhotos, ...fallbackPhotos];
+  const albumCount = new Set(photos.map((p) => p.category)).size;
+
+  const stats = [
+    {
+      icon: <Images className="size-5" aria-hidden />,
+      value: String(photos.length),
+      label: g.photosLabel,
+      tint: "bg-tint-gold",
+    },
+    {
+      icon: <Layers className="size-5" aria-hidden />,
+      value: String(albumCount),
+      label: g.albumsLabel,
+      tint: "bg-tint-sky",
+    },
+    {
+      icon: <Play className="size-5" aria-hidden />,
+      value: g.slideshow,
+      label: g.autoSlideshow,
+      tint: "bg-tint-violet",
+    },
+  ];
 
   return (
     <>
@@ -129,9 +154,45 @@ export default async function GaleriePage() {
         ]}
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <GalleryMosaic photos={photos} labels={g} />
+      <div className="relative">
+        {/* Halos décoratifs en parallaxe */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+          <Parallax speed={0.25} className="absolute -left-32 top-24">
+            <div className="halo h-80 w-80 bg-brand-gold-300/25" />
+          </Parallax>
+          <Parallax speed={-0.2} className="absolute -right-32 top-64">
+            <div className="halo h-96 w-96 bg-brand-navy-700/10" />
+          </Parallax>
+        </div>
+
+        {/* Compteurs */}
+        <section className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="card-premium flex items-center gap-4 rounded-[1.75rem] border border-border bg-surface p-5"
+            >
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-ink-900 ${s.tint}`}
+              >
+                {s.icon}
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-2xl font-semibold text-ink-900">
+                  {/^\d+$/.test(s.value) ? <AnimatedNumber value={s.value} /> : s.value}
+                </p>
+                <p className="truncate text-xs text-ink-secondary">{s.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
+
+        <section className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <GalleryMosaic photos={photos} labels={g} />
+        </section>
+      </div>
     </>
   );
 }

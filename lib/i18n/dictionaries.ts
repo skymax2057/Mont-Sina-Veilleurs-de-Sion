@@ -225,6 +225,11 @@ const fr = {
       prev: "Photo précédente",
       next: "Photo suivante",
       view: "Agrandir",
+      zoomIn: "Zoomer",
+      zoomOut: "Dézoomer",
+      photosLabel: "Photos",
+      albumsLabel: "Albums",
+      autoSlideshow: "Diaporama automatique dans l'agrandissement",
     },
     contact: {
       eyebrow: "Contact",
@@ -500,6 +505,11 @@ export const dictionaries: Record<Lang, Dictionary> = {
       prev: "Previous photo",
       next: "Next photo",
       view: "Enlarge",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      photosLabel: "Photos",
+      albumsLabel: "Albums",
+      autoSlideshow: "Automatic slideshow in the viewer",
     },
     contact: {
       eyebrow: "Contact",
