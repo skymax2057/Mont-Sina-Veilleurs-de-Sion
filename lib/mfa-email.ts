@@ -57,7 +57,7 @@ export async function issueMfaEmailCode(user: {
   // 6 chiffres aléatoires (crypto-sûr).
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
 
-  await prisma.$transaction([
+  const created = await prisma.$transaction([
     // Invalide les codes encore valides précédents.
     prisma.mfaEmailCode.updateMany({
       where: { userId: user.id, consumedAt: null },
@@ -69,8 +69,10 @@ export async function issueMfaEmailCode(user: {
         codeHash: hashCode(code, user.id),
         expiresAt: new Date(now.getTime() + CODE_TTL_MS),
       },
+      select: { id: true },
     }),
   ]);
+  const createdId = created[1].id;
 
   const sent = await sendEmail({
     to: user.email,
@@ -92,6 +94,9 @@ export async function issueMfaEmailCode(user: {
   });
 
   if (!sent) {
+    // L'envoi a échoué : on supprime le code pour ne pas consommer le quota
+    // horaire ni le cooldown — l'utilisateur pourra réessayer immédiatement.
+    await prisma.mfaEmailCode.delete({ where: { id: createdId } }).catch(() => {});
     return {
       ok: false,
       error: "Le serveur d'email est indisponible. Réessayez ou contactez un administrateur.",

@@ -135,7 +135,13 @@ export async function sendEmailWithResult(email: EmailMessage): Promise<EmailRes
 
   try {
     await transporter.sendMail({
-      from: process.env.SMTP_FROM?.trim() || `${siteName} <no-reply@veilleurs-de-sion.local>`,
+      // Gmail réécrit l'expéditeur avec le compte authentifié : on utilise
+      // SMTP_USER comme expéditeur par défaut plutôt qu'un domaine fictif.
+      from:
+        process.env.SMTP_FROM?.trim() ||
+        (process.env.SMTP_USER?.trim()
+          ? `${siteName} <${process.env.SMTP_USER.trim()}>`
+          : `${siteName} <no-reply@veilleurs-de-sion.local>`),
       to,
       subject,
       text: textLines.join("\n"),
@@ -158,7 +164,11 @@ export function getSmtpStatus() {
     secure: process.env.SMTP_SECURE === "true" || Number(process.env.SMTP_PORT ?? 587) === 465,
     userSet: Boolean(process.env.SMTP_USER?.trim()),
     passSet: Boolean(process.env.SMTP_PASS?.trim()),
-    from: process.env.SMTP_FROM?.trim() || null,
+    from:
+      process.env.SMTP_FROM?.trim() ||
+      (process.env.SMTP_USER?.trim()
+        ? `Veilleurs de Sion <${process.env.SMTP_USER.trim()}>`
+        : null),
     notifyEmail: getNotifyEmail(),
   };
 }
