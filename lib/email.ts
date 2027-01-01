@@ -19,7 +19,7 @@ import nodemailer from "nodemailer";
  *   SMTP_FROM      expéditeur affiché (défaut « Veilleurs de Sion »)
  */
 
-export const DEFAULT_NOTIFY_EMAIL = "doukagambadinga6@gmail.com";
+export const DEFAULT_NOTIFY_EMAIL = "mbouloumaxyoanr.2@gmail.com";
 
 export function getNotifyEmail(): string {
   return process.env.NOTIFY_EMAIL?.trim() || DEFAULT_NOTIFY_EMAIL;

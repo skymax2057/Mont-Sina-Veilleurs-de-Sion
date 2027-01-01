@@ -15,11 +15,11 @@ Le site envoie des emails de notification via SMTP (nodemailer) pour les
 ## Destinataire
 
 Par défaut, toutes les notifications sont envoyées à
-`doukagambadinga6@gmail.com`. Plusieurs destinataires sont possibles
+`mbouloumaxyoanr.2@gmail.com`. Plusieurs destinataires sont possibles
 (séparés par des virgules) :
 
 ```env
-NOTIFY_EMAIL="doukagambadinga6@gmail.com,natachambadinga88@gmail.com,mbouloumaxrob.5@gmail.com"
+NOTIFY_EMAIL="mbouloumaxyoanr.2@gmail.com,natachambadinga88@gmail.com,mbouloumaxrob.5@gmail.com"
 ```
 
 ## Configuration SMTP
