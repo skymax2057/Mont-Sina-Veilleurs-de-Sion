@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import {
   requestEmailFallbackAction,
   verifyEmailFallbackAction,
@@ -19,7 +19,7 @@ const initialVerifyState: TotpState = {};
  * un code à 6 chiffres par email quand l'application d'authentification
  * n'est pas accessible.
  */
-export function EmailFallback({ callbackUrl }: { callbackUrl: string }) {
+export function EmailFallback({ callbackUrl, email }: { callbackUrl: string; email: string }) {
   const [open, setOpen] = useState(false);
   const [sendState, sendAction, sendPending] = useActionState(
     requestEmailFallbackAction,
@@ -29,6 +29,15 @@ export function EmailFallback({ callbackUrl }: { callbackUrl: string }) {
     verifyEmailFallbackAction,
     initialVerifyState
   );
+  const autoSent = useRef(false);
+
+  // Dès qu'on ouvre la porte de secours, le code part automatiquement.
+  useEffect(() => {
+    if (!open || autoSent.current || sendState.sent) return;
+    autoSent.current = true;
+    sendAction(new FormData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   if (!open) {
     return (
@@ -47,7 +56,7 @@ export function EmailFallback({ callbackUrl }: { callbackUrl: string }) {
       <p className="text-sm text-ink-secondary">
         {sendState.sent
           ? `Un code à 6 chiffres a été envoyé à ${sendState.email}. Il est valable 10 minutes.`
-          : "Recevez un code à 6 chiffres par email à la place du code de l'application."}
+          : `Un code à 6 chiffres sera envoyé à ${email} à la place du code de l'application. Vérifiez aussi vos spams.`}
       </p>
       {sendState.error && (
         <p className="text-sm text-danger" role="alert">{sendState.error}</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import {
   requestEmailCodeAction,
   verifyEmailCodeAction,
@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 const initialSendState: EmailCodeState = {};
 const initialVerifyState: TotpState = {};
 
-export function EmailCodeForm({ callbackUrl }: { callbackUrl: string }) {
+export function EmailCodeForm({ callbackUrl, email }: { callbackUrl: string; email: string }) {
   const [sendState, sendAction, sendPending] = useActionState(
     requestEmailCodeAction,
     initialSendState
@@ -23,6 +23,16 @@ export function EmailCodeForm({ callbackUrl }: { callbackUrl: string }) {
     verifyEmailCodeAction,
     initialVerifyState
   );
+  const autoSent = useRef(false);
+
+  // Le code part automatiquement à l'arrivée sur la page — l'utilisateur
+  // n'a pas à deviner qu'il doit d'abord cliquer « Recevoir ».
+  useEffect(() => {
+    if (autoSent.current || sendState.sent) return;
+    autoSent.current = true;
+    sendAction(new FormData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="space-y-4">
@@ -30,7 +40,7 @@ export function EmailCodeForm({ callbackUrl }: { callbackUrl: string }) {
         <p className="text-sm text-ink-secondary">
           {sendState.sent
             ? `Un code à 6 chiffres a été envoyé à ${sendState.email}. Il est valable 10 minutes.`
-            : "Recevez un code à 6 chiffres par email — aucune application à installer."}
+            : `Le code sera envoyé à ${email}. Pensez à vérifier vos courriers indésirables (spam) s'il n'arrive pas.`}
         </p>
         {sendState.error && (
           <p className="text-sm text-danger" role="alert">{sendState.error}</p>
@@ -39,9 +49,9 @@ export function EmailCodeForm({ callbackUrl }: { callbackUrl: string }) {
           <Button type="submit" variant="outline" className="w-full" disabled={sendPending}>
             {sendPending
               ? "Envoi…"
-              : sendState.sent
-                ? "Renvoyer le code par email"
-                : "Recevoir mon code par email"}
+              : sendState.sent || sendPending
+              ? "Renvoyer le code par email"
+              : "Recevoir mon code par email"}
           </Button>
         </form>
       </div>

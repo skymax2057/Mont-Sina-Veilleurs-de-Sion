@@ -19,7 +19,7 @@ export default async function VerificationPage({
 
   const user = await prisma.user.findUnique({
     where: { id: ticket.uid },
-    select: { mfaMethod: true },
+    select: { mfaMethod: true, email: true },
   });
 
   const { callbackUrl, erreur } = await searchParams;
@@ -43,11 +43,11 @@ export default async function VerificationPage({
             </p>
           )}
           {isEmail ? (
-            <EmailCodeForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
+            <EmailCodeForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} email={user?.email ?? ""} />
           ) : (
             <div className="space-y-4">
               <TotpForm callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
-              <EmailFallback callbackUrl={callbackUrl ?? "/tableau-de-bord"} />
+              <EmailFallback callbackUrl={callbackUrl ?? "/tableau-de-bord"} email={user?.email ?? ""} />
             </div>
           )}
         </CardContent>

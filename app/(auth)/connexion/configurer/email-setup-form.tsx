@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import {
   requestSetupEmailCodeAction,
   confirmEmailSetupAction,
@@ -23,6 +23,15 @@ export function EmailSetupForm({ callbackUrl }: { callbackUrl: string }) {
     confirmEmailSetupAction,
     initialConfirmState
   );
+  const autoSent = useRef(false);
+
+  // Envoi automatique du premier code à l'arrivée sur la page.
+  useEffect(() => {
+    if (autoSent.current || sendState.sent) return;
+    autoSent.current = true;
+    sendAction(new FormData());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="space-y-4">

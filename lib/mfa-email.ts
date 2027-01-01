@@ -10,7 +10,7 @@ import { writeAuditLog } from "@/lib/audit";
 const CODE_TTL_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 const RESEND_COOLDOWN_MS = 60 * 1000;
-const HOURLY_LIMIT = 5;
+const HOURLY_LIMIT = 8;
 
 function hashCode(code: string, userId: string): string {
   const secret =
