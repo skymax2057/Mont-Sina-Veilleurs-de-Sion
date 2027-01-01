@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/shared/page-header";
 import { TableCard } from "@/components/dashboard/table-card";
+import { EmailTestButton } from "@/components/dashboard/email-test-button";
 import { formatDateFR } from "@/lib/utils";
 
 export const metadata = { title: "Newsletter" };
@@ -111,6 +112,20 @@ export default async function NewsletterAdminPage() {
           Besoin d&apos;une liste pour un envoi ? Exportez le CSV — la désinscription se fera
           manuellement pour l&apos;instant (demandez la suppression d&apos;un email si besoin).
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-ink-900">Emails transactionnels</h2>
+        <Card>
+          <CardContent className="space-y-3 p-5">
+            <p className="text-sm text-ink-secondary">
+              Les codes de connexion MFA et les notifications passent par le serveur SMTP
+              configuré. Si des utilisateurs signalent ne pas recevoir leurs codes, lancez
+              ce test : l&apos;erreur exacte sera affichée ci-dessous.
+            </p>
+            <EmailTestButton />
+          </CardContent>
+        </Card>
       </section>
     </div>
   );

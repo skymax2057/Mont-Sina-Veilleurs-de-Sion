@@ -77,17 +77,20 @@ export type EmailMessage = {
  * Envoie un email à un destinataire arbitraire (ex. codes MFA).
  * Retourne true si le message est parti, false sinon (jamais d'exception).
  */
-export async function sendEmail(email: EmailMessage): Promise<boolean> {
+export type EmailResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Comme sendEmail mais retourne l'erreur réelle (diagnostic admin).
+ * À réserver aux outils internes — ne jamais exposer le détail à un visiteur.
+ */
+export async function sendEmailWithResult(email: EmailMessage): Promise<EmailResult> {
   const transporter = getTransporter();
   if (!transporter) {
-    console.warn(
-      `[email] SMTP non configuré — email non envoyé : ${email.subject}`
-    );
-    return false;
+    return { ok: false, error: "SMTP non configuré (SMTP_HOST manquant)" };
   }
 
   const to = email.to.trim();
-  if (!to) return false;
+  if (!to) return { ok: false, error: "Destinataire vide" };
 
   const siteName = "Veilleurs de Sion";
   const subject = `[${siteName}] ${email.subject}`;
@@ -138,11 +141,39 @@ export async function sendEmail(email: EmailMessage): Promise<boolean> {
       text: textLines.join("\n"),
       html,
     });
-    return true;
+    return { ok: true };
   } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
     console.error(`[email] Échec d'envoi « ${email.subject} » :`, error);
+    return { ok: false, error: message.slice(0, 500) };
+  }
+}
+
+/** État de la configuration SMTP (sans jamais exposer les secrets). */
+export function getSmtpStatus() {
+  return {
+    configured: Boolean(process.env.SMTP_HOST?.trim()),
+    host: process.env.SMTP_HOST?.trim() || null,
+    port: Number(process.env.SMTP_PORT ?? 587) || 587,
+    secure: process.env.SMTP_SECURE === "true" || Number(process.env.SMTP_PORT ?? 587) === 465,
+    userSet: Boolean(process.env.SMTP_USER?.trim()),
+    passSet: Boolean(process.env.SMTP_PASS?.trim()),
+    from: process.env.SMTP_FROM?.trim() || null,
+    notifyEmail: getNotifyEmail(),
+  };
+}
+
+export async function sendEmail(email: EmailMessage): Promise<boolean> {
+  const transporter = getTransporter();
+  if (!transporter) {
+    console.warn(
+      `[email] SMTP non configuré — email non envoyé : ${email.subject}`
+    );
     return false;
   }
+
+  const result = await sendEmailWithResult(email);
+  return result.ok;
 }
 
 export type NotificationEmail = {
