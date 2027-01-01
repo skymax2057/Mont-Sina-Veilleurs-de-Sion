@@ -34,12 +34,17 @@ export async function POST() {
     });
   }
 
+  const to = user.email?.trim();
+  if (!to) {
+    return Response.json({ ok: false, error: "Votre compte n'a pas d'adresse email." });
+  }
+
   const result = await sendEmailWithResult({
-    to: user.email,
+    to,
     subject: "Test d'envoi — Veilleurs de Sion",
     heading: "Email de test",
     fields: [
-      { label: "Envoyé à", value: user.email },
+      { label: "Envoyé à", value: to },
       { label: "Serveur", value: `${status.host}:${status.port}` },
       { label: "Date", value: new Date().toISOString() },
     ],
