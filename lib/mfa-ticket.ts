@@ -8,7 +8,7 @@ export const MFA_TICKET_COOKIE = "vs_mfa_ticket";
 const TTL_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_ATTEMPTS = 5;
 
-export type MfaStage = "pwd" | "mfa";
+export type MfaStage = "pwd" | "mfa" | "reset";
 
 export type TicketPayload = {
   uid: string;
@@ -61,13 +61,14 @@ async function hmacSign(data: string): Promise<Uint8Array> {
 export async function createTicket(
   uid: string,
   stage: MfaStage,
-  attempts = 0
+  attempts = 0,
+  ttlMs = TTL_MS
 ): Promise<string> {
   const payload: TicketPayload = {
     uid,
     stage,
     attempts,
-    exp: Date.now() + TTL_MS,
+    exp: Date.now() + ttlMs,
   };
   const data = toB64Url(new TextEncoder().encode(JSON.stringify(payload)));
   const sig = toB64Url(await hmacSign(data));
@@ -101,14 +102,14 @@ export async function bumpAttempts(ticket: string): Promise<string | null> {
   return createTicket(payload.uid, payload.stage, payload.attempts + 1);
 }
 
-export async function setMfaTicket(ticket: string) {
+export async function setMfaTicket(ticket: string, maxAgeSeconds?: number) {
   const store = await cookies();
   store.set(MFA_TICKET_COOKIE, ticket, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: Math.floor(TTL_MS / 1000),
+    maxAge: maxAgeSeconds ?? Math.floor(TTL_MS / 1000),
   });
 }
 

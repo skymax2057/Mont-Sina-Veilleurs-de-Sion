@@ -9,9 +9,9 @@ const PROMISE = ["Accueillir.", "Informer.", "Relier.", "Accompagner."];
 export default async function ConnexionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string; erreur?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; erreur?: string; reset?: string }>;
 }) {
-  const { callbackUrl, erreur } = await searchParams;
+  const { callbackUrl, erreur, reset } = await searchParams;
   return (
     <div className="flex min-h-screen bg-surface">
       <aside className="relative hidden w-[42%] flex-col justify-between overflow-hidden bg-brand-navy-900 p-10 lg:flex xl:w-1/2">
@@ -67,6 +67,11 @@ export default async function ConnexionPage({
             Veilleurs de Sion
           </span>
         </Link>
+        {reset === "ok" && (
+          <p role="status" className="mb-4 w-full max-w-md rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-center text-sm text-emerald-800 dark:text-emerald-300">
+            Mot de passe réinitialisé. Connectez-vous avec votre nouveau mot de passe.
+          </p>
+        )}
         {erreur === "session" && (
           <p role="status" className="mb-4 rounded-md border border-border bg-muted px-4 py-3 text-sm text-foreground">
             Votre session a expiré ou vos accès ont changé. Veuillez vous reconnecter.

@@ -62,6 +62,7 @@ model User {
   sentMessages     Message[] @relation("MessageSender")
   receivedMessages Message[] @relation("MessageRecipient")
   mfaEmailCodes    MfaEmailCode[]
+  passwordResetCodes PasswordResetCode[]
 
   @@index([status])
   @@map("users")
@@ -80,6 +81,23 @@ model MfaEmailCode {
 
   @@index([userId, createdAt])
   @@map("mfa_email_codes")
+}
+
+// Codes de réinitialisation de mot de passe à usage unique — hash SHA-256.
+// Volontairement séparé des codes MFA : un code de reset ne doit jamais
+// pouvoir servir de second facteur de connexion.
+model PasswordResetCode {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@map("password_reset_codes")
 }
 
 model Role {

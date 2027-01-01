@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { Lock, Mail, ShieldCheck } from "lucide-react";
 import { authenticate, type LoginState } from "./actions";
@@ -40,7 +41,15 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="password">Mot de passe</Label>
+            <div className="flex items-center justify-between">
+              <Label htmlFor="password">Mot de passe</Label>
+              <Link
+                href="/mot-de-passe-oublie"
+                className="text-xs text-brand-navy-700 underline-offset-2 hover:underline dark:text-brand-gold-300"
+              >
+                Mot de passe oublié ?
+              </Link>
+            </div>
             <div className="relative">
               <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input id="password" name="password" type="password" required autoComplete="current-password" className="pl-9" />
